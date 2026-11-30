@@ -1,0 +1,106 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/delete-account-providers-cloudmanager_cbs-api-v1-working-environment-forget-working-environment.html'
+keywords: 'unregister system,backup recovery,stop backups,delete backup relationships,remove configuration,retain backups'
+summary: 'Unregister a system and retain its backups in NetApp Console local deployment'
+---
+
+= Unregister a system and retain its backups in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes a system from Backup and Recovery while retaining its existing backups in object storage. Use this to stop future backups while preserving previous backup configurations for potential restoration needs.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/forget-working-environment`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Unregisters the specified system from Backup and Recovery and stops future backups; all existing backups are retained in object storage. Runs as one job with a sub job for each step. It deletes the backup relationships for all volumes, then removes the Backup and Recovery configuration. Volumes, object store configuration, replication relationships and snapshot configuration are left intact. Deleting the backup relationships requires the storage system to be reachable. A system the Console no longer has access to is removed without contacting it. Only volume restore through the ONTAP CLI is available after this operation, so you should preserve the protection reports with the endpoint UUID details before unregistering. This action has no prerequisites; you do not need to delete backups or pause all backups first. The system remains absent until eligible discovered backups are adopted during discovery or the service is activated again.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|ignore-errors
+|boolean
+|query
+|False
+a|Continue past a failed step instead of stopping at the first one. Completed steps are never reversed.
+
+
+|authorization
+|string
+|header
+|True
+a|Authorization token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Agent ID
+
+
+|===
+
+== Response
+
+```
+Status: 202, Default Response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|True
+a|Job ID
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

@@ -1,0 +1,173 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-migration.html'
+keywords: 'migration trigger,backup migration,ontap cluster,source cluster,target cluster'
+summary: 'Trigger backup migration in NetApp Console local deployment'
+---
+
+= Trigger backup migration in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Triggers the migration of backups from the source ONTAP cluster to the target ONTAP cluster. Use this to efficiently manage and relocate your backup data between clusters.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/migration`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|sourceWorkingEnvironmentId
+|string
+|True
+a|ID of the system whose backups are migrated
+
+
+|migrationWorkingEnvironmentId
+|string
+|True
+a|ID of the system that the backups are migrated to
+
+
+|migrationMappingDetails
+|array[link:#migrationMappingDetails[migrationMappingDetails]]
+|True
+a|Volume mappings for the migration
+
+
+|ip-space
+|string
+|False
+a|Required input field for on-premises use cases
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "sourceWorkingEnvironmentId": "string",
+  "migrationWorkingEnvironmentId": "string",
+  "migrationMappingDetails": [
+    {
+      "sourceVolumeUuid": "string",
+      "migratedVolumeUuid": "string",
+      "policyName": "string"
+    }
+  ],
+  "ip-space": "string"
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#migrationMappingDetails]
+[.api-collapsible-fifth-title]
+migrationMappingDetails
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|sourceVolumeUuid
+|string
+|False
+a|UUID of the source volume
+
+
+|migratedVolumeUuid
+|string
+|False
+a|UUID of the migrated volume
+
+
+|policyName
+|string
+|False
+a|Backup policy for the migrated volume
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

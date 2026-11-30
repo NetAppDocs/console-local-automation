@@ -1,0 +1,402 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-jobmanager-v2-jobs-summary.html'
+keywords: 'tenant job summary,job status,job types,created time filter,include sub-jobs'
+summary: 'Retrieve job summary by status in NetApp Console local deployment'
+---
+
+= Retrieve job summary by status in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a tenant-scoped job summary grouped by status. Use this to view the status of jobs in a local deployment, with options to include sub-jobs and apply time-based filters.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/jobmanager/v2/jobs/summary`#
+
+== Usage notes
+
+Sub-jobs are excluded by default and can be included using `includeSubJobs=true`. Supports the count API query filters and an optional RFC3339 created-time filter.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|jobTypes
+|string
+|query
+|False
+a|A comma-separated list of job types to include. Supported values: Backup, Compliance, Discovery, DRFailover, DRMigrate, DRFailback, DRTestFailover, DRTestTeardown, DRReplicationPlan, TenantOnboarding, DRCleanupSecondaryBackups, DRBackupRetention, Reconciliation, Reporting, DeleteApplicationMetadata, DRProtect.
+
+
+|jobStatus
+|string
+|query
+|False
+a|Single job status to include, for example, "Completed."
+
+
+|pluginCodes
+|string
+|query
+|False
+a|Comma-separated list of plugin codes to include.
+
+
+|createdTime
+|string
+|query
+|False
+a|Created-time lower bound, in ISO 8601 format. Cannot be combined with filters.
+
+* format: date-time
+
+
+|startDateTime
+|string
+|query
+|False
+a|Start-time lower bound, in ISO 8601 format.
+
+* format: date-time
+
+
+|endDateTime
+|string
+|query
+|False
+a|Start-time upper bound, in ISO 8601 format.
+
+* format: date-time
+
+
+|parentJobId
+|string
+|query
+|False
+a|Parent job identifier to include.
+
+
+|policyId
+|integer
+|query
+|False
+a|Policy identifier to include.
+
+* format: int64
+
+
+|protectionGroupId
+|integer
+|query
+|False
+a|Protection group identifier to include.
+
+* format: int64
+
+
+|hostId
+|integer
+|query
+|False
+a|Host identifier to include.
+
+* format: int64
+
+
+|keyword
+|string
+|query
+|False
+a|Keyword to include in the job search.
+
+
+|keywordExclude
+|string
+|query
+|False
+a|Keyword to exclude from the job search.
+
+
+|correlationId
+|string
+|query
+|False
+a|Correlation identifier to include.
+
+
+|search
+|string
+|query
+|False
+a|Legacy alias for keyword.
+
+
+|tags
+|string
+|query
+|False
+a|Comma-separated tags to include.
+
+
+|includeSubJobs
+|boolean
+|query
+|False
+a|Indicates whether to include sub-jobs in the summary. Defaults to false.
+
+* Default value:
+
+
+|isSystemTriggered
+|boolean
+|query
+|False
+a|Indicates whether to include only system-triggered jobs.
+
+
+|filters
+|string
+|query
+|False
+a|Optional created-time filter: `created_time` >=, <=, or == an RFC3339 timestamp. Cannot be combined with `createdTime`.
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns total and per-status job counts.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total
+|integer
+|False
+a|Total number of jobs in the summary.
+
+
+|new
+|integer
+|False
+a|Number of new jobs.
+
+
+|running
+|integer
+|False
+a|Number of running jobs.
+
+
+|completed
+|integer
+|False
+a|Number of completed jobs.
+
+
+|failed
+|integer
+|False
+a|Number of failed jobs.
+
+
+|queued
+|integer
+|False
+a|Number of queued jobs.
+
+
+|warning
+|integer
+|False
+a|Number of jobs completed with warnings.
+
+
+|retry
+|integer
+|False
+a|Number of jobs awaiting retry.
+
+
+|validating
+|integer
+|False
+a|Number of jobs being validated.
+
+
+|completed_with_verification_pending
+|integer
+|False
+a|Number of jobs completed with verification pending.
+
+
+|cancelled
+|integer
+|False
+a|Number of cancelled jobs.
+
+
+|completed_with_rman_cataloging_pending
+|integer
+|False
+a|Number of jobs completed with RMAN cataloging pending.
+
+
+|completed_with_verification_and_rman_cataloging_pending
+|integer
+|False
+a|Number of jobs completed with verification and RMAN cataloging pending.
+
+
+|completed_primary_backup
+|integer
+|False
+a|Number of jobs that completed the primary backup.
+
+
+|transferred_backup_to_vault
+|integer
+|False
+a|Number of jobs with backups transferred to vault.
+
+
+|transferred_backup_to_archive
+|integer
+|False
+a|Number of jobs with backups transferred to archive.
+
+
+|cancelling
+|integer
+|False
+a|Number of jobs being cancelled.
+
+
+|timed_out
+|integer
+|False
+a|Number of timed-out jobs.
+
+
+|skipped
+|integer
+|False
+a|Number of skipped jobs.
+
+
+|none
+|integer
+|False
+a|Number of jobs without a status.
+
+
+|===
+
+
+== Response
+
+```
+Status: 400, Invalid query parameter.
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

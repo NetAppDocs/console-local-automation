@@ -1,0 +1,1063 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'asset/get-organizations-systems.html'
+keywords: 'systems list,organization systems,systems in organization,organization overview,system details'
+summary: 'List systems in an organization in NetApp Console local deployment'
+---
+
+= List systems in an organization in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves all systems within the specified organization. Use this to view the systems available in your organization.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/organizations/{organization_id}/systems`#
+
+== Usage notes
+
+Lists all systems in the specified organization.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Identifier for an organization.
+
+
+|count
+|string
+|query
+|False
+a|Indicates if the total number of resources should be returned in the response object.
+
+URL examples: "count=true"
+
+OpenAPI examples: "true"
+
+
+|filter
+|string
+|query
+|False
+a|Specifies which fields should be matched in order to return a resource when listing a collection.
+
+Supported operators:
+
+* eq - Equality
+* lt/gt - Less than/greater than
+* lte/gte - Less than or equal to/greater than or equal to
+
+URL example: "filter=field%20eq%20%27value%27"
+
+OpenAPI examples: "field eq 'value'"
+
+
+|include
+|string
+|query
+|False
+a|Specifies which fields should be returned when listing a collection.
+
+URL examples: "include=id", "include=id,name"
+
+OpenAPI examples: "id"
+
+
+|limit
+|string
+|query
+|False
+a|Specifies the maximum number of resources to return when listing a collection.
+
+URL examples: "limit=2"
+
+OpenAPI examples: "2"
+
+
+|metadata
+|string
+|query
+|False
+a|Indicates if the metadata should be returned in the response object.
+
+URL examples: "metadata=true"
+
+OpenAPI examples: "true"
+
+
+|orderBy
+|string
+|query
+|False
+a|Indicates the sort order of resources when listing a collection.
+
+URL examples: "orderBy=name", "orderBy=name%20desc"
+
+OpenAPI examples: "name desc"
+
+
+|skip
+|string
+|query
+|False
+a|Specifies the number of resources to skip when listing a collection.
+
+URL examples: "skip=1"
+
+OpenAPI examples: "1"
+
+
+|===
+
+== Response
+
+```
+Status: 200, OK
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|integer
+|False
+a|Total number of resources in the collection that match the query.
+
+
+|items
+|array[link:#system_1_0_get_response_body[system_1.0_get_response_body]]
+|True
+a|Systems in the collection.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "count": 3,
+  "items": [
+    {
+      "brokenShelfCount": 0,
+      "degradedHaPairCount": 0,
+      "failedDiskCount": 0,
+      "fleetIds": [
+        "9b0ee210-70a0-4158-b025-0decde66e4de",
+        "1a2b3c4d-5678-90ab-cdef-1234567890ab"
+      ],
+      "id": "c08d213b-3c38-4c07-bde0-852ef821b815",
+      "labels": [
+        {
+          "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+          "isInherited": false,
+          "isOverride": false,
+          "key": "Site",
+          "keyLower": "site",
+          "metadata": {
+            "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+            "creationTimestamp": "2026-01-09T15:30:45.123456Z",
+            "modificationTimestamp": "2026-01-09T15:30:45.123456Z",
+            "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+          },
+          "provenance": "RULE",
+          "ruleId": "3f1a9c20-8e47-4b6d-a2c1-5e90d4b8f123",
+          "value": "RTP",
+          "valueLower": "rtp"
+        }
+      ],
+      "managementAddresses": [
+        "10.10.1.2",
+        "10.10.1.3"
+      ],
+      "metadata": {
+        "modificationTimestamp": "2026-01-09T15:30:45.123456Z"
+      },
+      "metrics": {
+        "antiRansomwareProtectionPercent": 90,
+        "throughput": {
+          "total": 524288000
+        }
+      },
+      "name": "system-01",
+      "organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
+      "portsDownCount": 0,
+      "security": {
+        "certificateExpiryTime": "2026-02-08T15:30:45.123456Z",
+        "compliancePercent": 100,
+        "fipsEnabled": "YES"
+      },
+      "space": {
+        "capacityAvailable": 3298534883328,
+        "capacityTotal": 5497558138880
+      },
+      "state": "ONLINE",
+      "status": "REACHABLE",
+      "systemType": "ONTAP",
+      "systemVersion": "9.18.1",
+      "type": "application/vnd.netapp.bxp.system",
+      "version": "1.0",
+      "workingEnvironmentId": "OnPremWorkingEnvironment-KxESQhek"
+    },
+    {
+      "fleetIds": [
+        "1a2b3c4d-5678-90ab-cdef-1234567890ab"
+      ],
+      "id": "a7f9c2d1-4b6e-4c89-9d3f-1a8e7c5b9f2e",
+      "labels": [
+        {
+          "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+          "isInherited": false,
+          "isOverride": false,
+          "key": "Site",
+          "keyLower": "site",
+          "metadata": {
+            "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+            "creationTimestamp": "2026-01-09T14:22:10.987654Z",
+            "modificationTimestamp": "2026-01-09T14:22:10.987654Z",
+            "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+          },
+          "provenance": "RULE",
+          "ruleId": "3f1a9c20-8e47-4b6d-a2c1-5e90d4b8f123",
+          "value": "RTP",
+          "valueLower": "rtp"
+        }
+      ],
+      "managementAddresses": [
+        "fd20:8b1e:b258:2020::428"
+      ],
+      "metadata": {
+        "modificationTimestamp": "2026-01-09T14:22:10.987654Z"
+      },
+      "metrics": {
+        "antiRansomwareProtectionPercent": 10,
+        "throughput": {
+          "total": 314572800
+        }
+      },
+      "name": "system-02",
+      "nodeCount": 4,
+      "organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
+      "security": {
+        "certificateExpiryTime": "2026-01-24T14:22:10.987654Z",
+        "compliancePercent": 36.4,
+        "fipsEnabled": "NO"
+      },
+      "serialNumber": "88-12345678",
+      "space": {
+        "capacityAvailable": 1649267441664,
+        "capacityTotal": 2748779069440
+      },
+      "status": "REACHABLE",
+      "systemType": "STORAGEGRID",
+      "systemVersion": "11.8.0",
+      "type": "application/vnd.netapp.bxp.system",
+      "version": "1.0",
+      "workingEnvironmentId": "8c4f2e91-5a3b-4d7c-9e1f-6b0a2c8d4e7f"
+    },
+    {
+      "fleetIds": [
+        "1a2b3c4d-5678-90ab-cdef-1234567890ab"
+      ],
+      "id": "600A0B80006306F400000000674A4DD5",
+      "labels": [
+        {
+          "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+          "isInherited": false,
+          "isOverride": false,
+          "key": "Site",
+          "keyLower": "site",
+          "metadata": {
+            "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+            "creationTimestamp": "2026-01-08T10:14:22.654321Z",
+            "modificationTimestamp": "2026-01-08T10:14:22.654321Z",
+            "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+          },
+          "provenance": "RULE",
+          "ruleId": "3f1a9c20-8e47-4b6d-a2c1-5e90d4b8f123",
+          "value": "RTP",
+          "valueLower": "rtp"
+        }
+      ],
+      "managementAddresses": [
+        "10.10.2.5"
+      ],
+      "metadata": {
+        "modificationTimestamp": "2026-01-08T10:14:22.654321Z"
+      },
+      "metrics": {
+        "antiRansomwareProtectionPercent": 0,
+        "throughput": {
+          "total": 268435456
+        }
+      },
+      "model": "E4060",
+      "name": "system-03",
+      "organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
+      "security": {
+        "certificateExpiryTime": "2026-03-15T10:14:22.654321Z",
+        "compliancePercent": 66.7,
+        "fipsEnabled": "PARTIAL"
+      },
+      "serialNumber": "404882000609",
+      "space": {
+        "capacityAvailable": 1099511627776,
+        "capacityTotal": 2199023255552
+      },
+      "status": "REACHABLE",
+      "systemType": "ESERIES",
+      "systemVersion": "11.80.1",
+      "type": "application/vnd.netapp.bxp.system",
+      "version": "1.0",
+      "workingEnvironmentId": "46a775b8-0394-4941-8b2f-892cc319a291"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#label_1_0_metadata]
+[.api-collapsible-fifth-title]
+label_1.0_metadata
+
+Metadata associated with a label.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#label_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+label_1.0_get_response_body
+
+A key-value pair on an inventory object, with assignment provenance and inheritance metadata.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier of this label instance.
+
+
+|inheritedFromField
+|string
+|False
+a|Dotted field name of the parent object this label was inherited from, such as
+svm.name, cluster.name, or volume.name. Present when isInherited is true.
+
+
+|isInherited
+|boolean
+|False
+a|True when this label arrived via parent-to-child cascade.
+
+
+|isOverride
+|boolean
+|False
+a|True when this object's value for the key wins over an inherited parent value.
+
+
+|key
+|string
+|False
+a|Catalog key of the label.
+
+
+|keyLower
+|string
+|False
+a|The lowercase value of the `key` field. Useful for case-insensitive filtering.
+
+
+|metadata
+|link:#label_1_0_metadata[label_1.0_metadata]
+|False
+a|Metadata associated with a label.
+
+
+|provenance
+|string
+|False
+a|Specifies how this label is assigned.
+Defined values are:
+
+* "MANUAL" - Assigned by a user on this object.
+* "RULE" - Applied by a labeling rule (including when inherited onto a child).
+
+
+|ruleId
+|string
+|False
+a|Identifier of the labeling rule that applied this label. Present when provenance is RULE.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.label"
+
+
+|value
+|string
+|False
+a|Value of the label.
+
+
+|valueLower
+|string
+|False
+a|The lowercase value of the `value` field. Useful for case-insensitive filtering.
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
+[#common_1_0_inventory_metadata]
+[.api-collapsible-fifth-title]
+common_1.0_inventory_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|===
+
+
+[#throughput]
+[.api-collapsible-fifth-title]
+throughput
+
+Throughput metrics for the system.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total
+|number
+|False
+a|The rate of throughput observed on the system, in bytes per second.
+
+
+|===
+
+
+[#system_1_0_metrics]
+[.api-collapsible-fifth-title]
+system_1.0_metrics
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|antiRansomwareProtectionPercent
+|number
+|False
+a|The percentage of storage objects protected by anti-ransomware features.
+
+
+|throughput
+|link:#throughput[throughput]
+|False
+a|Throughput metrics for the system.
+
+
+|===
+
+
+[#security]
+[.api-collapsible-fifth-title]
+security
+
+Security related information for the system.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|certificateExpiryTime
+|string
+|False
+a|The expiration time of the system's SSL certificate, in ISO 8601 format.
+
+
+|compliancePercent
+|number
+|False
+a|Percentage of security best practices that the system has configured, in the range [0, 100].
+
+
+|fipsEnabled
+|string
+|False
+a|Indicates whether or not the system is FIPS compliant.
+Defined values are:
+
+* "YES" - The system is FIPS compliant.
+* "NO" - The system is not FIPS compliant.
+* "PARTIAL" - The system is partially FIPS compliant. This applies to E-Series systems and occurs when only some storage pools are FIPS compliant.
+
+
+|===
+
+
+[#system_1_0_space]
+[.api-collapsible-fifth-title]
+system_1.0_space
+
+Capacity information for the system.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|capacityAvailable
+|integer
+|False
+a|Capacity available in bytes.
+
+
+|capacityTotal
+|integer
+|False
+a|Total capacity in bytes.
+
+
+|===
+
+
+[#system_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+system_1.0_get_response_body
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|brokenShelfCount
+|integer
+|False
+a|Number of shelves in the system that are not in an OK state.
+Populated for ONTAP systems only. Omitted for StorageGRID and E-Series systems.
+
+* example: 0
+
+
+|degradedHaPairCount
+|integer
+|False
+a|Number of HA pairs in the system where either partner's HA state is not healthy.
+Populated for ONTAP systems only. Omitted for StorageGRID and E-Series systems.
+
+* example: 0
+
+
+|failedDiskCount
+|integer
+|False
+a|Number of disks in the system with container type broken.
+Populated for ONTAP systems only. Omitted for StorageGRID and E-Series systems.
+
+* example: 0
+
+
+|fleetIds
+|array[string]
+|False
+a|List of identifiers for the fleets that the system belongs to.
+
+
+|id
+|string
+|False
+a|Identifier of the system.
+
+
+|labels
+|array[link:#label_1_0_get_response_body[label_1.0_get_response_body]]
+|False
+a|List of labels on an inventory object.
+
+
+|managementAddresses
+|array[string]
+|False
+a|List of management IP addresses (IPv4 and IPV6) or fully qualified domain names (FQDN).
+
+
+|metadata
+|link:#common_1_0_inventory_metadata[common_1.0_inventory_metadata]
+|False
+a|Metadata associated with the resource.
+
+
+|metrics
+|link:#system_1_0_metrics[system_1.0_metrics]
+|False
+a|
+
+|model
+|string
+|False
+a|The system model identifier.
+Populated for E-Series systems only. Omitted for ONTAP and StorageGRID systems.
+
+* example: E4060
+
+
+|name
+|string
+|False
+a|System name.
+
+
+|nodeCount
+|number
+|False
+a|Number of nodes in the system, including storage, admin, and API gateway nodes.
+Populated for StorageGRID systems only. Omitted for ONTAP and E-Series systems.
+
+* example: 4
+
+
+|organizationId
+|string
+|False
+a|Identifier for an organization.
+
+
+|portsDownCount
+|integer
+|False
+a|Number of network ethernet ports in the system with a down link state.
+Populated for ONTAP systems only. Omitted for StorageGRID and E-Series systems.
+
+* example: 0
+
+
+|security
+|link:#security[security]
+|False
+a|Security related information for the system.
+
+
+|serialNumber
+|string
+|False
+a|Serial number of the system.
+Populated for StorageGRID and E-Series systems. Omitted for ONTAP systems.
+
+* STORAGEGRID - License serial number of the grid.
+* ESERIES - Chassis serial number of the array.
+* example: 88-12345678
+
+
+|space
+|link:#system_1_0_space[system_1.0_space]
+|False
+a|Capacity information for the system.
+
+
+|state
+|string
+|False
+a|The operational state of the system.
+Populated for ONTAP systems only. Omitted for StorageGRID and E-Series systems.
+Defined values are:
+
+* "ONLINE" - The cluster is online and healthy.
+* "DEGRADED" - The cluster is online but in a degraded health state.
+* "OFFLINE" - The cluster is offline.
+* "UNKNOWN" - The cluster operational state cannot be determined.
+* enum: ["ONLINE", "DEGRADED", "OFFLINE", "UNKNOWN"]
+* example: ONLINE
+
+
+|status
+|string
+|False
+a|The reachability status of the system.
+Defined values are:
+
+* "REACHABLE" - The cluster is reachable and operational.
+* "UNREACHABLE" - The cluster is not reachable.
+* "UNKNOWN" - The reachability status cannot be determined (e.g. monitoring data is stale or unavailable).
+
+
+|systemType
+|string
+|False
+a|The type of the system. Defined values are:
+
+* "ONTAP" - An on-premises ONTAP system.
+* "STORAGEGRID" - A StorageGRID system.
+* "ESERIES" - An E-Series system.
+* enum: ["ONTAP", "STORAGEGRID", "ESERIES"]
+* example: ONTAP
+
+
+|systemVersion
+|string
+|False
+a|The version of the system.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+*** "application/vnd.netapp.bxp.system"
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|workingEnvironmentId
+|string
+|False
+a|Identifier for the asset's system.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

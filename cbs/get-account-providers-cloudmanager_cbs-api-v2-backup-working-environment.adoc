@@ -1,0 +1,174 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v2-backup-working-environment.html'
+keywords: 'backup details,backup recovery,working environment,backup policy,metrocluster id,maximum transfer'
+summary: 'Retrieve the details of all systems that are backed up in NetApp Console local deployment'
+---
+
+= Retrieve the details of all systems that are backed up in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the details of all systems that are backed up using the NetApp Backup and Recovery service within an account. Use this to view backup enablement status, catalog enablement status, auto enablement status, maximum transfer status, backup policy details, and remote MetroCluster ID.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/backup/working-environment`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+It retrieves backup enablement status, catalog enablement status, auto enablement status, maximum transfer status, backup policy details, and remote MetroCluster ID.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment
+|array[link:#working-environment[working-environment]]
+|False
+a|Systems
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "working-environment": [
+    {
+      "id": "string",
+      "name": "string",
+      "publicId": "string",
+      "clusterId": "string",
+      "ontapVersion": "string",
+      "status": "string",
+      "type": "string",
+      "provider": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#working-environment]
+[.api-collapsible-fifth-title]
+working-environment
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the system
+
+
+|name
+|string
+|False
+a|Name of the system
+
+
+|publicId
+|string
+|False
+a|Public ID of the system
+
+
+|clusterId
+|string
+|False
+a|ONTAP cluster ID of the system
+
+
+|ontapVersion
+|string
+|False
+a|ONTAP version of the system
+
+
+|status
+|string
+|False
+a|Status of the system
+
+
+|type
+|string
+|False
+a|Type of the system
+
+
+|provider
+|string
+|False
+a|Object storage provider used for the backups of the system
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

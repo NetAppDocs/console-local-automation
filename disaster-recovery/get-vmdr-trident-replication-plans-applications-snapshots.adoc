@@ -1,0 +1,272 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-replication-plans-applications-snapshots.html'
+keywords: 'snapshots,list snapshots,application snapshots,disaster recovery,replication plans'
+summary: 'List application snapshots in NetApp Console local deployment'
+---
+
+= List application snapshots in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of application snapshots in a NetApp Console local deployment. Use this to view available snapshots for disaster recovery purposes.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/replication-plans/{rp_id}/applications/{app_id}/snapshots`#
+
+== Usage notes
+
+Lists application snapshots. Required roles: Disaster Recovery Admin, Disaster Recovery Application Admin, Disaster Recovery Failover Admin, or Disaster Recovery Viewer.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|rp_id
+|string
+|path
+|True
+a|Trident replication plan UUID.
+
+* format: uuid
+
+
+|app_id
+|string
+|path
+|True
+a|Application UUID within the replication plan.
+
+* format: uuid
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+* format: int64
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+* format: int64
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|on_destination
+|boolean
+|query
+|False
+a|When set to true, queries the destination cluster. When false or not set, queries the source cluster.
+
+|===
+
+== Response
+
+```
+Status: 200, Paginated snapshots for the application.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#PaginatedLinks[PaginatedLinks]
+|False
+a|PaginatedLinks represents the Links for a paginated response.
+
+
+|total_records
+|integer
+|False
+a|Total number of records that match the request.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned in this response.
+
+
+|records
+|array[link:#records[records]]
+|False
+a|List of records.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "_links": {
+    "next": {
+      "href": "/api/resourcelink"
+    }
+  },
+  "records": [
+    "object"
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#PaginatedLinks]
+[.api-collapsible-fifth-title]
+PaginatedLinks
+
+PaginatedLinks represents the Links for a paginated response.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#records]
+[.api-collapsible-fifth-title]
+records
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

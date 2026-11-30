@@ -1,0 +1,235 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-object-storage.html'
+keywords: 'cloud provider,bucket creation,object storage,cloud manager,create bucket,object lock'
+summary: 'Create a bucket for a cloud provider in NetApp Console local deployment'
+---
+
+= Create a bucket for a cloud provider in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Creates a bucket for a specified cloud provider in a local deployment. Use this to manage storage resources within your NetApp Console environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/object-storage`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|credential-id
+|string
+|query
+|False
+a|Credential ID for the SGWS or ONTAP S3 provider
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|job-id
+|string
+|header
+|True
+a|Job ID for the create bucket operation
+
+
+|authorization
+|string
+|header
+|True
+a|Authorization token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Agent ID
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|provider
+|string
+|True
+a|Cloud provider
+
+
+|region
+|string
+|True
+a|Region
+
+
+|object-lock
+|string
+|True
+a|Object lock mode
+
+
+|object-store-name
+|string
+|True
+a|Object store name
+
+
+|tags
+|array[link:#tags[tags]]
+|False
+a|Tags of the bucket
+
+
+|sgws
+|link:#sgws[sgws]
+|False
+a|StorageGRID object store settings
+
+
+|ontap-s3
+|link:#ontap-s3[ontap-s3]
+|False
+a|ONTAP S3 object store settings
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "provider": "string",
+  "region": "string",
+  "object-lock": "string",
+  "object-store-name": "string",
+  "tags": [
+    {
+      "key": "string",
+      "value": "string"
+    }
+  ],
+  "sgws": {
+    "credential-id": "string"
+  },
+  "ontap-s3": {
+    "credential-id": "string"
+  }
+}
+====
+
+== Response
+
+```
+Status: 202, Default Response
+```
+
+
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#tags]
+[.api-collapsible-fifth-title]
+tags
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|key
+|string
+|True
+a|Tag key
+
+
+|value
+|string
+|True
+a|Tag value
+
+
+|===
+
+
+[#sgws]
+[.api-collapsible-fifth-title]
+sgws
+
+StorageGRID object store settings
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|credential-id
+|string
+|True
+a|ID of the stored StorageGRID credentials
+
+
+|===
+
+
+[#ontap-s3]
+[.api-collapsible-fifth-title]
+ontap-s3
+
+ONTAP S3 object store settings
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|credential-id
+|string
+|True
+a|ID of the stored ONTAP S3 credentials
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

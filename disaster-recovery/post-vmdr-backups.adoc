@@ -1,0 +1,269 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-backups.html'
+keywords: 'backup initiation,replication plan,ontap backups,initiate backup,vmdr backup'
+summary: 'Initiate a backup for a replication plan in NetApp Console local deployment'
+---
+
+= Initiate a backup for a replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Initiates a backup for a replication plan. Use this to back up the specified plan as part of your disaster recovery strategy.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/backups`#
+
+== Usage notes
+
+Initiates a backup for the specified replication plan.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|plan_id
+|string
+|False
+a|UUID of the replication plan.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "plan_id": "793d6f99-611d-4e5c-a0d9-7bf061533b1c"
+}
+====
+
+== Response
+
+```
+Status: 202, Accepted
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|link:#JobLink[JobLink]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": {
+    "_links": {
+      "self": {
+        "href": "/api/resourcelink"
+      }
+    },
+    "uuid": "string"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#body]
+[.api-collapsible-fifth-title]
+body
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|plan_id
+|string
+|False
+a|UUID of the replication plan.
+
+
+|===
+
+
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#JobLink]
+[.api-collapsible-fifth-title]
+JobLink
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|uuid
+|string
+|False
+a|The UUID of the asynchronous job that is triggered by a POST, PATCH, or DELETE operation.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

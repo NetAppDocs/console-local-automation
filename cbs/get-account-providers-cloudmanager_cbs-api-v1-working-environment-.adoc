@@ -1,0 +1,162 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-.html'
+keywords: 'system details,system region,cloud provider,ontap version,total volumes,working environment'
+summary: 'Retrieve system details in NetApp Console local deployment'
+---
+
+= Retrieve system details in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the details of a specific system, including its name, region, status, type, cloud provider, provider account ID, ONTAP version, and total volumes count. Use this to gain insights into system configurations and performance.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+This API endpoint retrieves the name, region, status, type, cloud-provider, provider-accountId, ontap-version, and total-volumes-count of a specific system.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|partial
+|boolean
+|query
+|False
+a|Returns only a partial response without a volumes count for a system
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the system
+
+
+|cluster-uuid
+|string
+|False
+a|UUID of the ONTAP cluster of the system
+
+
+|name
+|string
+|False
+a|Name of the system
+
+
+|region
+|string
+|False
+a|Region of the system
+
+
+|status
+|string
+|False
+a|Status of the system
+
+
+|ontap-version
+|string
+|False
+a|ONTAP version of the system
+
+
+|type
+|string
+|False
+a|Type of the system
+
+
+|provider
+|string
+|False
+a|Provider of the system
+
+
+|total-volumes-count
+|string
+|False
+a|Total number of volumes in the system
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "cluster-uuid": "string",
+  "name": "string",
+  "region": "string",
+  "status": "string",
+  "ontap-version": "string",
+  "type": "string",
+  "provider": "string",
+  "total-volumes-count": "string"
+}
+====
+

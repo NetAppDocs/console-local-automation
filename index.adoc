@@ -22,6 +22,8 @@ indexpage:
       url: "/agentic/get-configs.html"
     - title: Alerts
       url: "/alerts/get-alerts-.html"
+    - title: Autonomous Engine
+      url: "/autonomous-engine/get-catalog.html"
     - title: Assets
       url: "/asset/get-organizations-aggregates.html"
     - title: Federation
@@ -30,6 +32,12 @@ indexpage:
       url: "/tenancyv4/get-fleets.html"
     - title: Storage management
       url: "/storage-management/get-v1-organizations-capacitypolicies.html"
+  - title: Data services
+    links:
+    - title: Backup and Recovery
+      url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment.html"
+    - title: Disaster Recovery
+      url: "/disaster-recovery/get-cm-adapter-about.html"
   - title: More resources
     links:
     - title: NetApp Console local deployment documentation

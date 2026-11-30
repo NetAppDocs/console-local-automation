@@ -1,0 +1,92 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v2-catalog-re-index.html'
+keywords: 're-index,catalog,cloudmanager,netapp console,cloud systems'
+summary: 'Re-index the catalog for all systems in an account in NetApp Console local deployment'
+---
+
+= Re-index the catalog for all systems in an account in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Re-indexes the catalog for all systems in an account in a local deployment of NetApp Console. Use this to ensure that the catalog reflects the latest system information and data.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/catalog/re-index`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Re-indexes the catalog for all of the systems in an account
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

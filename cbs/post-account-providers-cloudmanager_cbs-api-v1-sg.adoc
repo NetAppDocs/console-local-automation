@@ -1,0 +1,138 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-sg.html'
+keywords: 'netapp console,storagegrid server,storagegrid discovery,discover storagegrid,netapp storagegrid'
+summary: 'Discover a new StorageGRID WebScale server in NetApp Console local deployment'
+---
+
+= Discover a new StorageGRID WebScale server in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Discovers a new StorageGRID server in the NetApp Console. Use this to integrate additional StorageGRID resources into your local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/sg`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|admin-host
+|string
+|True
+a|StorageGRID admin host IP address.
+
+
+|admin-username
+|string
+|True
+a|StorageGRID admin username.
+
+
+|admin-password
+|string
+|True
+a|StorageGRID admin password.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "admin-host": "string",
+  "admin-username": "string",
+  "admin-password": "string"
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the StorageGRID server
+
+
+|id
+|string
+|False
+a|ID of the StorageGRID server
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "name": "string",
+  "id": "string"
+}
+====
+

@@ -1,0 +1,397 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-failovers.html'
+keywords: 'failover,replication plan,vmdr,initiate failover,replication failover'
+summary: 'Initiate a failover for a replication plan in NetApp Console local deployment'
+---
+
+= Initiate a failover for a replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Initiates a failover for the specified replication plan. Use this to manage disaster recovery operations effectively within your local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/failovers`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|UUID of the replication plan.
+
+
+|reqtype
+|string
+|False
+a|Option to specify the failover request type.
+
+
+|latest_snapshot
+|boolean
+|False
+a|Option to specify if the latest snapshot should be used.
+
+
+|latest_platform_snapshot
+|boolean
+|False
+a|Option to use the latest snapshot common to the source and destination when breaking SnapMirror. No snapshot to restore is sent to ONTAP when this option is true.
+
+* example: true
+
+
+|snapshot_id
+|string
+|False
+a|Comma-separated UUIDs of the snapshots to be used if `latest_snapshot` is false.
+
+
+|platform_snapshots
+|array[link:#platform_snapshots[platform_snapshots]]
+|False
+a|Array of platform-specific snapshot data with datastore mappings.
+
+
+|force_failover
+|boolean
+|False
+a|Option to specify if the failover should be forced.
+
+
+|skip_protect
+|boolean
+|False
+a|Option to specify to skip protection.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "cef0cbf3-6458-4f13-a418-ee4d7e7505dd",
+  "reqtype": "testfailover",
+  "latest_snapshot": true,
+  "latest_platform_snapshot": true,
+  "snapshot_id": "2a634342-1612-4370-b3c2-e77a68f97bbd,d7e14ea8-50e1-4df1-bab1-750d65bf6e00,fe059583-1914-475b-a8bd-eac25f7fc78d",
+  "platform_snapshots": [
+    {
+      "snapshot_id": "string",
+      "datastore_id": "string"
+    }
+  ],
+  "force_failover": false,
+  "skip_protect": false
+}
+====
+
+== Response
+
+```
+Status: 202, Accepted
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|link:#JobLink[JobLink]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": {
+    "_links": {
+      "self": {
+        "href": "/api/resourcelink"
+      }
+    },
+    "uuid": "string"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#platform_snapshots]
+[.api-collapsible-fifth-title]
+platform_snapshots
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|snapshot_id
+|string
+|False
+a|Snapshot ID
+
+
+|datastore_id
+|string
+|False
+a|Datastore ID
+
+
+|===
+
+
+[#VmdrFailoverRequest]
+[.api-collapsible-fifth-title]
+VmdrFailoverRequest
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|UUID of the replication plan.
+
+
+|reqtype
+|string
+|False
+a|Option to specify the failover request type.
+
+
+|latest_snapshot
+|boolean
+|False
+a|Option to specify if the latest snapshot should be used.
+
+
+|latest_platform_snapshot
+|boolean
+|False
+a|Option to use the latest snapshot common to the source and destination when breaking SnapMirror. No snapshot to restore is sent to ONTAP when this option is true.
+
+* example: true
+
+
+|snapshot_id
+|string
+|False
+a|Comma-separated UUIDs of the snapshots to be used if `latest_snapshot` is false.
+
+
+|platform_snapshots
+|array[link:#platform_snapshots[platform_snapshots]]
+|False
+a|Array of platform-specific snapshot data with datastore mappings.
+
+
+|force_failover
+|boolean
+|False
+a|Option to specify if the failover should be forced.
+
+
+|skip_protect
+|boolean
+|False
+a|Option to specify to skip protection.
+
+
+|===
+
+
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#JobLink]
+[.api-collapsible-fifth-title]
+JobLink
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|uuid
+|string
+|False
+a|The UUID of the asynchronous job that is triggered by a POST, PATCH, or DELETE operation.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

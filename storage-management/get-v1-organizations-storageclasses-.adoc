@@ -58,11 +58,11 @@ Storage class retrieved successfully.
 
 * By default and when the Accept header is `application/vnd.netapp.bxp.storageclass+json`:
 +
-The response returned will contain only `id` and `name` of the policies associated with it. For example, Default Storage Class Response.
+The response returned contains only `id` and `name` of the policies associated with it. For example, Default Storage Class Response.
 
 * When Accept header is `application/vnd.netapp.bxp.storageclass.extended+json`:
 +
-The response returned will contain complete details of the policies associated with it. For example, Extended Storage Class Response.
+The response returned contains complete details of the policies associated with it. For example, Extended Storage Class Response.
 
 
 
@@ -165,7 +165,7 @@ Defined values are:
     "id": "b336b8c1-b388-43e4-8f85-4ca84121ebda",
     "name": "General Purpose Capacity Policy"
   },
-  "description": "Configuration for high performance workloads",
+  "description": "Configuration for high performance workloads.",
   "id": "0fedcba9-8765-4321-0fed-cba987654321",
   "metadata": {
     "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",

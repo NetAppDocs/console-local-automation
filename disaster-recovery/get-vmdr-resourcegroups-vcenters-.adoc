@@ -1,0 +1,325 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-resourcegroups-vcenters-.html'
+keywords: 'vcenter details,resource group,vcenter id,resource groups,vcenter resource'
+summary: 'Retrieve resource group details for a vCenter in NetApp Console local deployment'
+---
+
+= Retrieve resource group details for a vCenter in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the resource group details for a specified vCenter in a NetApp Console local deployment. Use this to review and manage your vCenter resource configurations effectively.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/resourcegroups/vcenters/{id}`#
+
+== Usage notes
+
+Retrieves the resource group details for the specified vCenter ID.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|ID of the vCenter.
+
+|===
+
+== Response
+
+```
+Status: 200, Successful response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_records
+|integer
+|False
+a|Total number of records.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned.
+
+
+|records
+|array[link:#VmdrResourceGroupVcenter[VmdrResourceGroupVcenter]]
+|False
+a|List of records.
+
+
+|_links
+|link:#_links[_links]
+|False
+a|Links to related resources.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "records": [
+    {
+      "id": "string",
+      "name": "string",
+      "description": "string",
+      "resources": [
+        {
+          "id": "string",
+          "name": "string",
+          "vcenter_id": "string",
+          "vcenter_name": "string",
+          "site_id": "string",
+          "site_name": "string",
+          "data_center": "string"
+        }
+      ]
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#resources]
+[.api-collapsible-fifth-title]
+resources
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the resource.
+
+
+|name
+|string
+|False
+a|Name of the resource.
+
+
+|vcenter_id
+|string
+|False
+a|ID of the vCenter.
+
+
+|vcenter_name
+|string
+|False
+a|Name of the vCenter.
+
+
+|site_id
+|string
+|False
+a|ID of the site.
+
+
+|site_name
+|string
+|False
+a|Name of the site.
+
+
+|data_center
+|string
+|False
+a|Name of the data center.
+
+
+|===
+
+
+[#VmdrResourceGroupVcenter]
+[.api-collapsible-fifth-title]
+VmdrResourceGroupVcenter
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the resource group.
+
+
+|name
+|string
+|False
+a|Name of the resource group.
+
+
+|description
+|string
+|False
+a|Description of the resource group.
+
+
+|editallowed
+|boolean
+|False
+a|Indicates if editing is allowed.
+
+
+|protected
+|boolean
+|False
+a|Indicates if the resource group is protected.
+
+
+|resources
+|array[link:#resources[resources]]
+|False
+a|
+
+|===
+
+
+[#next]
+[.api-collapsible-fifth-title]
+next
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+Links to related resources.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#next[next]
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

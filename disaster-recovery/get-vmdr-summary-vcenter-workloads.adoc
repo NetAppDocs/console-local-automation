@@ -1,0 +1,281 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-summary-vcenter-workloads.html'
+keywords: 'vcenter workloads,discovered vms,protection metadata,disaster recovery,tenant scoped'
+summary: 'List VMware workloads for the dashboard in NetApp Console local deployment'
+---
+
+= List VMware workloads for the dashboard in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a tenant-scoped paginated list of discovered VMware workloads, including their protection metadata. Use this to view the VMs available for disaster recovery management.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/summary/vcenter/workloads`#
+
+== Usage notes
+
+Returns a tenant-scoped paginated list of discovered VMs with their protection metadata. Required roles: Disaster Recovery Viewer or higher.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+* format: int64
+
+
+|limit
+|integer
+|query
+|False
+a|Page size. Defaults to 20 and is clamped to a maximum of 100.
+
+* format: int64
+* Default value: 20
+* Max value: 100
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|protected
+|boolean
+|query
+|False
+a|When set to true, returns VMs referenced by active replication plans; when false, returns VMs not referenced by active replication plans.
+
+* Default value:
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the vmware workloads page
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_records
+|integer
+|True
+a|Total number of records that match the request.
+
+
+|num_records
+|integer
+|True
+a|Number of records returned in this response.
+
+
+|records
+|array[link:#VmWorkloadRecord[VmWorkloadRecord]]
+|True
+a|List of virtual machine workloads.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "total_records": 0,
+  "num_records": 0,
+  "records": [
+    {
+      "name": "string",
+      "vcenter_id": "string",
+      "vcenter_name": "string",
+      "datacenter_name": "string",
+      "datastores": [
+        "string"
+      ],
+      "resource_group_name": "string",
+      "replication_plan_name": "string",
+      "protected": false
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#VmWorkloadRecord]
+[.api-collapsible-fifth-title]
+VmWorkloadRecord
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|
+
+|vcenter_id
+|string
+|True
+a|
+
+|vcenter_name
+|string
+|True
+a|
+
+|datacenter_name
+|string
+|False
+a|
+
+|datastores
+|array[string]
+|False
+a|Names of the discovered datastores associated with the VM.
+
+
+|resource_group_name
+|string
+|False
+a|
+
+|replication_plan_name
+|string
+|False
+a|
+
+|number_of_cpu
+|integer
+|False
+a|
+
+|memory_mb
+|integer
+|False
+a|Memory in MB
+
+
+|protected
+|boolean
+|True
+a|Indicates whether the VM is referenced by a replication plan.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

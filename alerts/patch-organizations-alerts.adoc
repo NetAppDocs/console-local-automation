@@ -1,0 +1,803 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'alerts/patch-organizations-alerts.html'
+keywords: 'organization alerts,create alert,replace alert,new alert resource,organization scoped alert,alert resource'
+summary: 'Create or replace alerts for an organization in NetApp Console local deployment'
+---
+
+= Create or replace alerts for an organization in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Creates or replaces alerts for an organization. Use this to manage alert configurations within a NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-patch]#PATCH# [.api-doc-code-block]#`/organizations/{organization_id}/alerts`#
+
+== Usage notes
+
+Creates a new alert resource if it doesn't exist or replaces the resource if it already exists, scoped to an organization.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Unique identifier of the organization to which the user belongs.
+
+
+|===
+
+== Request Body
+
+Indicates the desired values for the alert resource that is to be created or replaced.
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|items
+|array[link:#items[items]]
+|True
+a|
+
+|metadata
+|link:#type_bxp_metadata[type_bxp_metadata]
+|False
+a|Metadata associated with the resource.
+
+
+|organizationId
+|string
+|True
+a|Unique identifier of the organization to which the alerts belongs.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "items": [
+    {
+      "alertDetails": "AutoSupport HTTPS Transport Disabled",
+      "alertId": "666a3f38-d4fa-5b62-a391-a69029758d32",
+      "alertObjectId": "666a3f38-d4fa-5b62-a391-a69029758e56",
+      "alertObjectName": "cl001",
+      "alertObjectType": "CLUSTER",
+      "associatedObjects": [
+        {
+          "objectId": "666a3f38-d4fa-5b62-a391-a69029758e56",
+          "objectName": "cl001",
+          "objectType": "CLUSTER"
+        }
+      ],
+      "description": "AutoSupport supports HTTPS, HTTP, and SMTP for transport protocols. Because of the sensitive nature of AutoSupport messages, NetApp strongly recommends using HTTPS as the default transport protocol for sending AutoSupport messages to NetApp support.",
+      "impactArea": "SECURITY",
+      "lastTrueOccurrence": "2022-10-07T19:58:16.305662Z",
+      "name": "AutoSupport HTTPS Transport Disabled",
+      "origin": "HARVEST",
+      "originId": "333a3f38-a4fa-4e32-a371-a37027748a32",
+      "owner": "John.Doe@akme.com",
+      "raisedOn": "2022-10-05T20:58:16.305662Z",
+      "remediation": {
+        "redirectURL": "https://www.xyz.com",
+        "text": "To set HTTPS as the transport protocol for AutoSupport messages, run the following ONTAP command: system node autosupport modify -transport https"
+      },
+      "resourceId": "OnPremWorkingEnvironment-382602e4-6d35-4eaf-93cc-8b62b1b594c8",
+      "severity": "CRITICAL",
+      "status": "CLOSED",
+      "tag": {
+        "metric_name": "volume_size_used_percent",
+        "metric_threshold": "90",
+        "metric_unit": "%"
+      }
+    }
+  ],
+  "organizationId": "3b44d359-d125-4665-b605-49d72c2dd7be",
+  "type": "application/vnd.netapp.bxp.alertbulk",
+  "version": 1
+}
+====
+
+== Response
+
+```
+Status: 202, Indicates the alerts request was accepted.
+```
+
+== Response
+
+```
+Status: 204, Indicates if the alert resource was updated.
+```
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Error
+
+```
+Status: 409, Conflict
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request body JSON contains a field that conflicts with an idempotent value.",
+  "status": "409",
+  "title": "JSON resource conflict",
+  "type": "https://bluexp.netapp.io/problems/10"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#associatedObjects]
+[.api-collapsible-fifth-title]
+associatedObjects
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|objectId
+|string
+|False
+a|Unique identifier of the resource for which this alert is raised.
+
+
+|objectName
+|string
+|False
+a|The name of the object that is associated with the object on which the alert is raised.
+
+
+|objectType
+|string
+|False
+a|Type of the object on which the alert is raised. Defined values are:
+
+** CLUSTER
+
+** NODE
+
+** AGGREGATE
+
+** SVM
+
+** VOLUME
+
+** LUN
+
+** DISK
+
+** QTREE
+
+** NVME_NAMESPACE
+
+** SNAPMIRROR
+
+** CIFS_SHARE
+
+** NFS_SHARE
+
+** CONNECTOR
+
+** CONNECTOR_CONTAINER
+
+** MSSQL_HOST
+
+** ORACLE_HOST
+
+
+|===
+
+
+[#remediation]
+[.api-collapsible-fifth-title]
+remediation
+
+JSON object containing text that describes corrective actions about how to fix the issue
+and an optional URL to navigate to the remedial workflow.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|redirectURL
+|string
+|False
+a|URL that can be invoked to initiate the remediation
+
+
+|text
+|string
+|False
+a|* example: To set HTTPS as the transport protocol for AutoSupport messages, run the following ONTAP command: system node autosupport modify -transport https
+
+
+|===
+
+
+[#tag]
+[.api-collapsible-fifth-title]
+tag
+
+Key-value pairs providing additional context about the alert such as metric name, threshold value, and unit.
+
+
+
+[#items]
+[.api-collapsible-fifth-title]
+items
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|alertDetails
+|string
+|True
+a|Details about the condition or situation that triggered this alert.
+
+
+|alertId
+|string
+|True
+a|Globally unique identifier of the resource generated and assigned by the client service.
+
+
+|alertObjectId
+|string
+|True
+a|Unique identifier of the resource for which this alert is raised.
+
+
+|alertObjectName
+|string
+|True
+a|Name of the object on which the alert is raised
+
+
+|alertObjectType
+|string
+|True
+a|Type of the object on which the alert is raised. Defined values are:
+
+* CLUSTER
+* NODE
+* AGGREGATE
+* SVM
+* VOLUME
+* LUN
+* DISK
+* QTREE
+* NVME_NAMESPACE
+* SNAPMIRROR
+* CIFS_SHARE
+* NFS_SHARE
+* CONNECTOR
+* CONNECTOR_CONTAINER
+* MSSQL_HOST
+* ORACLE_HOST
+
+
+|associatedObjects
+|array[link:#associatedObjects[associatedObjects]]
+|True
+a|JSON array of one or multiple contextual parent objects that might require remediation.
+For example, an alert on a volume for an issue with junction path should populate this field with the SVM details since remediation has to be performed on the SVM
+Conversely, an alert on a volume for low capacity should populate this field with the node details because remediation has to be performed on the node
+
+
+|description
+|string
+|True
+a|JSON string explaining the alert condition in details.
+
+
+|driftAlert
+|boolean
+|False
+a|Indicates whether this alert was raised due to a configuration drift condition.
+
+
+|hasRemediation
+|boolean
+|False
+a|Indicates whether this alert has an associated remediation workflow.
+
+
+|impactArea
+|string
+|True
+a|Broad classification category to which this alert belongs to. Examples of categories are:
+
+* AVAILABILITY
+* CAPACITY
+* CONFIGURATION
+* PERFORMANCE
+* PROTECTION
+* SECURITY
+
+
+|lastTrueOccurrence
+|string
+|True
+a|The time when the condition described by this alert was last found to be true. This value is a timestamp in ISO 8601 format in UTC.
+
+
+|name
+|string
+|True
+a|Short name of the alert
+
+
+|origin
+|string
+|True
+a|Which entity raised this alert. Defined values are:
+
+* HARVEST
+* AIQ
+* CONNECTOR
+* ONTAP_MANAGEMENT
+* BACKUP_AND_RECOVERY
+* enum: ["HARVEST", "AIQ", "CONNECTOR", "ONTAP_MANAGEMENT", "BACKUP_AND_RECOVERY"]
+* example: HARVEST
+
+
+|originId
+|string
+|True
+a|Globally unique identifier of the alert source that is reporting this
+alert. This originId along with the alertId will be used to uniquely
+identify the alert resource.
+
+
+|owner
+|string
+|True
+a|Action owner in the tenant organization.
+
+
+|raisedOn
+|string
+|True
+a|Time when the alert was raised
+
+
+|remediation
+|link:#remediation[remediation]
+|False
+a|JSON object containing text that describes corrective actions about how to fix the issue
+and an optional URL to navigate to the remedial workflow.
+
+
+|resourceId
+|string
+|True
+a|Identifier of the resource associated with this alert.
+
+
+|severity
+|string
+|True
+a|Severity of the condition associated with this alert. Defined values are:
+
+* CRITICAL
+* WARNING
+* INFORMATIONAL
+
+
+|status
+|string
+|True
+a|Status of this alert showing whether the condition still exists. Defined values are:
+
+* ACTIVE
+* CLOSED
+
+
+|storageClassId
+|string
+|False
+a|Identifier of the storage class associated with this alert.
+
+
+|storageClassName
+|string
+|False
+a|Name of the storage class associated with this alert.
+
+
+|tag
+|link:#tag[tag]
+|False
+a|Key-value pairs providing additional context about the alert such as metric name, threshold value, and unit.
+
+
+|===
+
+
+[#type_bxp_label]
+[.api-collapsible-fifth-title]
+type_bxp_label
+
+Name/value pair.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the label.
+
+
+|value
+|string
+|True
+a|Value of the label.
+
+
+|===
+
+
+[#type_bxp_metadata]
+[.api-collapsible-fifth-title]
+type_bxp_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|labels
+|array[link:#type_bxp_label[type_bxp_label]]
+|False
+a|Array of name/value pairs representing additional information for the resource.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -66,7 +66,7 @@ a|System ID
 |password
 |string
 |False
-a|ONTAP cluster password
+a|ONTAP cluster password.
 
 * example: NetApp123!
 * format: password
@@ -75,7 +75,7 @@ a|ONTAP cluster password
 |username
 |string
 |False
-a|ONTAP cluster username
+a|ONTAP cluster username.
 
 * example: admin
 

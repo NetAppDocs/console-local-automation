@@ -1,0 +1,113 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot-.html'
+keywords: 'netapp snapshot,delete snapshot,backup recovery,snapshot deletion,volume snapshot,cloud manager'
+summary: 'Delete a snapshot in NetApp Console local deployment'
+---
+
+= Delete a snapshot in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes the specified snapshot of a volume backed up using the NCL Backup and Recovery API. Use this to manage your storage resources by removing outdated or unnecessary snapshots.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Deletes the specified snapshot of a volume backed up using the NetApp Backup and Recovery service for a system.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|volumeId
+|string
+|path
+|True
+a|File system or volume ID
+
+
+|snapshotId
+|string
+|path
+|True
+a|Snapshot ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|state
+|string
+|False
+a|Result of the request
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "state": "string"
+}
+====
+

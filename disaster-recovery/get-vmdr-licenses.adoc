@@ -1,0 +1,202 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-licenses.html'
+keywords: 'netapp licenses,disaster recovery,service license,netapp disaster,license retrieval'
+summary: 'Retrieve the Disaster Recovery license in NetApp Console local deployment'
+---
+
+= Retrieve the Disaster Recovery license in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the NetApp Disaster Recovery service license. Use this to confirm the licensing status of your Disaster Recovery service in a local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/licenses`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the license
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Tenant ID
+
+
+|created_on
+|string
+|False
+a|License creation date. Displayed on 'Inbuilt' type only
+
+
+|ending_on
+|string
+|False
+a|License end date. Displayed on 'Inbuilt' type only
+
+
+|notified_on
+|string
+|False
+a|Last notified time about any license reminders or violations
+
+
+|next_is_on_queue
+|boolean
+|False
+a|Set as true if the user has any valid license/subscription in queue
+
+
+|type
+|string
+|False
+a|Type of the license effective as of now.
+
+
+|status
+|string
+|False
+a|License compliance state
+
+
+|used_capacity
+|string
+|False
+a|Used capacity (provisioned capacity), in TB.
+
+
+|total_capacity
+|string
+|False
+a|Total capacity (sum of licensed capacity or contract capacity), in TB.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "0e438fc0-abae-11ee-a0ea-ca2839752965",
+  "created_on": "2024-01-05T11:30:47Z",
+  "ending_on": "2024-04-05T11:30:47Z",
+  "notified_on": "2024-04-05T11:30:47Z",
+  "next_is_on_queue": true,
+  "type": "Inbuilt",
+  "status": "Compliant",
+  "used_capacity": "1.45 TB",
+  "total_capacity": "2.45 TB"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

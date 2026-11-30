@@ -40,7 +40,7 @@ a|Organization ID
 
 == Request Body
 
-Capacity policy properties for creation
+Capacity policy properties for creation.
                    
 
 [cols=4*,options=header]
@@ -120,7 +120,7 @@ a|Volume type setting of the capacity policy. By default, it is set to FLEXVOL.
 [source,json,subs=+macros]
 {
   "autoGrow": "GROW",
-  "description": "Policy for production workloads with auto-grow and tiering enabled",
+  "description": "Policy for production workloads with auto-grow and tiering enabled.",
   "name": "Production Capacity Policy",
   "spaceReserved": "THIN",
   "tags": [
@@ -138,7 +138,7 @@ a|Volume type setting of the capacity policy. By default, it is set to FLEXVOL.
 == Response
 
 ```
-Status: 201, Capacity policy created successfully
+Status: 201, Capacity policy created successfully.
 ```
 
 

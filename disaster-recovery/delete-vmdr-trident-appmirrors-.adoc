@@ -1,0 +1,143 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/delete-vmdr-trident-appmirrors-.html'
+keywords: 'netapp console,appmirror relationship,disaster recovery,delete appmirror,replication plan'
+summary: 'Delete an account AppMirror in NetApp Console local deployment'
+---
+
+= Delete an account AppMirror in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes a NetApp Console AppMirror relationship managed by Disaster Recovery. Use this endpoint when you need to remove an AppMirror relationship that is not referenced by any active replication plan.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/vmdr/trident/appmirrors/{appmirror_id}`#
+
+== Usage notes
+
+Deletes a NetApp Console AppMirror relationship, managed by Disaster Recovery, that is not referenced by any replication plan. Deletion is rejected while a replication plan on the cluster is running or has an in-flight workflow or compliance job. Only the AppMirrorRelationship custom resource (CR) is removed; destination applications, namespaces, persistent volumes, snapshots, schedules, and AppVaults are not deleted. Required roles: Disaster Recovery Admin.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|appmirror_id
+|string
+|path
+|True
+a|ID of the AppMirror relationship.
+
+* format: uuid
+
+
+|cluster_id
+|string
+|query
+|True
+a|Cluster that owns the AppMirrorRelationship custom resource (CR).
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 204, Deleted.
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

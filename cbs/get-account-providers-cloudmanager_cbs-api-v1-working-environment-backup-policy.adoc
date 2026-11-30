@@ -1,0 +1,334 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy.html'
+keywords: 'ontap backup,backup policies,cloud manager,working environment,object lock,volume count'
+summary: 'Retrieve ONTAP backup policies in NetApp Console local deployment'
+---
+
+= Retrieve ONTAP backup policies in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of ONTAP backup policies associated with a system. Use this to view the backup-policy name, rule, attached volume count, and object-lock mode information.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/backup-policy`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+This API endpoint retrieves the backup-policy name, rule, attached volume count, and object-lock mode information.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|is-mcc-cluster
+|boolean
+|query
+|False
+a|Filters the policies based on the remote-mcc-id environment
+
+
+|partial
+|boolean
+|query
+|False
+a|Returns the attached-volumes-count with the policy if set to true
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|backup-policy
+|array[link:#backup-policy[backup-policy]]
+|False
+a|Backup policies of the system
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "backup-policy": [
+    {
+      "name": "string",
+      "id": "string",
+      "rule": [
+        {
+          "label": "string",
+          "retention": "string",
+          "period": "string"
+        }
+      ],
+      "attached-volumes-count": "string",
+      "object-lock": "string",
+      "transfer-schedule": {
+        "uuid": "string",
+        "name": "string",
+        "cron": {
+          "minutes": [
+            "integer"
+          ],
+          "hours": [
+            "integer"
+          ],
+          "weekdays": [
+            "integer"
+          ],
+          "days": [
+            "integer"
+          ],
+          "months": [
+            "integer"
+          ]
+        },
+        "interval": "string"
+      }
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|period
+|string
+|False
+a|Period of the rule
+
+
+|===
+
+
+[#cron]
+[.api-collapsible-fifth-title]
+cron
+
+Cron schedule of the transfers
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|minutes
+|array[integer]
+|False
+a|Minutes when the schedule runs
+
+
+|hours
+|array[integer]
+|False
+a|Hours when the schedule runs
+
+
+|weekdays
+|array[integer]
+|False
+a|Days of the week when the schedule runs
+
+
+|days
+|array[integer]
+|False
+a|Days of the month when the schedule runs
+
+
+|months
+|array[integer]
+|False
+a|Months when the schedule runs
+
+
+|===
+
+
+[#transfer-schedule]
+[.api-collapsible-fifth-title]
+transfer-schedule
+
+Schedule of the transfers
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|UUID of the transfer schedule
+
+
+|name
+|string
+|False
+a|Name of the transfer schedule
+
+
+|cron
+|link:#cron[cron]
+|False
+a|Cron schedule of the transfers
+
+
+|interval
+|string
+|False
+a|Interval of the transfers
+
+
+|===
+
+
+[#backup-policy]
+[.api-collapsible-fifth-title]
+backup-policy
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the backup policy
+
+
+|id
+|string
+|False
+a|ID of the backup policy
+
+
+|rule
+|array[link:#rule[rule]]
+|False
+a|Rules of the backup policy
+
+
+|attached-volumes-count
+|string
+|False
+a|Number of volumes that use the backup policy
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the backup policy
+
+
+|transfer-schedule
+|link:#transfer-schedule[transfer-schedule]
+|False
+a|Schedule of the transfers
+
+
+|allow-policy-deletion
+|boolean
+|False
+a|Whether the backup policy can be deleted
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

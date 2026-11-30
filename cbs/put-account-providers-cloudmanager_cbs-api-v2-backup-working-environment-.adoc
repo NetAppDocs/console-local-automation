@@ -1,0 +1,304 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/put-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-.html'
+keywords: 'netapp backup,backup configuration,backup recovery,storagegrid ontap,automatic backup,backup policy'
+summary: 'Modify the backup configuration in NetApp Console local deployment'
+---
+
+= Modify the backup configuration in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Modifies the backup configuration in NCL Backup and Recovery for a specific system. Use this endpoint to adjust settings such as backup policy, StorageGRID access, and automatic backup options.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/backup/working-environment/{workingEnvironmentId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Modifies the NetApp Backup and Recovery service backup configuration for a particular system synchronously (V2 version). You can modify the state, backup policy, StorageGRID and ONTAP S3 access and secret key, IPspace, maximum transfer rate, and enable automatic backup.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID of the source ONTAP instance
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|state
+|string
+|False
+a|Updates the SnapMirror relationship state in the system to the specified state
+
+
+|backup-policy
+|link:#backup-policy[backup-policy]
+|False
+a|Uses an existing policy or creates a new policy if not found in the list of ONTAP policies and modifies the backed up system relationships to use the existing one.
+
+
+|auto-backup-enabled
+|boolean
+|False
+a|Automatically backs up all volumes in the systems
+
+
+|max-transfer-rate
+|number
+|False
+a|Modifies node-level throttling of an ONTAP cluster. Value to be specified in kilo bytes per second(kbps). A value of 0 implies unlimited throttling
+
+
+|delete-yearly-snapshots
+|boolean
+|False
+a|Disables the deletion of local yearly snapshots after being transferred to object store
+
+
+|export-existing-snapshots
+|boolean
+|False
+a|Exports pre-existing snapshots to object storage
+
+
+|ip-space
+|string
+|False
+a|IPspace for the backed up system
+
+
+|toggle-rsw-scan
+|boolean
+|False
+a|Toggles RSW scheduled scan on or off
+
+
+|rsw-scan-interval
+|string
+|False
+a|RSW scheduled scans interval
+
+
+|sgws
+|link:#sgws[sgws]
+|False
+a|Accesses key and secret password for the system
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "state": "string",
+  "backup-policy": {
+    "name": "string",
+    "rule": [
+      {
+        "label": "string",
+        "retention": "string"
+      }
+    ],
+    "object-lock": "string"
+  },
+  "ip-space": "string",
+  "rsw-scan-interval": "string",
+  "sgws": {
+    "access-key": "string",
+    "secret-password": "string",
+    "storage-grid-id": "string"
+  }
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|===
+
+
+[#backup-policy]
+[.api-collapsible-fifth-title]
+backup-policy
+
+Uses an existing policy or creates a new policy if not found in the list of ONTAP policies and modifies the backed up system relationships to use the existing one.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Policy name of the existing policy or any custom name with which a new policy needs to be created. If not specified, a policy with the NetApp Backup and Recovery service default naming convention is created.
+
+
+|rule
+|array[link:#rule[rule]]
+|False
+a|Specifies the rules for a new policy
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the backup policy
+
+
+|===
+
+
+[#sgws]
+[.api-collapsible-fifth-title]
+sgws
+
+Accesses key and secret password for the system
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|access-key
+|string
+|False
+a|Access key of the StorageGRID account
+
+
+|secret-password
+|string
+|False
+a|Secret key of the StorageGRID account
+
+
+|storage-grid-id
+|string
+|False
+a|StorageGRID ID. Required input field for StorageGRID provider
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

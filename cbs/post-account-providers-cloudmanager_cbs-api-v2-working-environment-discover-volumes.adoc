@@ -1,0 +1,131 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v2-working-environment-discover-volumes.html'
+keywords: 'cloud volumes,volume discovery,working environment,system relationships,cloud manager'
+summary: 'Discover all volumes with relationships for a list of systems in NetApp Console local deployment'
+---
+
+= Discover all volumes with relationships for a list of systems in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Discovers all volumes with relationships for a list of systems. Use this to identify and manage volume dependencies in a local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/working-environment/discover/volumes`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|workingEnvironmentIds
+|array[string]
+|False
+a|IDs of the systems to discover
+
+
+|discoverRelationships
+|boolean
+|False
+a|Whether to discover SnapMirror relationships
+
+
+|discoverObjectStores
+|boolean
+|False
+a|Whether to discover object stores
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "workingEnvironmentIds": [
+    "string"
+  ]
+}
+====
+
+== Response
+
+```
+Status: 202, Default Response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

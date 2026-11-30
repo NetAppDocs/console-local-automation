@@ -1,0 +1,158 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policy.html'
+keywords: 'snapshot policy,snapshot schedule,cloudmanager cbs,snapmirror labels,working environment,system id'
+summary: 'Create a snapshot policy in NetApp Console local deployment'
+---
+
+= Create a snapshot policy in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Creates a snapshot policy with a specified schedule, count, and SnapMirror labels in a system. Use this to manage your backup and recovery operations efficiently.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/snapshot-policy`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Creates a snapshot policy with the user specified schedule, count and SnapMirror labels in a system.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Snapshot policy name
+
+
+|copies
+|array[link:#copies[copies]]
+|True
+a|Snapshot copies of the policy
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "name": "string",
+  "copies": [
+    {
+      "schedule-name": "string",
+      "label": "string",
+      "count": 0
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#copies]
+[.api-collapsible-fifth-title]
+copies
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|schedule-name
+|string
+|True
+a|Name of the schedule for the copies
+
+
+|label
+|string
+|False
+a|Label for SnapMirror operations
+
+
+|count
+|number
+|True
+a|Number of snapshots to maintain for this schedule
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

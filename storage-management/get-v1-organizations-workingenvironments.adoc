@@ -1,0 +1,538 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'storage-management/get-v1-organizations-workingenvironments.html'
+keywords: 'organization systems,working environment,field filter,logical operators,system list'
+summary: 'Lists all systems in an organization in NetApp Console local deployment'
+---
+
+= Lists all systems in an organization in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves all systems within a specified organization. Use this to view and manage the systems in your organization effectively.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/v1/organizations/{organizationId}/workingenvironments`#
+
+== Usage notes
+
+Lists all systems in the specified organization.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organizationId
+|string
+|path
+|True
+a|Organization ID
+
+
+|filter
+|string
+|query
+|False
+a|Field based filter.
+Supported operators are:
+
+* eq - Equality
+* and - Logical AND
+* or - Logical OR
+* not - Logical NOT
+
+Supported filter fields:
+
+* name - Cluster name
+* ip - Cluster IP address
+* agentId - Agent identifier
+* organizationId - Organization identifier
+* type - System type
+* id - Storage device ID
+* workingEnvironmentId - System ID
+
+URL example: "filter=name%20eq%20%27Production%20Cluster%201%27"
+
+OpenAPI examples:
+
+* Single field: name eq 'Production Cluster 1'
+* Multiple conditions: name eq 'Production Cluster 1' and ip eq '10.10.10.100'
+* OR condition: name eq 'Production Cluster 1' or name eq 'DR Cluster'
+* NOT condition: not name eq 'Test Cluster'
+* example: name eq 'Production Cluster 1'
+
+
+|===
+
+== Response
+
+```
+Status: 200, Returns the list of systems.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|integer
+|True
+a|Total number of systems returned.
+
+
+|items
+|array[link:#items[items]]
+|True
+a|List of systems.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "count": 3,
+  "items": [
+    {
+      "agentId": "agent-12345678",
+      "credentialId": "credential-abc123",
+      "id": "5fb96g75-6828-5673-c4gd-3d074g77bgb7",
+      "ip": "10.10.10.100",
+      "name": "Production Cluster 1",
+      "organizationId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "type": "ON_PREM",
+      "version": "9.14.1",
+      "workingEnvironmentId": "OnPremWorkingEnvironment-3fa85f64-5717-4562-b3fc-2c963f66afa6"
+    },
+    {
+      "agentId": "agent-87654321",
+      "credentialId": "credential-xyz789",
+      "id": "5fb96g75-6828-5673-c4gd-3d074g77bgb7",
+      "ip": "10.10.10.101",
+      "name": "DR Cluster",
+      "organizationId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "type": "ON_PREM",
+      "version": "9.14.1",
+      "workingEnvironmentId": "OnPremWorkingEnvironment-4fb96g75-6828-5673-c4gd-3d074g77bgb7"
+    },
+    {
+      "agentId": "agent-87654321",
+      "certificateId": "123e4567-e89b-12d3-a456-426614174000",
+      "credentialId": "credential-xyz789",
+      "id": "5fb96g75-6828-5673-c4gd-3d074g77bgb7",
+      "ip": "10.10.10.101",
+      "name": "mystoragegrid",
+      "organizationId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "type": "SG",
+      "version": "7.1.4",
+      "workingEnvironmentId": "4fb96g75-6828-5673-c4gd-3d074g77bgb7"
+    },
+    {
+      "agentId": "agent-87654321",
+      "credentialId": "credential-xyz789",
+      "id": "5fb96g75-6828-5673-c4gd-3d074g77bgb7",
+      "ip": "10.10.10.101",
+      "name": "myeseries",
+      "organizationId": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+      "type": "ESERIES",
+      "version": "7.1.4",
+      "workingEnvironmentId": "4fb96g75-6828-5673-c4gd-3d074g77bgb7"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Error
+
+```
+Status: 404, Not found
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The collection specified in the request URI wasn't found.",
+  "status": "404",
+  "title": "Collection not found",
+  "type": "https://bluexp.netapp.io/problems/2"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#metadata]
+[.api-collapsible-fifth-title]
+metadata
+
+Metadata associated with the system.
+
+
+
+[#items]
+[.api-collapsible-fifth-title]
+items
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|agentId
+|string
+|True
+a|Agent identifier associated with the system.
+
+
+|credentialId
+|string
+|True
+a|Credential ID for storage device access.
+
+
+|id
+|string
+|True
+a|Unique identifier for the storage device.
+
+
+|ip
+|string
+|True
+a|Management IP or address of the storage device.
+
+
+|metadata
+|link:#metadata[metadata]
+|False
+a|Metadata associated with the system.
+
+
+|name
+|string
+|True
+a|Name of the system.
+
+
+|organizationId
+|string
+|False
+a|Organization ID associated with the system.
+
+
+|type
+|string
+|True
+a|Type of the storage device.
+
+
+|version
+|string
+|True
+a|Version of the storage device.
+
+
+|workingEnvironmentId
+|string
+|True
+a|Unique identifier for the discovered system.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

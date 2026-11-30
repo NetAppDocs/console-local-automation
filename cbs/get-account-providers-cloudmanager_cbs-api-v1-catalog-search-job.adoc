@@ -1,0 +1,238 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-catalog-search-job.html'
+keywords: 'backup search,file search,volume search,netapp backup,netapp recovery,file extensions,creation date range'
+summary: 'Search for a specific file (on premises) in NetApp Console local deployment'
+---
+
+= Search for a specific file (on premises) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Searches for a specific file from the backups taken by the Backup and Recovery service across on-premises volumes and systems. Use this to narrow down your search based on criteria like system, file extensions, size ranges, creation date, and backup location.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/search/job`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Searches for a specific file from the backups taken by the NetApp Backup and Recovery service across on-premises volumes and systems. It can also search for a specified volume. It is possible to narrow down your file search based on a particular system, file extensions, size ranges, creation date range, and also location of a backup.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|query
+|string
+|query
+|True
+a|Search string
+
+
+|jobId
+|string
+|query
+|False
+a|
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|results
+|array[link:#results[results]]
+|False
+a|Search results
+
+
+|endOfResults
+|boolean
+|False
+a|Whether all results have been returned
+
+
+|status
+|string
+|False
+a|Status of the job
+
+
+|message
+|string
+|False
+a|Message about the job
+
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "results": [
+    {
+      "resourceName": "string",
+      "resourceType": "string",
+      "workingEnvironmentId": "string",
+      "workingEnvironmentName": "string",
+      "svmName": "string",
+      "volumeId": "string",
+      "volumeName": "string",
+      "inode": "string"
+    }
+  ],
+  "status": "string",
+  "message": "string",
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#results]
+[.api-collapsible-fifth-title]
+results
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|resourceName
+|string
+|False
+a|Name of the file or folder
+
+
+|resourceType
+|string
+|False
+a|Type of the item, file or folder
+
+
+|workingEnvironmentId
+|string
+|False
+a|ID of the system
+
+
+|workingEnvironmentName
+|string
+|False
+a|Name of the system
+
+
+|svmName
+|string
+|False
+a|Name of the storage VM
+
+
+|volumeId
+|string
+|False
+a|ID of the volume
+
+
+|volumeName
+|string
+|False
+a|Name of the volume
+
+
+|resourceSize
+|number
+|False
+a|Size of the file
+
+
+|inode
+|string
+|False
+a|Inode number of the file or folder
+
+
+|mtime
+|number
+|False
+a|Last modification time of the file or folder
+
+
+|latestSnapshotCreationTime
+|number
+|False
+a|Creation time of the latest snapshot that contains the item
+
+
+|snapshotsCount
+|number
+|False
+a|Number of snapshots that contain the item
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

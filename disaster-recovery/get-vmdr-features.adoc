@@ -1,0 +1,209 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-features.html'
+keywords: 'netapp disaster recovery,disaster recovery features,service features list,feature status,release features'
+summary: 'Retrieve Disaster Recovery feature information in NetApp Console local deployment'
+---
+
+= Retrieve Disaster Recovery feature information in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the NetApp Disaster Recovery service features list, detailing which features are enabled, in preview, or not licensed for the release. Use this information to understand the availability and status of disaster recovery features in your deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/features`#
+
+== Usage notes
+
+Retrieves the NetApp Disaster Recovery service features list for features that are enabled, previewed, or not licensed for the release.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the feature list
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Short fetaure name
+
+
+|description
+|string
+|False
+a|Feature description
+
+* example: DR support for VMs mounted VMFS data stores protected to ONTAP storage
+
+
+|metadata
+|link:#metadata[metadata]
+|False
+a|Holds the key/value pairs that don't fit into the generic model
+
+
+|target_date
+|string
+|False
+a|Feature target date.
+
+
+|version
+|string
+|False
+a|Feature version
+
+
+|is_licensed
+|boolean
+|False
+a|Set as true if the feature is licensed
+
+
+|is_previewed
+|boolean
+|False
+a|Set as true if the feature is previwed
+
+
+|is_enabled
+|boolean
+|False
+a|Set as true if the feature is enabled on production
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "name": "VMFSSupportOnFSx",
+  "description": "DR support for VMs mounted VMFS data stores protected to ONTAP storage",
+  "target_date": "2024-04-05",
+  "version": "1.0",
+  "is_licensed": true,
+  "is_previewed": true,
+  "is_enabled": true
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#metadata]
+[.api-collapsible-fifth-title]
+metadata
+
+Holds the key/value pairs that don't fit into the generic model
+
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

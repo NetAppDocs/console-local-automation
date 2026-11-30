@@ -1,0 +1,461 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'autonomous-engine/get-organizations-storage-classes-rules-.html'
+keywords: 'organization storage,storage class,policy catalog,catalog rule,persisted policy'
+summary: 'Retrieve a storage class rule policy in NetApp Console local deployment'
+---
+
+= Retrieve a storage class rule policy in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a storage class rule policy in a local deployment, providing the persisted policy for the catalog rule specified.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/organizations/{organization_id}/storage-classes/{storage_class_id}/rules/{rule_id}`#
+
+== Usage notes
+
+Returns the persisted policy for the catalog rule identified by the
+natural key in the path. Fails with "404 Not Found" when no explicit
+policy exists for this organization and storage class.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Organization identifier for multi-tenant isolation. Scopes the
+request to this organization.
+
+
+|storage_class_id
+|string
+|path
+|True
+a|Foreign key identifying a storage class owned by the Storage Class API.
+Both system-defined and user-defined storage classes are supported.
+
+
+|rule_id
+|string
+|path
+|True
+a|Natural key of a curated rule in the global Autonomous Engine catalog.
+This is the Autonomous Engine identifier, in the format `ae.<integration>.<name>`,
+It is not a UUID.
+
+
+|===
+
+== Response
+
+```
+Status: 200, Returns the stored rule policy.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|enabled
+|boolean
+|True
+a|Indicates whether autonomous action is allowed for this rule in this storage
+class. Stored false and absence both mean off; stored false
+preserves the caller's explicit choice.
+
+
+|id
+|string
+|True
+a|Server-assigned globally unique identifier of the persisted policy.
+
+
+|metadata
+|link:#type_bxp_metadata[type_bxp_metadata]
+|False
+a|Metadata associated with the resource.
+
+
+|organizationId
+|string
+|True
+a|Organization that owns the policy record.
+
+
+|ruleId
+|string
+|True
+a|Natural key matching a rule in the global Autonomous Engine catalog.
+
+
+|storageClassId
+|string
+|True
+a|Foreign key identifying the storage class in the Storage Class API.
+
+
+|type
+|string
+|True
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.autonomousengine.policy"
+
+
+|version
+|string
+|True
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "enabled": true,
+  "id": "668cf3f2-3f96-46ef-9f8b-88d258972399",
+  "metadata": {
+    "creationTimestamp": "2026-09-17T10:04:11.201Z",
+    "modificationTimestamp": "2026-09-17T10:04:11.201Z"
+  },
+  "organizationId": "19efce0a-f344-4831-9686-6e7116e4fc3a",
+  "ruleId": "ae.alert.volume-used-percentage-breach",
+  "storageClassId": "9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3",
+  "type": "application/vnd.netapp.bxp.autonomousengine.policy",
+  "version": "1.0"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Error
+
+```
+Status: 404, Not found
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The collection specified in the request URI wasn't found.",
+  "status": "404",
+  "title": "Collection not found",
+  "type": "https://bluexp.netapp.io/problems/2"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#type_bxp_label]
+[.api-collapsible-fifth-title]
+type_bxp_label
+
+Name/value pair.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the label.
+
+
+|value
+|string
+|True
+a|Value of the label.
+
+
+|===
+
+
+[#type_bxp_metadata]
+[.api-collapsible-fifth-title]
+type_bxp_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|labels
+|array[link:#type_bxp_label[type_bxp_label]]
+|False
+a|Array of name/value pairs representing additional information for the resource.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

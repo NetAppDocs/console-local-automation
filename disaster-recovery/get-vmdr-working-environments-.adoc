@@ -1,0 +1,283 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-working-environments-.html'
+keywords: 'system identifier,unique system,system retrieval,agent id,working environments'
+summary: 'Retrieve a system in NetApp Console local deployment'
+---
+
+= Retrieve a system in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the specified system by its unique identifier. Use this to access detailed information about a particular system in a local deployment environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/working-environments/{id}`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|x-agent-id
+|string
+|header
+|True
+a|Agent ID associated with the system. In NetApp Console local deployment, which has no Console agent, send the `agentId` value returned by `GET /system/about`.
+
+
+|id
+|string
+|path
+|True
+a|Unique identifier of the system
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the system details.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier of the system.
+
+
+|publicId
+|string
+|False
+a|Public identifier of the system.
+
+
+|weId
+|string
+|False
+a|System ID.
+
+
+|name
+|string
+|False
+a|Name of the system.
+
+
+|workingEnvironmentType
+|string
+|False
+a|Type of the system (e.g., GCNV, ON_PREM, AWS, AZURE, Google Cloud).
+
+
+|provider
+|string
+|False
+a|Cloud provider of the system.
+
+
+|region
+|string
+|False
+a|Region where the system is located.
+
+
+|location
+|string
+|False
+a|Location of the system.
+
+
+|version
+|string
+|False
+a|Version of the system.
+
+
+|asa_next
+|boolean
+|False
+a|Indicates if ASA Next is enabled.
+
+
+|projectId
+|string
+|False
+a|Project ID associated with the system.
+
+
+|regionId
+|string
+|False
+a|Region ID of the system.
+
+
+|workspaceId
+|string
+|False
+a|Workspace ID associated with the system.
+
+
+|status
+|link:#WorkingEnvironmentStatus[WorkingEnvironmentStatus]
+|False
+a|Status of the system.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "febcddc8-5f88-4988-97ea-85e9869fb220",
+  "publicId": "string",
+  "weId": "string",
+  "name": "DraasGCNV",
+  "workingEnvironmentType": "GCNV",
+  "provider": "GCNV",
+  "region": "string",
+  "location": "string",
+  "version": "string",
+  "asa_next": false,
+  "projectId": "draas-gcnv",
+  "regionId": "us-east4",
+  "workspaceId": "workspaceNqYyb0Xh",
+  "status": {
+    "status": "string",
+    "message": "string"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#WorkingEnvironmentStatus]
+[.api-collapsible-fifth-title]
+WorkingEnvironmentStatus
+
+Status of the system.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|status
+|string
+|False
+a|Current status of the system.
+
+
+|message
+|string
+|False
+a|Status message or description.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

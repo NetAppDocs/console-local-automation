@@ -1,0 +1,238 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-summary-protection.html'
+keywords: 'virtual machines,protection summary,protected machines,unprotected machines,virtual machine type,search fields'
+summary: 'Retrieve virtual machine summary information in NetApp Console local deployment'
+---
+
+= Retrieve virtual machine summary information in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves summary information about protected and unprotected virtual machines. Use this to assess the status of your virtual machines in a local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/summary/protection`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|type
+|string
+|query
+|True
+a|Specifies the type of virtual machine to be returned in response.
+
+* enum: ["protected", "unprotected"]
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|search_fields
+|string
+|query
+|False
+a|Specifies comma-separated fields on which the search is performed. This must always be used in conjunction with the search parameter. The supported field for searching is 'name'.
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the protected/unprotected virtual machine summary
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_records
+|integer
+|False
+a|Total number of records that match the request.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned in this response.
+
+
+|records
+|array[link:#VmdrProtectionSummaryRef[VmdrProtectionSummaryRef]]
+|False
+a|List of protection summaries.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "total_records": 1,
+  "num_records": 1,
+  "records": [
+    {
+      "name": "Demo_Windows_Server2019",
+      "vcenter_name": "vcenter01.example.com",
+      "resource_group_name": "windows os"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#VmdrProtectionSummaryRef]
+[.api-collapsible-fifth-title]
+VmdrProtectionSummaryRef
+
+Parameters of a protection summary.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the virtual machine.
+
+
+|vcenter_name
+|string
+|False
+a|Hostname of the vcenter.
+
+
+|resource_group_name
+|string
+|False
+a|Name of the resource group.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

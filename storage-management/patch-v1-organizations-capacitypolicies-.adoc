@@ -128,7 +128,7 @@ a|Volume type setting of the capacity policy.
 [source,json,subs=+macros]
 {
   "autoGrow": "GROW_SHRINK",
-  "description": "Updated policy with new tiering configuration",
+  "description": "Updated policy with new tiering configuration.",
   "name": "Updated Production Policy",
   "spaceReserved": "THICK",
   "tags": [
@@ -149,7 +149,7 @@ a|Volume type setting of the capacity policy.
 == Response
 
 ```
-Status: 204, Capacity policy updated successfully
+Status: 204, Capacity policy updated successfully.
 ```
 
 == Error

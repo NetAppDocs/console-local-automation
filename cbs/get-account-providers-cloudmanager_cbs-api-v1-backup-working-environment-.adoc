@@ -1,0 +1,535 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-.html'
+keywords: 'backup details,backup policy,working environment,netapp backup,recovery service,cloud manager'
+summary: 'Retrieve specific system details in NetApp Console local deployment'
+---
+
+= Retrieve specific system details in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the details of a specific system backed up by using the NetApp Backup and Recovery service within an account. Use this to access information such as backup enablement status, catalog enablement status, and backup policy details.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+It retrieves backup enablement status, catalog enablement status, auto enablement status, maximum transfer status, backup policy details, and remote MetroCluster ID.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|partial
+|boolean
+|query
+|False
+a|Returns only a partial response for a system.
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the system
+
+
+|id
+|string
+|False
+a|ID of the system
+
+
+|region
+|string
+|False
+a|Region of the object store
+
+
+|status
+|string
+|False
+a|Status of the system
+
+
+|ontap-version
+|string
+|False
+a|ONTAP version of the system
+
+
+|backup-enablement-status
+|string
+|False
+a|Status of Backup and Recovery on the system
+
+
+|type
+|string
+|False
+a|Type of the system
+
+
+|provider
+|string
+|False
+a|Object storage provider of the system
+
+
+|bucket
+|string
+|False
+a|Bucket in the object store that holds the backups of the system
+
+
+|storage-server
+|string
+|False
+a|Address of the object storage server
+
+
+|used-capacity-gb
+|string
+|False
+a|Total used capacity of the backed-up volumes, in GB
+
+
+|charging-capacity
+|string
+|False
+a|Total chargeable capacity of the backed-up volumes, in bytes
+
+
+|logical-used-size
+|string
+|False
+a|Total logical used size of the backed-up volumes
+
+
+|backed-up-volume-count
+|string
+|False
+a|Number of backed-up volumes in the system
+
+
+|total-volumes-count
+|string
+|False
+a|Total number of volumes in the system
+
+
+|backup-policy-count
+|string
+|False
+a|Number of backup policies used by the system
+
+
+|failed-backup-volume-count
+|string
+|False
+a|Number of volumes in the system whose backup failed
+
+
+|catalog-enabled
+|boolean
+|False
+a|Whether indexing (Indexed Catalog) is enabled for the system
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the system
+
+
+|auto-backup-enabled
+|boolean
+|False
+a|Whether new volumes in the system are backed up automatically
+
+
+|max-transfer-rate
+|number
+|False
+a|Maximum transfer rate of the system for backups, in kilobytes per second. 0 means unlimited
+
+
+|backup-policy
+|link:#backup-policy[backup-policy]
+|False
+a|Backup policy of the system
+
+
+|license
+|link:#license[license]
+|False
+a|License details of the system
+
+
+|ip-space
+|string
+|False
+a|IPspace used to connect to the object store
+
+
+|provider-access-key
+|string
+|False
+a|Access key used to connect to the object store
+
+
+|delete-yearly-snapshots
+|boolean
+|False
+a|Whether local yearly snapshots are deleted after they are transferred to the object store
+
+
+|export-existing-snapshots
+|boolean
+|False
+a|Whether snapshots that existed before backup was activated are exported to the object store
+
+
+|storage-grid-id
+|string
+|False
+a|ID of the StorageGRID system that hosts the object store
+
+
+|remote-mcc-id
+|string
+|False
+a|ID of the remote MetroCluster system
+
+
+|architecture
+|string
+|False
+a|Backup architecture of the system, fan-out or cascading
+
+
+|snapshot-policy
+|string
+|False
+a|Default snapshot policy of the system
+
+
+|replication-target
+|link:#replication-target[replication-target]
+|False
+a|Replication target of the system
+
+
+|fix-mismatch-labels
+|boolean
+|False
+a|Whether Backup and Recovery fixes SnapMirror labels that do not match between the snapshot policy and the backup policy
+
+
+|rsw-scheduled-scan
+|boolean
+|False
+a|Whether scheduled ransomware scans are enabled for the system
+
+
+|object-store-size
+|link:#object-store-size[object-store-size]
+|False
+a|Size of the backups in the object store
+
+
+|rsw-scan-interval
+|string
+|False
+a|Interval of the scheduled ransomware scans
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "name": "string",
+  "id": "string",
+  "region": "string",
+  "status": "string",
+  "ontap-version": "string",
+  "backup-enablement-status": "string",
+  "type": "string",
+  "provider": "string",
+  "bucket": "string",
+  "storage-server": "string",
+  "used-capacity-gb": "string",
+  "charging-capacity": "string",
+  "logical-used-size": "string",
+  "backed-up-volume-count": "string",
+  "total-volumes-count": "string",
+  "backup-policy-count": "string",
+  "failed-backup-volume-count": "string",
+  "object-lock": "string",
+  "backup-policy": {
+    "name": "string",
+    "rule": [
+      {
+        "label": "string",
+        "retention": "string"
+      }
+    ]
+  },
+  "ip-space": "string",
+  "provider-access-key": "string",
+  "storage-grid-id": "string",
+  "remote-mcc-id": "string",
+  "architecture": "string",
+  "snapshot-policy": "string",
+  "replication-target": {
+    "id": "string",
+    "name": "string",
+    "policy-name": "string",
+    "prefix": "string",
+    "suffix": "string",
+    "svm": "string",
+    "aggregates": [
+      "string"
+    ]
+  },
+  "rsw-scan-interval": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|===
+
+
+[#backup-policy]
+[.api-collapsible-fifth-title]
+backup-policy
+
+Backup policy of the system
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the backup policy
+
+
+|rule
+|array[link:#rule[rule]]
+|False
+a|Rules of the backup policy
+
+
+|===
+
+
+[#license]
+[.api-collapsible-fifth-title]
+license
+
+License details of the system
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|free-trial-end
+|number
+|False
+a|Time when the free trial ends
+
+
+|eligible
+|boolean
+|False
+a|Whether the system is eligible to use Backup and Recovery
+
+
+|===
+
+
+[#replication-target]
+[.api-collapsible-fifth-title]
+replication-target
+
+Replication target of the system
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the replication target system
+
+
+|name
+|string
+|False
+a|Name of the replication target system
+
+
+|policy-name
+|string
+|False
+a|Replication policy for the relationships
+
+
+|prefix
+|string
+|False
+a|Prefix added to the names of the destination volumes
+
+
+|suffix
+|string
+|False
+a|Suffix added to the names of the destination volumes
+
+
+|svm
+|string
+|False
+a|Storage VM for the destination volumes
+
+
+|aggregates
+|array[string]
+|False
+a|Aggregates for the destination volumes
+
+
+|===
+
+
+[#object-store-size]
+[.api-collapsible-fifth-title]
+object-store-size
+
+Size of the backups in the object store
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|standard
+|number
+|False
+a|Size of the backups in the standard storage tier of the object store
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,203 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-working-environment-schedules.html'
+keywords: 'cron schedule,netapp console,cloudmanager cbs,working environment,account id,schedule creation'
+summary: 'Create a new cron schedule in a system in NetApp Console local deployment'
+---
+
+= Create a new cron schedule in a system in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Creates a new cron schedule in a system. Use this to automate recurring tasks or processes within your NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/schedules`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|schedules
+|array[link:#schedules[schedules]]
+|False
+a|Schedules to create
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "schedules": [
+    {
+      "schedule-name": "string",
+      "cron": {
+        "minutes": [
+          "integer"
+        ],
+        "hours": [
+          "integer"
+        ],
+        "weekdays": [
+          "string"
+        ],
+        "days": [
+          "integer"
+        ],
+        "months": [
+          "string"
+        ]
+      }
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#cron]
+[.api-collapsible-fifth-title]
+cron
+
+Cron schedule
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|minutes
+|array[integer]
+|True
+a|The minutes the schedule runs, required on POST for a cron schedule.
+
+
+|hours
+|array[integer]
+|False
+a|Hours when the schedule runs
+
+
+|weekdays
+|array[string]
+|False
+a|Days of the week when the schedule runs
+
+
+|days
+|array[integer]
+|False
+a|Days of the month when the schedule runs
+
+
+|months
+|array[string]
+|False
+a|Months when the schedule runs
+
+
+|===
+
+
+[#schedules]
+[.api-collapsible-fifth-title]
+schedules
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|schedule-name
+|string
+|True
+a|Name of the schedule to create
+
+
+|cron
+|link:#cron[cron]
+|True
+a|Cron schedule
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

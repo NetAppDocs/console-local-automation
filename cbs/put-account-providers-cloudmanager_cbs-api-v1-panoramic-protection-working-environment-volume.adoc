@@ -1,0 +1,382 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/put-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-volume.html'
+keywords: 'volumes protection,modify replication,replication policy,cluster peering,backup policy,snapmirror cloud'
+summary: 'Modify comprehensive protection for multiple volumes (v1) in NetApp Console local deployment'
+---
+
+= Modify comprehensive protection for multiple volumes (v1) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Modifies comprehensive protection for multiple volumes, including replication and backup policies. Use this endpoint to manage replication relationships, create peering connections, and initialize SnapMirror operations for enhanced volume protection.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/panoramic-protection/working-environment/{workingEnvironmentId}/volume`#
+
+== Token usage
+
+NetApp Console
+user token.
+
+== Usage notes
+
+If the
+selected volume already has an existing replication relationship, you
+can use the API to modify the replication policy. Otherwise, the API can
+be used to create a replication relationship. It creates a cluster
+peering relationship, SVM peering, and a DP volume, and then performs a SnapMirror update and initialize operation. Similarly, if the selected volume already has an existing backup to
+cloud relationship, the API enables you to modify the backup policy. Alternatively, if there is no existing relationship, the API can be used
+to create a SnapMirror Cloud relationship. It creates a bucket in
+the specified cloud provider and then perform a SnapMirror Cloud
+update and initialize operation.
+
+NOTE: For new multi-bucket or per-volume
+object storage integrations, use the https://docs.netapp.com/us-en/console-local-automation/cbs/post-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-volume.html[v2
+panoramic protection API to
+enable backup on volumes].
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|volume
+|array[link:#volume[volume]]
+|True
+a|Volumes to modify
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "volume": [
+    {}
+  ]
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|===
+
+
+[#backup-policy]
+[.api-collapsible-fifth-title]
+backup-policy
+
+Backup policy of the volume
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Required input
+
+
+|rule
+|array[link:#rule[rule]]
+|False
+a|Rules of the backup policy
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the backup policy
+
+
+|===
+
+
+[#replication]
+[.api-collapsible-fifth-title]
+replication
+
+Replication settings of the volume
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|False
+a|ID of the replication target system
+
+
+|working-environment-name
+|string
+|False
+a|Name of the replication target system
+
+
+|svm
+|string
+|False
+a|Storage VM for the destination volume
+
+
+|policy-name
+|string
+|False
+a|Name of the replication policy
+
+
+|prefix
+|string
+|False
+a|Prefix added to the names of the destination volumes
+
+
+|suffix
+|string
+|False
+a|Suffix added to the names of the destination volumes
+
+
+|destination-aggregates
+|array[string]
+|False
+a|Aggregates for the destination volumes
+
+
+|===
+
+
+[#is-enabled]
+[.api-collapsible-fifth-title]
+is-enabled
+
+Protection types to enable for the volume
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|local-snapshot
+|boolean
+|False
+a|Whether local snapshots are enabled for the volume
+
+
+|replication
+|boolean
+|False
+a|Whether replication is enabled for the volume
+
+
+|cloud-backup
+|boolean
+|False
+a|Whether backup to the object store is enabled for the volume
+
+
+|===
+
+
+[#volume]
+[.api-collapsible-fifth-title]
+volume
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|volume-id
+|string
+|True
+a|ID of the volume
+
+
+|volume-name
+|string
+|False
+a|Name of the volume
+
+
+|workload
+|string
+|False
+a|Workload type of the volume. Currently only SQL, VOLUMES, VMWARE, ORACLE, HYPERV, K8S, KVM workloads are supported.
+
+
+|type
+|string
+|False
+a|Type of the volume
+
+
+|backup-policy
+|link:#backup-policy[backup-policy]
+|False
+a|Backup policy of the volume
+
+
+|state
+|string
+|False
+a|Action to apply to the backup of the volume
+
+
+|snapshot-policy
+|string
+|False
+a|Snapshot policy name
+
+
+|architecture
+|string
+|False
+a|Type of storage architecture. Fan-out or cascading.
+
+
+|replication
+|link:#replication[replication]
+|False
+a|Replication settings of the volume
+
+
+|is-enabled
+|link:#is-enabled[is-enabled]
+|True
+a|Protection types to enable for the volume
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

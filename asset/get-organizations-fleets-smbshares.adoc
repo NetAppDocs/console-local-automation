@@ -184,8 +184,10 @@ a|SMB shares in the collection.
       "name": "share-01",
       "oplocks": true,
       "organizationId": "16c07c0c-666b-4870-9363-764eef9e7160",
+      "parentVolumeState": "ONLINE",
       "path": "/vol/volume-01/share01",
       "showSnapshot": false,
+      "state": "ONLINE",
       "svm": {
         "id": "d1ddc65d-f7a2-4ca7-9847-5afd069a3dbe",
         "name": "svm-01"
@@ -215,8 +217,10 @@ a|SMB shares in the collection.
       "name": "share-02",
       "oplocks": true,
       "organizationId": "16c07c0c-666b-4870-9363-764eef9e7160",
+      "parentVolumeState": "ONLINE",
       "path": "/vol/volume-02/finance",
       "showSnapshot": false,
+      "state": "ONLINE",
       "svm": {
         "id": "f9c0d1e2-3a4b-5c6d-7e8f-9a0b1c2d3e4f",
         "name": "svm-02"
@@ -625,6 +629,19 @@ a|Indicates whether opportunistic locks (oplocks) are enabled, allowing clients 
 a|Identifier for an organization.
 
 
+|parentVolumeState
+|string
+|False
+a|The state of the volume that hosts this SMB share.
+Defined values are:
+
+* "ERROR" - Implies that the volume is not in a state to serve data.
+* "MIXED" - Applies to FlexGroup volumes only. The constituent volumes are in multiple states.
+* "OFFLINE" - Client access is not supported.
+* "ONLINE" - Client access is supported.
+* "RESTRICTED" - Client access is not supported but some operations, such as parity reconstruction and iron on commit, are allowed.
+
+
 |path
 |string
 |False
@@ -635,6 +652,17 @@ a|Absolute filesystem path of the SMB share, relative to the SVM root volume.
 |boolean
 |False
 a|Indicates whether the .snapshot directory is visible to clients accessing the share.
+
+
+|state
+|string
+|False
+a|The health state of the SMB share, derived from the operational state of its parent SVM and the state of its parent volume.
+Defined values are:
+
+* "ONLINE" - The share is accessible; the SVM is running and the volume is online.
+* "OFFLINE" - The share is not accessible; either the SVM is not running, the volume is not online, or only partial state data is available.
+This field is absent when neither the SVM nor the parent volume state is available.
 
 
 |svm

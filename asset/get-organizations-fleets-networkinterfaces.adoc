@@ -182,6 +182,7 @@ a|Network interfaces in the collection.
           "id": "8c9d0e1f-2a3b-4c5d-6e7f-8a9b0c1d2e3f",
           "name": "e0a"
         },
+        "isHome": true,
         "node": {
           "id": "5e57a329-1137-42d1-adb8-00361552c2d6",
           "name": "node-01"
@@ -212,6 +213,7 @@ a|Network interfaces in the collection.
         "cifs"
       ],
       "role": "DATA",
+      "state": "UP",
       "svm": {
         "id": "d1ddc65d-f7a2-4ca7-9847-5afd069a3dbe",
         "name": "svm-01"
@@ -235,9 +237,10 @@ a|Network interfaces in the collection.
           "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
           "name": "0c"
         },
+        "isHome": false,
         "node": {
-          "id": "5e57a329-1137-42d1-adb8-00361552c2d6",
-          "name": "node-01"
+          "id": "6f68b43a-2248-53e2-bec9-11472663d3e7",
+          "name": "node-02"
         },
         "port": {
           "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -264,6 +267,7 @@ a|Network interfaces in the collection.
         "fcp"
       ],
       "role": "DATA",
+      "state": "UP",
       "svm": {
         "id": "d1ddc65d-f7a2-4ca7-9847-5afd069a3dbe",
         "name": "svm-01"
@@ -622,6 +626,12 @@ a|Reference to an ONTAP node.
 a|Reference to the home network port.
 
 
+|isHome
+|boolean
+|False
+a|Indicates whether the interface is currently on its home node.
+
+
 |node
 |link:#node_1_0_reference[node_1.0_reference]
 |False
@@ -864,6 +874,16 @@ Defined values are:
 * "DCN" - Data compute network interface.
 * "INTERCLUSTER" - Used for cross-cluster communication.
 * "NODE_MGMT" - Node management interface.
+
+
+|state
+|string
+|False
+a|The operational state of the network interface.
+Defined values are:
+
+* "UP" - The interface is up and operational.
+* "DOWN" - The interface is down and not operational.
 
 
 |svm

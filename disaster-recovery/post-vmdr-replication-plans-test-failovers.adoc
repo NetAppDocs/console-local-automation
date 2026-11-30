@@ -1,0 +1,315 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-replication-plans-test-failovers.html'
+keywords: 'test failover,replication plan,replication test,initiate failover,ontap replication,test replication'
+summary: 'Initiate a test failover for a replication plan in NetApp Console local deployment'
+---
+
+= Initiate a test failover for a replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Initiates a test failover for the specified replication plan. Use this to verify the replication plan's failover capabilities without impacting the production environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/replication-plans/{rp_id}/test-failovers`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|rp_id
+|string
+|path
+|True
+a|UUID of the replication plan.
+
+* format: uuid
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|snapshot_id
+|string
+|False
+a|Optional snapshot ID to use for test failover.
+
+
+|platform_snapshots
+|array[link:#platform_snapshots[platform_snapshots]]
+|False
+a|Optional array of platform-specific snapshots.
+
+
+|latest_snapshot
+|boolean
+|False
+a|If true, use the latest available snapshot for test failover.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "snapshot_id": "string",
+  "platform_snapshots": [
+    "object"
+  ]
+}
+====
+
+== Response
+
+```
+Status: 202, Accepted - asynchronous workflow started; poll the returned job url for completion.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|link:#JobLink[JobLink]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": {
+    "_links": {
+      "self": {
+        "href": "/api/resourcelink"
+      }
+    },
+    "uuid": "string"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#platform_snapshots]
+[.api-collapsible-fifth-title]
+platform_snapshots
+
+
+[#TestFailoverRequest]
+[.api-collapsible-fifth-title]
+TestFailoverRequest
+
+Request payload for test failover operation on a replication plan.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|snapshot_id
+|string
+|False
+a|Optional snapshot ID to use for test failover.
+
+
+|platform_snapshots
+|array[link:#platform_snapshots[platform_snapshots]]
+|False
+a|Optional array of platform-specific snapshots.
+
+
+|latest_snapshot
+|boolean
+|False
+a|If true, use the latest available snapshot for test failover.
+
+
+|===
+
+
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#JobLink]
+[.api-collapsible-fifth-title]
+JobLink
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|uuid
+|string
+|False
+a|The UUID of the asynchronous job that is triggered by a POST, PATCH, or DELETE operation.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

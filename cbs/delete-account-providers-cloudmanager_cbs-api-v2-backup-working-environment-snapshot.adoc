@@ -1,0 +1,113 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/delete-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-snapshot.html'
+keywords: 'delete snapshots,backup recovery,remove snapshots,working environment,netapp backup,cloudmanager cbs'
+summary: 'Delete all snapshots (system) in NetApp Console local deployment'
+---
+
+= Delete all snapshots (system) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes all snapshots for a specified system that are backed up using the NetApp Backup and Recovery service. Use this to manage and clear storage space in your NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/backup/working-environment/{workingEnvironmentId}/snapshot`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Deletes all snapshots for a specified system that are backed up using the NetApp Backup and Recovery service (v2 version).
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|remove-object-store-config
+|boolean
+|query
+|False
+a|If set to true, the object store configuration which is not being used by any volume (other than the current volume being processed) will be cleaned up from the system.
+
+
+|force
+|boolean
+|query
+|False
+a|If set to true, all metadata for the snapshots will be removed from the database without waiting for the deletion of backups from the object store. Snapshot data in the object store might not be deleted automatically; you must manually verify and remove the data.
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

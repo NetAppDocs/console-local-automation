@@ -1,0 +1,326 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-vcenters-network-mappings.html'
+keywords: 'network mappings,vcenter network,site-level network,source vcenter,destination vcenter'
+summary: 'Retrieve network mappings for a vCenter pair in NetApp Console local deployment'
+---
+
+= Retrieve network mappings for a vCenter pair in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves site-level network mapping resources for a source vCenter, optionally filtered to one destination vCenter. Use this to review existing network mappings between vCenter pairs and ensure accurate disaster recovery configurations.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/vcenters/{id}/network-mappings`#
+
+== Usage notes
+
+When a requested pair does not exist, the request returns `NETWORK_MAPPINGS_NOT_FOUND` and the caller should create network mappings for the pair.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|ID of the source vCenter.
+
+* format: uuid
+
+
+|destination_vcenter_id
+|string
+|query
+|True
+a|ID of the destination vCenter.
+
+* format: uuid
+
+
+|fields
+|string
+|query
+|False
+a|Optional comma-separated response projection. For the collection network-mappings GET, `mappings` and `same_as_failover` are omitted by default and are returned only when requested with `fields=mappings`, `fields=same_as_failover`, `fields=mappings,same_as_failover`, or the all-fields wildcard `+fields=**+`.
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the network mappings document for the pair.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|source_vcenter_id
+|string
+|False
+a|Source vCenter ID.
+
+
+|destination_vcenter_id
+|string
+|False
+a|Destination vCenter ID.
+
+
+|same_as_failover
+|boolean
+|False
+a|When set to true, the test network mirrors the failover destination. Omitted from collection GET responses unless requested with `fields=same_as_failover` or `+fields=**.+`
+
+
+|failover_mappings
+|array[link:#VcenterNetworkMappingRow[VcenterNetworkMappingRow]]
+|False
+a|Per source VLAN mapping rows for failover. Omitted from collection GET responses unless mappings are requested with `fields=mappings` or `+fields=**.+`
+
+
+|test_failover_mappings
+|array[link:#VcenterNetworkMappingRow[VcenterNetworkMappingRow]]
+|False
+a|Per source VLAN mapping rows for test failover. Omitted from collection GET responses unless mappings are requested with `fields=mappings` or `+fields=**.+`
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "source_vcenter_id": "string",
+  "destination_vcenter_id": "string",
+  "failover_mappings": [
+    {
+      "source_vlan": {
+        "name": "string",
+        "id": "string"
+      },
+      "destination_segment": {
+        "name": "string",
+        "id": "string"
+      },
+      "test_destination_segment": {
+        "name": "string",
+        "id": "string"
+      }
+    }
+  ],
+  "test_failover_mappings": [
+    {
+      "source_vlan": {
+        "name": "string",
+        "id": "string"
+      },
+      "destination_segment": {
+        "name": "string",
+        "id": "string"
+      },
+      "test_destination_segment": {
+        "name": "string",
+        "id": "string"
+      }
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#vmdrVlan]
+[.api-collapsible-fifth-title]
+vmdrVlan
+
+VLAN object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the VLAN.
+
+
+|id
+|string
+|False
+a|ID of the VLAN.
+
+
+|===
+
+
+[#vmdrSegmentObject]
+[.api-collapsible-fifth-title]
+vmdrSegmentObject
+
+Segment object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the segment.
+
+
+|id
+|string
+|False
+a|ID of the segment.
+
+
+|===
+
+
+[#VcenterNetworkMappingRow]
+[.api-collapsible-fifth-title]
+VcenterNetworkMappingRow
+
+Single network mapping row exchanged between the UI and the API. The destination segment carries the failover or test target depending on which array contains the row. Inside `failover_mappings` use `destination_segment`; inside `test_failover_mappings` either `destination_segment` or `test_destination_segment` is accepted.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|source_vlan
+|link:#vmdrVlan[vmdrVlan]
+|False
+a|VLAN object.
+
+
+|destination_segment
+|link:#vmdrSegmentObject[vmdrSegmentObject]
+|False
+a|Segment object.
+
+
+|test_destination_segment
+|link:#vmdrSegmentObject[vmdrSegmentObject]
+|False
+a|Segment object.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,210 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-vcenters-virtual-machines-.html'
+keywords: 'vcenter,virtual machine,resource names,virtual machine details,vm details'
+summary: 'Retrieve a VM by resource name in NetApp Console local deployment'
+---
+
+= Retrieve a VM by resource name in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves virtual machine details by resource names in the specified vCenter. Use this to access specific VM configurations for disaster recovery planning.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/vcenters/{id}/virtual-machines/{resource_names}`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|vCenter ID
+
+
+|resource_names
+|string
+|path
+|True
+a|Comma-separated resource names
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the virtual machine details.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|virtual_machines
+|array[link:#virtual_machines[virtual_machines]]
+|False
+a|List of virtual machine details.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "virtual_machines": [
+    {
+      "id": "string",
+      "name": "string",
+      "power_state": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#virtual_machines]
+[.api-collapsible-fifth-title]
+virtual_machines
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Virtual machine ID
+
+
+|name
+|string
+|False
+a|Virtual machine name
+
+
+|power_state
+|string
+|False
+a|Power state
+
+
+|cpu_count
+|integer
+|False
+a|CPU count
+
+
+|memory_mb
+|integer
+|False
+a|Memory in MB
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

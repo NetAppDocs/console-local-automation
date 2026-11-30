@@ -1,0 +1,300 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-vcenters-folders.html'
+keywords: 'vcenter folders,folder retrieval,vcenter folder list,folder attributes,vcenter id'
+summary: 'Retrieve folders in a vCenter in NetApp Console local deployment'
+---
+
+= Retrieve folders in a vCenter in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves folders in a specified vCenter, providing the folder objects with all of their attributes. Use this to view and manage the organizational structure within the vCenter environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/vcenters/{id}/folders`#
+
+== Usage notes
+
+This request returns the folder objects with all of the attributes.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+
+|order_by
+|string
+|query
+|False
+a|Order the results, for example, `order_by=backup_status desc,create_time asc`.
+
+
+|return_records
+|boolean
+|query
+|False
+a|To return only the count or records as well as the count.
+
+
+|id
+|string
+|path
+|True
+a|ID of a vCenter
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the folder objects matching the id specified in the uri.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#PaginatedLinks[PaginatedLinks]
+|False
+a|PaginatedLinks represents the Links for a paginated response.
+
+
+|total_records
+|integer
+|False
+a|Number of records available in the clusters with specified filter.
+
+
+|num_records
+|integer
+|False
+a|Number of records available in the response.
+
+
+|records
+|array[link:#VMdrVMFolderRef[VMdrVMFolderRef]]
+|False
+a|List of folders.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "_links": {
+    "next": {
+      "href": "/api/resourcelink"
+    }
+  },
+  "total_records": 1,
+  "num_records": 1,
+  "records": [
+    {
+      "uuid": "Zm8tPmFmY2E0NGM1LWZiZTAtNGQ4MS05NjExLTRmNTNlY2NlM2JiZS0+Z3JvdXAtdjQ=",
+      "name": "vm",
+      "type": "",
+      "folder": ""
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#PaginatedLinks]
+[.api-collapsible-fifth-title]
+PaginatedLinks
+
+PaginatedLinks represents the Links for a paginated response.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#VMdrVMFolderRef]
+[.api-collapsible-fifth-title]
+VMdrVMFolderRef
+
+Parameters of a folder.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique generated ID for the folder.
+
+
+|name
+|string
+|False
+a|Name of the folder.
+
+
+|type
+|string
+|False
+a|Type of the folder.
+
+
+|folder
+|string
+|False
+a|Folder name.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

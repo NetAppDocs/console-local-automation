@@ -1,0 +1,311 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-sites-storages-resources-.html'
+keywords: 'storage resources,retrieve storage,site type,storage type,resource type,ontap resources'
+summary: 'Retrieve storage resources by type in NetApp Console local deployment'
+---
+
+= Retrieve storage resources by type in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves storage resources by site type, storage type, and resource type. Use this API to access various ONTAP storage resources like SVMs, volumes, snapshots, and consistency groups across different systems.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/sites/{site-type}/storages/{storage-type}/resources/{resource-type}`#
+
+== Usage notes
+
+This API provides a unified proxy to fetch various ONTAP storage resources such as SVMs, volumes, snapshots, and consistency groups across different systems. The resource-path parameter allows querying nested resources, and leading/trailing slashes are automatically normalized. Query parameters other than `resource-path` and `working-environment-id` are passed through to the underlying storage API.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|x-agent-id
+|string
+|header
+|True
+a|The unique identifier of the Console agent. Required for routing requests to the appropriate connector. In NetApp Console local deployment, which has no Console agent, send the `agentId` value returned by `GET /system/about`.
+
+
+|site-type
+|string
+|path
+|True
+a|The site type indicating the location of storage (onprem for on-premises, aws for AWS cloud, aws-vmc for VMware Cloud on AWS, aws-evs for Amazon EVS, avs-anf for Azure VMware Solution with ANF, avs-cvo for Azure VMware Solution with CVO, gcve-gcnv for Google Cloud VMware Engine with Google Cloud NetApp Volumes).
+
+* enum: ["onprem", "aws", "aws-vmc", "aws-evs", "avs-anf", "avs-cvo", "gcve-gcnv"]
+
+
+|storage-type
+|string
+|path
+|True
+a|The storage platform type (ontap for on-premises ONTAP, cvo for Cloud Volumes ONTAP, fsx for Amazon FSx for NetApp ONTAP).
+
+* enum: ["ontap", "cvo", "fsx"]
+
+
+|resource-type
+|string
+|path
+|True
+a|The type of storage resource to retrieve. Common values include svm, volume, snapshot, cg (consistency groups). The value is appended to the resource-path to form the final API path.
+
+
+|resource-path
+|string
+|query
+|False
+a|Optional resource path prefix for nested resource queries (e.g., 'svm/test-svm' for volumes under a specific SVM). Leading slashes are automatically removed and trailing slashes are added if missing. This parameter is not forwarded to the underlying storage API.
+
+
+|working-environment-id
+|string
+|query
+|False
+a|The system identifier. Can be the ID or public ID based on the platform (AWS/Google Cloud uses ID, Azure uses WEID, on-premises uses PublicID). When specified, fetches resources only from that system. This parameter is not forwarded to the underlying storage API.
+
+
+|fields
+|string
+|query
+|False
+a|Comma-separated list of fields to include in the response. This parameter is forwarded to the underlying storage API.
+
+
+|name
+|string
+|query
+|False
+a|Filter resources by name. This parameter is forwarded to the underlying storage API.
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the list of storage resources.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|records
+|array[link:#StorageResourceRecord[StorageResourceRecord]]
+|False
+a|List of storage resource records with system information.
+
+
+|num_records
+|integer
+|False
+a|Total number of records returned.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "records": [
+    {
+      "working_environment": {
+        "id": "string",
+        "public_id": "string",
+        "name": "string",
+        "provider": "string",
+        "type": "string"
+      }
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#working_environment]
+[.api-collapsible-fifth-title]
+working_environment
+
+System details.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|System ID.
+
+
+|public_id
+|string
+|False
+a|Public ID of the system.
+
+
+|name
+|string
+|False
+a|System name.
+
+
+|provider
+|string
+|False
+a|Cloud provider (AWS, Azure, Google Cloud, on prem).
+
+
+|type
+|string
+|False
+a|System type.
+
+
+|===
+
+
+[#storage_resources]
+[.api-collapsible-fifth-title]
+storage_resources
+
+Storage resource details. Structure varies based on the resource type requested.
+
+
+
+[#StorageResourceRecord]
+[.api-collapsible-fifth-title]
+StorageResourceRecord
+
+A storage resource record containing system and storage resource details.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working_environment
+|link:#working_environment[working_environment]
+|False
+a|System details.
+
+
+|storage_resources
+|link:#storage_resources[storage_resources]
+|False
+a|Storage resource details. Structure varies based on the resource type requested.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

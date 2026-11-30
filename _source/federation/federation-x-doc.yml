@@ -4,7 +4,7 @@ paths:
     get:
       x-doc:
         title: List federations in NetApp Console local deployment
-        category: 
+        category: Federation
         filename: get-organizations-federations.html
         sidebar_title: List federations
         subcategory: 
@@ -17,7 +17,7 @@ paths:
     post:
       x-doc:
         title: Create a new federation in NetApp Console local deployment
-        category: 
+        category: Federation
         filename: post-organizations-federations.html
         sidebar_title: Create a new federation
         subcategory: 
@@ -31,7 +31,7 @@ paths:
     delete:
       x-doc:
         title: Delete a federation in NetApp Console local deployment
-        category: 
+        category: Federation
         filename: delete-organizations-federations-.html
         sidebar_title: Delete a federation
         subcategory: 
@@ -43,7 +43,7 @@ paths:
     get:
       x-doc:
         title: Retrieve a federation in NetApp Console local deployment
-        category: 
+        category: Federation
         filename: get-organizations-federations-.html
         sidebar_title: Retrieve a federation
         subcategory: 
@@ -55,12 +55,23 @@ paths:
     patch:
       x-doc:
         title: Update a federation in NetApp Console local deployment
-        category: 
+        category: Federation
         filename: patch-organizations-federations-.html
         sidebar_title: Update a federation
         subcategory: 
         explorer: false
-
+        ai-gen:
+          keywords: update federation,federation id,organization federation,modify federation,organization id
+          lead: Updates the specified federation in a NetApp Console local deployment.
+  "/organizations/{organization_id}/federations/{federation_id}/groups":
+    post:
+      x-doc:
+        title: Create a federated Active Directory group in NetApp Console local deployment
+        category: Federation group
+        filename: post-organizations-federations-groups.html
+        sidebar_title: Create a federated Active Directory group
+        subcategory: 
+        explorer: false
         ai-gen:
           keywords: update federation,federation id,organization federation,modify
             federation,organization id

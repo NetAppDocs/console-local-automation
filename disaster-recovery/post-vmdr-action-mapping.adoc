@@ -1,0 +1,236 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-action-mapping.html'
+keywords: 'rbac action,mapping retrieval,role-based access,access control,identity provider'
+summary: 'Retrieve an action mapping in NetApp Console local deployment'
+---
+
+= Retrieve an action mapping in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the role-based access control (RBAC) action mapping for the specified method and URL. Use this endpoint in a local NetApp Console deployment to manage access control configurations.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/action-mapping`#
+
+== Usage notes
+
+In NetApp Console local, the request requires a bearer token verified by the identity provider.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|method
+|string
+|True
+a|HTTP method
+
+
+|url
+|string
+|True
+a|Request URL
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "method": "string",
+  "url": "string"
+}
+====
+
+== Response
+
+```
+Status: 200, On success, returns the action mapping.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|permission
+|string
+|False
+a|Required permission
+
+
+|action
+|string
+|False
+a|Action name
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "permission": "string",
+  "action": "string"
+}
+====
+
+== Response
+
+```
+Status: 401, The bearer token is missing or invalid.
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#ActionMappingRequest]
+[.api-collapsible-fifth-title]
+ActionMappingRequest
+
+Request to get action mapping.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|method
+|string
+|True
+a|HTTP method
+
+
+|url
+|string
+|True
+a|Request URL
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

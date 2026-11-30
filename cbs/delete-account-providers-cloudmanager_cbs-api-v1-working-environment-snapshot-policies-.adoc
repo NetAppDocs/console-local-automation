@@ -1,0 +1,78 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/delete-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policies-.html'
+keywords: 'snapshot policy,delete policy,working environment,cloudmanager cbs,system id'
+summary: 'Delete a snapshot policy using the UUID in NetApp Console local deployment'
+---
+
+= Delete a snapshot policy using the UUID in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes the snapshot policy for the specified system. Use this operation to manage and remove unwanted or obsolete snapshot policies efficiently.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/snapshot-policies/{policyId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|policyId
+|string
+|path
+|True
+a|Policy ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+

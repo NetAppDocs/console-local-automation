@@ -1,0 +1,339 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy.html'
+keywords: 'ontap replication,replication policies,snapmirror policies,cluster level replication,policy rules,snapmirror rules'
+summary: 'Retrieve a list of ONTAP replication policies in NetApp Console local deployment'
+---
+
+= Retrieve a list of ONTAP replication policies in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of ONTAP replication policies associated with a system. Use this to view the SnapMirror policies and their associated rules for a specified system.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/replication-policy`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+The API will list the SnapMirror policies created on the cluster level for the specified system. The system ID is passed as a parameter for the REST API call. It returns the SnapMirror policies and the rules associated with the policies.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|partial
+|boolean
+|query
+|False
+a|Returns the attached-volumes-count with the policy if set to true
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|replication-policy
+|array[link:#replication-policy[replication-policy]]
+|False
+a|Replication policies of the system
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "replication-policy": [
+    {
+      "name": "string",
+      "id": "string",
+      "svm": "string",
+      "rule": [
+        {
+          "label": "string",
+          "retention": "string"
+        }
+      ],
+      "transfer-schedule": {
+        "uuid": "string",
+        "name": "string",
+        "cron": {
+          "minutes": [
+            "integer"
+          ],
+          "hours": [
+            "integer"
+          ],
+          "weekdays": [
+            "integer"
+          ],
+          "days": [
+            "integer"
+          ],
+          "months": [
+            "integer"
+          ]
+        },
+        "interval": "string"
+      },
+      "policy-type": "string",
+      "attached-volumes-count": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|===
+
+
+[#cron]
+[.api-collapsible-fifth-title]
+cron
+
+Cron schedule of the transfers
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|minutes
+|array[integer]
+|False
+a|Minutes when the schedule runs
+
+
+|hours
+|array[integer]
+|False
+a|Hours when the schedule runs
+
+
+|weekdays
+|array[integer]
+|False
+a|Days of the week when the schedule runs
+
+
+|days
+|array[integer]
+|False
+a|Days of the month when the schedule runs
+
+
+|months
+|array[integer]
+|False
+a|Months when the schedule runs
+
+
+|===
+
+
+[#transfer-schedule]
+[.api-collapsible-fifth-title]
+transfer-schedule
+
+Schedule of the transfers
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|UUID of the transfer schedule
+
+
+|name
+|string
+|False
+a|Name of the transfer schedule
+
+
+|cron
+|link:#cron[cron]
+|False
+a|Cron schedule of the transfers
+
+
+|interval
+|string
+|False
+a|Interval of the transfers
+
+
+|===
+
+
+[#replication-policy]
+[.api-collapsible-fifth-title]
+replication-policy
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the replication policy
+
+
+|id
+|string
+|False
+a|ID of the replication policy
+
+
+|svm
+|string
+|False
+a|Storage VM of the replication policy
+
+
+|rule
+|array[link:#rule[rule]]
+|False
+a|Rules of the replication policy
+
+
+|transfer-schedule
+|link:#transfer-schedule[transfer-schedule]
+|False
+a|Schedule of the transfers
+
+
+|policy-type
+|string
+|False
+a|Type of the replication policy
+
+
+|attached-volumes-count
+|string
+|False
+a|Number of volumes that use the replication policy
+
+
+|copy-latest-source-snapshot
+|boolean
+|False
+a|Whether only the latest source snapshot is copied to the destination
+
+
+|copy-all-source-snapshots
+|boolean
+|False
+a|Whether all source snapshots are copied to the destination
+
+
+|allow-policy-deletion
+|boolean
+|False
+a|Whether the replication policy can be deleted
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

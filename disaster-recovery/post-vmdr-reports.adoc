@@ -1,0 +1,347 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-reports.html'
+keywords: 'disaster recovery,report creation,asynchronous report,vmdr reports,disaster report'
+summary: 'Create a user report in NetApp Console local deployment'
+---
+
+= Create a user report in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Creates a Disaster Recovery report asynchronously. Use this to generate a report on disaster recovery operations in your NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/reports`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|False
+a|The format of the report to be generated. Valid values are: html, pdf, json.
+
+
+|report_scope
+|string
+|False
+a|Workload scope included in the report.
+
+
+|plans_ids
+|array[string]
+|False
+a|List of plan IDs for which the report is to be generated.
+
+
+|duration_in_days
+|integer
+|False
+a|The duration in days for which the report is to be generated.
+
+
+|time_format
+|string
+|False
+a|The time format to be used in the report.
+
+
+|location
+|string
+|False
+a|Location for the time
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "type": "pdf",
+  "report_scope": "all",
+  "plans_ids": [
+    "95a70d52-9568-4930-bf27-e6db38c9b61f"
+  ],
+  "duration_in_days": 7,
+  "time_format": "2006-01-02 15:04:05 MST",
+  "location": "UTC"
+}
+====
+
+== Response
+
+```
+Status: 202, Accepted
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|link:#JobLink[JobLink]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": {
+    "_links": {
+      "self": {
+        "href": "/api/resourcelink"
+      }
+    },
+    "uuid": "string"
+  }
+}
+====
+
+== Response
+
+```
+Status: 400, Invalid request body.
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#VmdrUserReportRequest]
+[.api-collapsible-fifth-title]
+VmdrUserReportRequest
+
+Request body for creating a Disaster Recovery report.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|False
+a|The format of the report to be generated. Valid values are: html, pdf, json.
+
+
+|report_scope
+|string
+|False
+a|Workload scope included in the report.
+
+
+|plans_ids
+|array[string]
+|False
+a|List of plan IDs for which the report is to be generated.
+
+
+|duration_in_days
+|integer
+|False
+a|The duration in days for which the report is to be generated.
+
+
+|time_format
+|string
+|False
+a|The time format to be used in the report.
+
+
+|location
+|string
+|False
+a|Location for the time
+
+
+|===
+
+
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#JobLink]
+[.api-collapsible-fifth-title]
+JobLink
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|uuid
+|string
+|False
+a|The UUID of the asynchronous job that is triggered by a POST, PATCH, or DELETE operation.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -135,7 +135,7 @@ Defined values are:
 [source,json,subs=+macros]
 {
   "capacityPolicy": "b336b8c1-b388-43e4-8f85-4ca84121ebda",
-  "description": "Configuration for extreme performance on workloads",
+  "description": "Configuration for extreme performance on workloads.",
   "name": "Extreme Performance",
   "performancePolicy": "494a3e48-812a-4204-8450-32aa6aaf1c5f",
   "protectionPolicies": [

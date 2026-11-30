@@ -1,0 +1,191 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v2-catalog-setup-status.html'
+keywords: 'catalog setup,catalog status,nfs volume,mount state,volume selection'
+summary: 'Return the catalog setup status of an account in NetApp Console local deployment'
+---
+
+= Return the catalog setup status of an account in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the catalog setup status of an account. Use this to determine if a catalog is set up and assess the state of its mount in a NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/catalog/setup-status`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Returns the catalog setup status of the account. It reports whether a catalog is set up, whether the catalog requires an NFS volume and the state of its mount, and whether the catalog setup request must include a volume selection. An NFS volume is required only in NetApp Console local deployment. The mount state is returned even when no catalog is set up. When the mount status is FAILED, the failed mount must be removed before indexing can be enabled.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|includeVolumeDetails
+|boolean
+|query
+|False
+a|Also return the system, SVM and volume names and the allocated and used bytes of a mounted catalog volume
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|catalogConfigured
+|boolean
+|False
+a|Indicates whether a catalog is set up for the account
+
+
+|nfsMount
+|link:#nfsMount[nfsMount]
+|False
+a|NFS volume of the catalog
+
+
+|indexingOptionsRequired
+|boolean
+|False
+a|Indicates whether the catalog setup request must include a volume selection
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "nfsMount": {
+    "status": "string",
+    "nfsAccess": "string",
+    "workingEnvironmentName": "string",
+    "svmName": "string",
+    "volumeName": "string"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#nfsMount]
+[.api-collapsible-fifth-title]
+nfsMount
+
+NFS volume of the catalog
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|required
+|boolean
+|False
+a|Indicates whether the catalog requires an NFS volume (NFS volumes are only required in NetApp Console local deployment).
+
+
+|status
+|string
+|False
+a|State of the catalog volume mount, returned when required is true
+
+
+|nfsAccess
+|string
+|False
+a|NFS data LIF and junction path of the catalog volume
+
+
+|workingEnvironmentName
+|string
+|False
+a|Name of the system that has the catalog volume, returned while it is mounted when `includeVolumeDetails` is true
+
+
+|svmName
+|string
+|False
+a|Name of the SVM that has the catalog volume, returned while it is mounted when `includeVolumeDetails` is true
+
+
+|volumeName
+|string
+|False
+a|Name of the catalog volume in ONTAP, returned while it is mounted when `includeVolumeDetails` is true
+
+
+|allocatedBytes
+|integer
+|False
+a|Size of the catalog volume in bytes, returned while it is mounted when `includeVolumeDetails` is true
+
+
+|usedBytes
+|integer
+|False
+a|Used space of the catalog volume in bytes, returned while it is mounted when `includeVolumeDetails` is true
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

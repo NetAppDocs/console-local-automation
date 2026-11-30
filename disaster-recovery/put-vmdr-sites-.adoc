@@ -1,0 +1,380 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/put-vmdr-sites-.html'
+keywords: 'modify site,site update,site modification,site id,edit site'
+summary: 'Modify a site in NetApp Console local deployment'
+---
+
+= Modify a site in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Modifies the specified site within a NetApp Console local deployment. Use this to update site configurations as needed for disaster recovery planning.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/vmdr/sites/{id}`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|id
+|string
+|path
+|True
+a|Site ID
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the site is created. Do not provide this in the request body.
+
+
+|name
+|string
+|False
+a|Name of the site.
+
+
+|type
+|string
+|False
+a|Type of the site.
+
+
+|region
+|string
+|False
+a|Region of the site.
+
+
+|vcenters
+|array[link:#VmdrSiteVcenterRef[VmdrSiteVcenterRef]]
+|False
+a|Type of the site.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "name": "prodsite",
+  "type": "onpremise",
+  "region": "us-east",
+  "vcenters": "aws"
+}
+====
+
+== Response
+
+```
+Status: 202, Accepted
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|link:#JobLink[JobLink]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": {
+    "_links": {
+      "self": {
+        "href": "/api/resourcelink"
+      }
+    },
+    "uuid": "string"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#VmdrSiteVcenterRef]
+[.api-collapsible-fifth-title]
+VmdrSiteVcenterRef
+
+vCenter object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the vCenter is registered.
+
+
+|host_name
+|string
+|False
+a|vCenter IP address.
+
+
+|vm_count
+|integer
+|False
+a|Number of virtual machines in the vCenter.
+
+
+|datastore_count
+|integer
+|False
+a|Number of datatstores in the vCenter.
+
+
+|resource_groups_count
+|integer
+|False
+a|Number of resource groups.
+
+
+|===
+
+
+[#VmdrSite]
+[.api-collapsible-fifth-title]
+VmdrSite
+
+Creatable and modifiable parameters of a site can be set using this object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the site is created. Do not provide this in the request body.
+
+
+|name
+|string
+|False
+a|Name of the site.
+
+
+|type
+|string
+|False
+a|Type of the site.
+
+
+|region
+|string
+|False
+a|Region of the site.
+
+
+|vcenters
+|array[link:#VmdrSiteVcenterRef[VmdrSiteVcenterRef]]
+|False
+a|Type of the site.
+
+
+|===
+
+
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#JobLink]
+[.api-collapsible-fifth-title]
+JobLink
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|uuid
+|string
+|False
+a|The UUID of the asynchronous job that is triggered by a POST, PATCH, or DELETE operation.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

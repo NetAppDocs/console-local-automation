@@ -1,0 +1,170 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v2-working-environment-configure-object-store.html'
+keywords: 'netapp ontap,object store configure,cloudmanager cbs,configure object storage,working environment,backup recovery'
+summary: 'Configure object storage (v2) in NetApp Console local deployment'
+---
+
+= Configure object storage (v2) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Configures object storage in a local deployment to set up storage resources for backup and recovery when none are initially detected.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/working-environment/{workingEnvironmentId}/configure-object-store`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+This is a V2 version of the object store configure API. This API endpoint is called if no object stores are found when the NetApp Backup and Recovery service is enabled.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|cloud-provider
+|string
+|True
+a|Object storage provider
+
+
+|object-store-name
+|string
+|True
+a|Name of the object store
+
+
+|ip-space
+|string
+|False
+a|IPspace used to connect to the object store
+
+
+|access-key
+|string
+|False
+a|Access key of the object storage account
+
+
+|secret-password
+|string
+|False
+a|Secret key of the object storage account
+
+
+|storage-server
+|string
+|False
+a|Address of the object storage server
+
+
+|region
+|string
+|False
+a|Region of the object store
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "cloud-provider": "string",
+  "object-store-name": "string",
+  "ip-space": "string",
+  "access-key": "string",
+  "secret-password": "string",
+  "storage-server": "string",
+  "region": "string"
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

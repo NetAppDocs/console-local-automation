@@ -1,0 +1,247 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-resource-transformation-templates-.html'
+keywords: 'trident template,retrieval,resource transformation,disaster recovery,replication plans'
+summary: 'Retrieve a Trident resource transformation template in NetApp Console local deployment'
+---
+
+= Retrieve a Trident resource transformation template in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a Trident resource transformation template for replication plans, providing a reusable template scoped to your account.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/resource-transformation-templates/{template_id}`#
+
+== Usage notes
+
+Retrieves the specified Trident resource transformation template. Retrieves a reusable account-scoped resource transformation template for Trident replication plans. Required roles: Disaster Recovery Admin, Disaster Recovery Application Admin, Disaster Recovery Failover Admin, or Disaster Recovery Viewer.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|template_id
+|string
+|path
+|True
+a|Trident resource transformation template identifier.
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 200, Resource transformation template.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|Template identifier.
+
+
+|name
+|string
+|True
+a|Human-readable template name.
+
+
+|description
+|string
+|False
+a|Optional template description.
+
+
+|is_system_created
+|boolean
+|False
+a|True when the template was seeded and is managed by the system.
+
+
+|operations
+|array[link:#TridentResourceTransformationOperation[TridentResourceTransformationOperation]]
+|True
+a|Ordered JSON Patch operations applied to the resource during replication-plan execution.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "name": "string",
+  "description": "string",
+  "operations": [
+    {
+      "id": "string",
+      "op": "string",
+      "path": "string",
+      "from": "string",
+      "variable_name": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#TridentResourceTransformationOperation]
+[.api-collapsible-fifth-title]
+TridentResourceTransformationOperation
+
+RFC 6902 JSON Patch operation applied to the selected resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Service-assigned operation identifier used by replication-plan `operation_values` entries.
+
+
+|op
+|string
+|True
+a|
+
+|path
+|string
+|True
+a|Target JSON Pointer path.
+
+
+|from
+|string
+|False
+a|Source JSON Pointer path. Required for copy and move operations; omitted for add, remove, replace, and test.
+
+
+|variable_name
+|string
+|False
+a|Variable name used to resolve the operation value during replication-plan execution. Required for add, replace, and test; omitted for copy, move, and remove.
+
+
+|default_value
+|
+|False
+a|Optional arbitrary JSON default used by add, replace, and test operations when no `operation_values` override is supplied.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

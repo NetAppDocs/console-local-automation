@@ -1,0 +1,104 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/put-account-providers-cloudmanager_cbs-api-v1-catalog-working-environments-.html'
+keywords: 'cataloging service,indexed cataloging,enable cataloging,disable cataloging,working environments,dark sites'
+summary: 'Enable or disable the service in NetApp Console local deployment'
+---
+
+= Enable or disable the service in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Modifies the indexed cataloging service for a specified system in on-premises or dark site deployments. Use this to manage the availability of cataloging services based on your deployment needs.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/working-environments/{workingEnvironmentId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Enables or disables the indexed cataloging service for a specified system on-premises or dark sites.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|state
+|string
+|False
+a|Modifies all of the SnapMirror relationship states in the system to the state specified.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "state": "string"
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+

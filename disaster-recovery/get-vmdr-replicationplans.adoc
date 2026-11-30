@@ -1,0 +1,2032 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-replicationplans.html'
+keywords: 'replication plans,vm replication,source site,destination site,replication list,search fields'
+summary: 'Retrieve all VM replication plans in NetApp Console local deployment'
+---
+
+= Retrieve all VM replication plans in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves all VM replication plans in a NetApp Console local deployment, providing details of the available replication plans in the system.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/replicationplans`#
+
+== Usage notes
+
+Retrieves VM replication plans available in the system. This request returns list of replication plans along with the number of replication plans retrieved.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+
+|order_by
+|string
+|query
+|False
+a|Order the results, for example, `order_by=backup_status desc,create_time asc`.
+
+
+|return_records
+|boolean
+|query
+|False
+a|To return only the count or records as well as the count.
+
+
+|name
+|string
+|query
+|False
+a|Name of the VM replication plans to be listed.
+
+
+|source_site.id
+|string
+|query
+|False
+a|Source site ID of the replication plans to be listed.
+
+
+|source_site.name
+|string
+|query
+|False
+a|Source site name of the replication plans to be listed.
+
+
+|destination_site.id
+|string
+|query
+|False
+a|Destination Site ID of the replication plans to be listed.
+
+
+|destination_site.name
+|string
+|query
+|False
+a|Destination site name of the replication plans to be listed.
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|search_fields
+|string
+|query
+|False
+a|Specifies comma-separated fields on which search is performed. This must always be used in conjunction with the search parameter. The supported field for searching is 'name'.
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the list of replication plans.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#PaginatedLinks[PaginatedLinks]
+|False
+a|PaginatedLinks represents the Links for a paginated response.
+
+
+|total_records
+|integer
+|False
+a|Number of records available in the system with specified filter.
+
+
+|num_records
+|integer
+|False
+a|Number of records available in the response.
+
+
+|records
+|array[link:#VmdrReplicationPlan[VmdrReplicationPlan]]
+|False
+a|List of replication plans.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "_links": {
+    "next": {
+      "href": "/api/resourcelink"
+    }
+  },
+  "total_records": 1,
+  "num_records": 1,
+  "records": [
+    {
+      "id": "string",
+      "name": "prodrepo",
+      "type": "disaster-recovery",
+      "schedule": "30",
+      "schedule_retention_count": "30",
+      "created_on": "2025-01-17T06:10:58Z",
+      "modified_on": "2025-01-17T06:10:58Z",
+      "adjust_storage_schedule": "false",
+      "folder_hierarchy": "false",
+      "test_folder_hierarchy": "true",
+      "source_site": {
+        "id": "string",
+        "name": "string"
+      },
+      "source_vcenter": {
+        "id": "string",
+        "host_name": "string"
+      },
+      "destination_site": {
+        "id": "string",
+        "name": "string"
+      },
+      "destination_vcenter": {
+        "id": "string",
+        "host_name": "string"
+      },
+      "resource_groups": [
+        {
+          "id": "string",
+          "name": "string",
+          "destination_vm_details": [
+            {
+              "id": "string",
+              "boot_delay": 300,
+              "ip_address": "192.168.1.10",
+              "cpu": 4,
+              "memory_mb": 12288,
+              "app_consistent": true,
+              "boot_order": 1,
+              "subnet_mask": "255.255.255.0",
+              "gateway": "192.168.1.1",
+              "dns": "8.8.8.8",
+              "nic_settings": [
+                {
+                  "device_key": 0,
+                  "assignment_mode": "string",
+                  "ip_address": "string",
+                  "gateways": [
+                    "string"
+                  ],
+                  "dns_servers": [
+                    "string"
+                  ]
+                }
+              ],
+              "failback_nic_settings": [
+                {
+                  "device_key": 0,
+                  "assignment_mode": "string",
+                  "ip_address": "string",
+                  "gateways": [
+                    "string"
+                  ],
+                  "dns_servers": [
+                    "string"
+                  ]
+                }
+              ],
+              "service_account": {
+                "id": "string",
+                "username": "string",
+                "password": "string"
+              }
+            }
+          ],
+          "test_destination_vm_details": [
+            {
+              "id": "string",
+              "boot_delay": 300,
+              "ip_address": "192.168.1.10",
+              "cpu": 4,
+              "memory_mb": 12288,
+              "app_consistent": true,
+              "boot_order": 1,
+              "subnet_mask": "255.255.255.0",
+              "gateway": "192.168.1.1",
+              "dns": "8.8.8.8",
+              "nic_settings": [
+                {
+                  "device_key": 0,
+                  "assignment_mode": "string",
+                  "ip_address": "string",
+                  "gateways": [
+                    "string"
+                  ],
+                  "dns_servers": [
+                    "string"
+                  ]
+                }
+              ],
+              "failback_nic_settings": [
+                {
+                  "device_key": 0,
+                  "assignment_mode": "string",
+                  "ip_address": "string",
+                  "gateways": [
+                    "string"
+                  ],
+                  "dns_servers": [
+                    "string"
+                  ]
+                }
+              ],
+              "service_account": {
+                "id": "string",
+                "username": "string",
+                "password": "string"
+              }
+            }
+          ]
+        }
+      ],
+      "backup_schedules": [
+        {
+          "id": "5666bb24-1c5a-4eb0-a095-68abf8844d98",
+          "schedule_type": "Hourly",
+          "start_time": "2025-01-17T06:10:59Z",
+          "minutes_interval": 5,
+          "hours_interval": 0
+        }
+      ],
+      "tamperproof_snapshot_enabled": true,
+      "previous_failover_used_selective_snapshot": false,
+      "status": "ready",
+      "compliance_status": "compliant",
+      "scripts": [
+        {
+          "pre_script": {
+            "path": "string",
+            "parameters": "string"
+          },
+          "post_script": {
+            "path": "string",
+            "parameters": "string"
+          },
+          "virtual_machines": [
+            {
+              "id": "string",
+              "name": "vm01.example.com",
+              "postscript_filename": "Linux3.sh",
+              "content": "",
+              "script_type": "failover",
+              "script_args": "arg1 arg2"
+            }
+          ],
+          "protection_groups": [
+            {
+              "id": "string",
+              "name": "string"
+            }
+          ],
+          "account": {
+            "username": "admin",
+            "password": "netapp1234"
+          },
+          "vm_exclusion_regex": "string",
+          "timeout": "120"
+        }
+      ],
+      "datacenter_mappings": [
+        {
+          "destination": {
+            "cluster": {
+              "cluster": "string",
+              "hosts": [
+                "object"
+              ],
+              "name": "string",
+              "type": "string",
+              "uuid": "string"
+            },
+            "datacenter": {
+              "clusters": [
+                "object"
+              ],
+              "datacenter": "string",
+              "name": "string",
+              "uuid": "string"
+            },
+            "folder": {
+              "folder": "string",
+              "name": "string",
+              "type": "string",
+              "uuid": "string"
+            },
+            "host": {
+              "datacenter": "string",
+              "host": "string",
+              "name": "string",
+              "uuid": "string"
+            }
+          },
+          "test_destination": {
+            "cluster": {
+              "cluster": "string",
+              "hosts": [
+                "object"
+              ],
+              "name": "string",
+              "type": "string",
+              "uuid": "string"
+            },
+            "datacenter": {
+              "clusters": [
+                "object"
+              ],
+              "datacenter": "string",
+              "name": "string",
+              "uuid": "string"
+            },
+            "folder": {
+              "folder": "string",
+              "name": "string",
+              "type": "string",
+              "uuid": "string"
+            },
+            "host": {
+              "datacenter": "string",
+              "host": "string",
+              "name": "string",
+              "uuid": "string"
+            }
+          },
+          "source": {
+            "cluster": {
+              "cluster": "string",
+              "hosts": [
+                "object"
+              ],
+              "name": "string",
+              "type": "string",
+              "uuid": "string"
+            },
+            "datacenter": {
+              "clusters": [
+                "object"
+              ],
+              "datacenter": "string",
+              "name": "string",
+              "uuid": "string"
+            },
+            "folder": {
+              "folder": "string",
+              "name": "string",
+              "type": "string",
+              "uuid": "string"
+            },
+            "host": {
+              "datacenter": "string",
+              "host": "string",
+              "name": "string",
+              "uuid": "string"
+            }
+          }
+        }
+      ],
+      "datastore_mappings": [
+        {
+          "destination": {
+            "name": "string",
+            "path": "string",
+            "volume_uuid": "string",
+            "transfer_schedule": "string",
+            "working_environment_id": "string",
+            "nfs_lif": {
+              "ip": "string",
+              "uuid": "string"
+            },
+            "export_policy": {
+              "id": "string",
+              "name": "string"
+            }
+          },
+          "test_destination": {
+            "name": "string",
+            "path": "string",
+            "volume_uuid": "string",
+            "transfer_schedule": "string",
+            "working_environment_id": "string",
+            "nfs_lif": {
+              "ip": "string",
+              "uuid": "string"
+            },
+            "export_policy": {
+              "id": "string",
+              "name": "string"
+            }
+          },
+          "source": {
+            "id": "string",
+            "name": "string",
+            "volume_uuid": "string"
+          }
+        }
+      ],
+      "network_mappings": [
+        {
+          "destination_segment": {
+            "name": "string",
+            "id": "string"
+          },
+          "test_destination_segment": {
+            "name": "string",
+            "id": "string"
+          },
+          "source_vlan": {
+            "name": "string",
+            "id": "string"
+          }
+        }
+      ],
+      "config_settings": {
+        "common_dns": "string",
+        "common_gateway": "string",
+        "common_subnetmask": "string",
+        "dnsserver": "string"
+      },
+      "scheduleID": "2ded154e-aa19-4b93-8f9f-a7c72ebee95b",
+      "backup_schedule_id": "b7438a42-2ccb-48b7-be18-b27ea9865117",
+      "scheduled_compliance_interval": 400,
+      "tear_down_job_start_wait_time_minutes": "2",
+      "vm_alias_prefix": "pre",
+      "vm_alias_suffix": "post",
+      "failover_count": 1,
+      "test_failover_count": 1,
+      "failback_count": 1,
+      "test_tear_down_count": 1,
+      "laps_config": {
+        "domain_controller": "string",
+        "account": "string",
+        "password": "string",
+        "domain": "string"
+      }
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#PaginatedLinks]
+[.api-collapsible-fifth-title]
+PaginatedLinks
+
+PaginatedLinks represents the Links for a paginated response.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#vmdrSiteRefCreate]
+[.api-collapsible-fifth-title]
+vmdrSiteRefCreate
+
+Reference object for site.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the site.
+
+
+|name
+|string
+|False
+a|Name of the site.
+
+
+|===
+
+
+[#vmdrVCenterCreate]
+[.api-collapsible-fifth-title]
+vmdrVCenterCreate
+
+Reference object for vCenter.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the vCenter.
+
+
+|host_name
+|string
+|False
+a|Host of the vCenter.
+
+
+|===
+
+
+[#vmdrVMNICSettings]
+[.api-collapsible-fifth-title]
+vmdrVMNICSettings
+
+Canonical thin NIC customization intent.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|device_key
+|integer
+|True
+a|Discovered virtual NIC device key.
+
+
+|assignment_mode
+|string
+|True
+a|NIC assignment mode. subnet_mapping is valid only in nic_settings (recovery); failback_nic_settings rejects it. VMs whose guest cannot be identified as Windows or Linux must use skip for every NIC.
+
+
+|ip_address
+|string
+|False
+a|Static IPv4 address for assignment_mode=static.
+
+
+|prefix_length
+|integer
+|False
+a|Static IPv4 prefix length for assignment_mode=static.
+
+
+|gateways
+|array[string]
+|False
+a|Static default gateway list for assignment_mode=static. At most one gateway per VM.
+
+
+|dns_servers
+|array[string]
+|False
+a|Static DNS server list for assignment_mode=static.
+
+
+|===
+
+
+[#service_account]
+[.api-collapsible-fifth-title]
+service_account
+
+Service account details
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Service account ID
+
+
+|username
+|string
+|False
+a|Service account username
+
+
+|password
+|string
+|False
+a|Service account password
+
+
+|===
+
+
+[#vmdrVM_Detail]
+[.api-collapsible-fifth-title]
+vmdrVM_Detail
+
+Virtual machine properties
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the virtual machine.
+
+
+|boot_delay
+|integer
+|False
+a|Virtual machine boot delay in seconds
+
+
+|ip_address
+|string
+|False
+a|IP address set on the virtual machine
+
+
+|cpu
+|integer
+|False
+a|Number of CPUs.
+
+
+|memory_mb
+|integer
+|False
+a|Memory of the virtual machine in MB.
+
+
+|app_consistent
+|boolean
+|False
+a|Option to specify if the virtual machine should be paused when taking a snapshot
+
+
+|boot_order
+|integer
+|False
+a|Boot order of the virtual machine
+
+
+|subnet_mask
+|string
+|False
+a|Subnet mask of the virtual machine
+
+
+|gateway
+|string
+|False
+a|Gateway of the virtual machine
+
+
+|dns
+|string
+|False
+a|DNS of the virtual machine
+
+
+|nic_settings
+|array[link:#vmdrVMNICSettings[vmdrVMNICSettings]]
+|False
+a|Canonical per-NIC customization intent keyed by discovered device key. A non-empty array selects per-NIC execution for this VM; an explicit empty array leaves this VM on the legacy fields and plan config_settings. When the guest cannot be identified as Windows or Linux, every discovered NIC must use assignment_mode=skip.
+
+
+|failback_nic_settings
+|array[link:#vmdrVMNICSettings[vmdrVMNICSettings]]
+|False
+a|Optional source-site failback override. When omitted, failback uses the legacy IPConfig path. subnet_mapping is not allowed here.
+
+
+|service_account
+|link:#service_account[service_account]
+|False
+a|Service account details
+
+
+|===
+
+
+[#vmdrResourceGroupRef]
+[.api-collapsible-fifth-title]
+vmdrResourceGroupRef
+
+Reference object for resource group.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the resource group.
+
+
+|name
+|string
+|False
+a|Name of the resource group.
+
+
+|destination_vm_details
+|array[link:#vmdrVM_Detail[vmdrVM_Detail]]
+|False
+a|
+
+|test_destination_vm_details
+|array[link:#vmdrVM_Detail[vmdrVM_Detail]]
+|False
+a|
+
+|===
+
+
+[#BackupSchedule]
+[.api-collapsible-fifth-title]
+BackupSchedule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the backup schedule
+
+
+|schedule_type
+|string
+|False
+a|
+
+|start_time
+|string
+|False
+a|
+
+|minutes_interval
+|integer
+|False
+a|
+
+|hours_interval
+|integer
+|False
+a|
+
+|===
+
+
+[#vmdrScriptPath]
+[.api-collapsible-fifth-title]
+vmdrScriptPath
+
+Script path and custom parameters
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|path
+|string
+|False
+a|Location in the VM for the script file.
+
+
+|parameters
+|string
+|False
+a|Runtime custom parameters for the script.
+
+
+|===
+
+
+[#vmdrVmRef]
+[.api-collapsible-fifth-title]
+vmdrVmRef
+
+Virtual machine Object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Virtual machine ID.
+
+
+|name
+|string
+|False
+a|Virtual machine name.
+
+
+|postscript_filename
+|string
+|False
+a|Filename of the postscript.
+
+
+|content
+|string
+|False
+a|Content of the script.
+
+
+|script_type
+|string
+|False
+a|Type of the script.
+
+
+|script_args
+|string
+|False
+a|Arguments for the script.
+
+
+|===
+
+
+[#vmdrResourceGroupID]
+[.api-collapsible-fifth-title]
+vmdrResourceGroupID
+
+Reference object for resource group.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the resource group.
+
+
+|name
+|string
+|False
+a|Name of the resource group.
+
+
+|===
+
+
+[#vmdrServiceAccount]
+[.api-collapsible-fifth-title]
+vmdrServiceAccount
+
+Service Account object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|username
+|string
+|False
+a|
+
+|password
+|string
+|False
+a|
+
+|===
+
+
+[#vmdrScripts]
+[.api-collapsible-fifth-title]
+vmdrScripts
+
+Script details
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|pre_script
+|link:#vmdrScriptPath[vmdrScriptPath]
+|False
+a|Script path and custom parameters
+
+
+|post_script
+|link:#vmdrScriptPath[vmdrScriptPath]
+|False
+a|Script path and custom parameters
+
+
+|virtual_machines
+|array[link:#vmdrVmRef[vmdrVmRef]]
+|False
+a|
+
+|protection_groups
+|array[link:#vmdrResourceGroupID[vmdrResourceGroupID]]
+|False
+a|
+
+|account
+|link:#vmdrServiceAccount[vmdrServiceAccount]
+|False
+a|Service Account object.
+
+
+|vm_exclusion_regex
+|string
+|False
+a|Comma-separated list of regexes for virtual machines that need to be excluded from running this script.
+
+
+|timeout
+|integer
+|False
+a|Time out field specifies maximum time in seconds to be given for this script execution in each virtual machine.
+
+
+|===
+
+
+[#hosts]
+[.api-collapsible-fifth-title]
+hosts
+
+
+[#cluster]
+[.api-collapsible-fifth-title]
+cluster
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|cluster
+|string
+|False
+a|Cluster identifier.
+
+
+|drs_enabled
+|boolean
+|False
+a|DRS enabled status.
+
+
+|ha_enabled
+|boolean
+|False
+a|HA enabled status.
+
+
+|hosts
+|array[link:#hosts[hosts]]
+|False
+a|List of hosts.
+
+
+|name
+|string
+|False
+a|Name of the cluster.
+
+
+|type
+|string
+|False
+a|Type of the cluster.
+
+
+|uuid
+|string
+|False
+a|UUID of the cluster.
+
+
+|===
+
+
+[#clusters]
+[.api-collapsible-fifth-title]
+clusters
+
+
+[#datacenter]
+[.api-collapsible-fifth-title]
+datacenter
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|clusters
+|array[link:#clusters[clusters]]
+|False
+a|List of clusters.
+
+
+|datacenter
+|string
+|False
+a|Datacenter identifier.
+
+
+|name
+|string
+|False
+a|Name of the datacenter.
+
+
+|uuid
+|string
+|False
+a|UUID of the datacenter.
+
+
+|===
+
+
+[#folder]
+[.api-collapsible-fifth-title]
+folder
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|folder
+|string
+|False
+a|Folder identifier.
+
+
+|name
+|string
+|False
+a|Name of the folder.
+
+
+|type
+|string
+|False
+a|Type of the folder.
+
+
+|uuid
+|string
+|False
+a|UUID of the folder.
+
+
+|===
+
+
+[#host]
+[.api-collapsible-fifth-title]
+host
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|datacenter
+|string
+|False
+a|Datacenter identifier.
+
+
+|host
+|string
+|False
+a|Host identifier.
+
+
+|name
+|string
+|False
+a|Name of the host.
+
+
+|uuid
+|string
+|False
+a|UUID of the host.
+
+
+|===
+
+
+[#vmdrDatacenterObject]
+[.api-collapsible-fifth-title]
+vmdrDatacenterObject
+
+Datacenter object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|cluster
+|link:#cluster[cluster]
+|False
+a|
+
+|datacenter
+|link:#datacenter[datacenter]
+|False
+a|
+
+|folder
+|link:#folder[folder]
+|False
+a|
+
+|host
+|link:#host[host]
+|False
+a|
+
+|===
+
+
+[#vmdrDatacenterMappings]
+[.api-collapsible-fifth-title]
+vmdrDatacenterMappings
+
+Datacenter mapping  object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|destination
+|link:#vmdrDatacenterObject[vmdrDatacenterObject]
+|False
+a|Datacenter object.
+
+
+|test_destination
+|link:#vmdrDatacenterObject[vmdrDatacenterObject]
+|False
+a|Datacenter object.
+
+
+|source
+|link:#vmdrDatacenterObject[vmdrDatacenterObject]
+|False
+a|Datacenter object.
+
+
+|===
+
+
+[#nfs_lif]
+[.api-collapsible-fifth-title]
+nfs_lif
+
+NFS LIF.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|ip
+|string
+|False
+a|IP address of the NFS LIF.
+
+
+|uuid
+|string
+|False
+a|UUID of the NFS LIF.
+
+
+|===
+
+
+[#export_policy]
+[.api-collapsible-fifth-title]
+export_policy
+
+Export policy.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the export policy.
+
+
+|name
+|string
+|False
+a|Name of the export policy.
+
+
+|===
+
+
+[#vmdrDatastoreDestinationCreate]
+[.api-collapsible-fifth-title]
+vmdrDatastoreDestinationCreate
+
+Datastore object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the datastore.
+
+
+|path
+|string
+|False
+a|Path of the datastore.
+
+
+|volume_uuid
+|string
+|False
+a|Volume UUID.
+
+
+|transfer_schedule
+|string
+|False
+a|Transfer schedule (RPO): hourly, async.
+
+
+|working_environment_id
+|string
+|False
+a|ID of the system.
+
+
+|create_snapmirror
+|boolean
+|False
+a|Flag to create SnapMirror.
+
+
+|nfs_lif
+|link:#nfs_lif[nfs_lif]
+|False
+a|NFS LIF.
+
+
+|export_policy
+|link:#export_policy[export_policy]
+|False
+a|Export policy.
+
+
+|===
+
+
+[#vmdrDatastoreSourceCreate]
+[.api-collapsible-fifth-title]
+vmdrDatastoreSourceCreate
+
+Source datastore object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the source datastore.
+
+
+|name
+|string
+|False
+a|Name of the source datastore.
+
+
+|volume_uuid
+|string
+|False
+a|Volume UUID of the source datastore.
+
+
+|===
+
+
+[#vmdrDatastoreMappings]
+[.api-collapsible-fifth-title]
+vmdrDatastoreMappings
+
+Datastore mapping  object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|destination
+|link:#vmdrDatastoreDestinationCreate[vmdrDatastoreDestinationCreate]
+|False
+a|Datastore object.
+
+
+|test_destination
+|link:#vmdrDatastoreDestinationCreate[vmdrDatastoreDestinationCreate]
+|False
+a|Datastore object.
+
+
+|source
+|link:#vmdrDatastoreSourceCreate[vmdrDatastoreSourceCreate]
+|False
+a|Source datastore object.
+
+
+|===
+
+
+[#vmdrSegmentObject]
+[.api-collapsible-fifth-title]
+vmdrSegmentObject
+
+Segment object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the segment.
+
+
+|id
+|string
+|False
+a|ID of the segment.
+
+
+|===
+
+
+[#vmdrVlan]
+[.api-collapsible-fifth-title]
+vmdrVlan
+
+VLAN object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the VLAN.
+
+
+|id
+|string
+|False
+a|ID of the VLAN.
+
+
+|===
+
+
+[#vmdrNetworkMappings]
+[.api-collapsible-fifth-title]
+vmdrNetworkMappings
+
+Virtual network mappings.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|destination_segment
+|link:#vmdrSegmentObject[vmdrSegmentObject]
+|False
+a|Segment object.
+
+
+|test_destination_segment
+|link:#vmdrSegmentObject[vmdrSegmentObject]
+|False
+a|Segment object.
+
+
+|source_vlan
+|link:#vmdrVlan[vmdrVlan]
+|False
+a|VLAN object.
+
+
+|===
+
+
+[#config_settings]
+[.api-collapsible-fifth-title]
+config_settings
+
+Configuration settings for the replication plan.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|common_dns
+|string
+|False
+a|Common DNS setting.
+
+
+|common_gateway
+|string
+|False
+a|Common gateway setting.
+
+
+|common_subnetmask
+|string
+|False
+a|Common subnet mask setting.
+
+
+|dnsserver
+|string
+|False
+a|DNS server setting.
+
+
+|isdhcp
+|boolean
+|False
+a|Indicates if DHCP is used.
+
+
+|use_same_ip_config_settings
+|boolean
+|False
+a|Indicates if the same IP configuration settings are used.
+
+
+|use_same_ip_source
+|boolean
+|False
+a|Indicates if the same IP source is used.
+
+
+|===
+
+
+[#laps_config]
+[.api-collapsible-fifth-title]
+laps_config
+
+LAPS (Local Administrator Password Solution) configuration settings.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|use_laps_config
+|boolean
+|False
+a|Indicates if LAPS configuration is used.
+
+
+|domain_controller
+|string
+|False
+a|Domain controller for LAPS.
+
+
+|account
+|string
+|False
+a|Account name for LAPS.
+
+
+|password
+|string
+|False
+a|Password for the LAPS account.
+
+
+|domain
+|string
+|False
+a|Domain for LAPS.
+
+
+|===
+
+
+[#VmdrReplicationPlan]
+[.api-collapsible-fifth-title]
+VmdrReplicationPlan
+
+Creatable/modifiable parameters of a replication plan can be set through this.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the replication plan is created. Do not provide this in request body.
+
+
+|name
+|string
+|False
+a|Name of the replication plan.
+
+
+|type
+|string
+|False
+a|Type field specifies whether the plan is for migrate or disaster-recovery.
+
+
+|schedule
+|integer
+|False
+a|Schedule field specifies the interval at which vms are to be replicated to destination in minutes.
+
+
+|schedule_retention_count
+|integer
+|False
+a|Schedule field specifies the interval at which vms are to be replicated to destination in minutes.
+
+
+|created_on
+|string
+|False
+a|Plan create time.
+
+
+|modified_on
+|string
+|False
+a|Latest plan modification time.
+
+
+|adjust_storage_schedule
+|boolean
+|False
+a|Set the field as true if the storage schedule to be adjusted.
+
+
+|folder_hierarchy
+|boolean
+|False
+a|Retain folder hierarchy same as source in the target or not.
+
+
+|test_folder_hierarchy
+|boolean
+|False
+a|Retain folder hierarchy same as source in the target during test failover.
+
+
+|source_site
+|link:#vmdrSiteRefCreate[vmdrSiteRefCreate]
+|False
+a|Reference object for site.
+
+
+|source_vcenter
+|link:#vmdrVCenterCreate[vmdrVCenterCreate]
+|False
+a|Reference object for vCenter.
+
+
+|destination_site
+|link:#vmdrSiteRefCreate[vmdrSiteRefCreate]
+|False
+a|Reference object for site.
+
+
+|destination_vcenter
+|link:#vmdrVCenterCreate[vmdrVCenterCreate]
+|False
+a|Reference object for vCenter.
+
+
+|resource_groups
+|array[link:#vmdrResourceGroupRef[vmdrResourceGroupRef]]
+|False
+a|Resource groups protected by the replication plan.
+
+
+|backup_schedules
+|array[link:#BackupSchedule[BackupSchedule]]
+|False
+a|Backup schedules for the replication plan.
+
+
+|tamperproof_snapshot_enabled
+|boolean
+|False
+a|Indicates that every applicable volume supports tamper-proof snapshots. Greenfield plans validate source volumes and create locking-enabled destinations; brownfield plans validate source and destination volumes.
+
+
+|previous_failover_used_selective_snapshot
+|boolean
+|False
+a|True when the last real failover started with a selected snapshot. Take snapshot now and use latest snapshot store false. Test failover and teardown do not change this value.
+
+
+|status
+|string
+|False
+a|Replication plan status.
+
+
+|compliance_status
+|string
+|False
+a|Compliance status.
+
+
+|scripts
+|array[link:#vmdrScripts[vmdrScripts]]
+|False
+a|Scripts that run on virtual machines during failover operations.
+
+
+|datacenter_mappings
+|array[link:#vmdrDatacenterMappings[vmdrDatacenterMappings]]
+|False
+a|Mappings of source datacenters to destination datacenters.
+
+
+|datastore_mappings
+|array[link:#vmdrDatastoreMappings[vmdrDatastoreMappings]]
+|False
+a|Mappings of source datastores to destination datastores.
+
+
+|network_mappings
+|array[link:#vmdrNetworkMappings[vmdrNetworkMappings]]
+|False
+a|Mappings of source networks to destination networks.
+
+
+|config_settings
+|link:#config_settings[config_settings]
+|False
+a|Configuration settings for the replication plan.
+
+
+|scheduleID
+|string
+|False
+a|ID of the schedule.
+
+
+|backup_schedule_id
+|string
+|False
+a|ID of the backup schedule.
+
+
+|scheduled_compliance_interval
+|integer
+|False
+a|Scheduled compliance interval in minutes.
+
+
+|tear_down_job_start_wait_time_minutes
+|string
+|False
+a|Wait time in minutes before starting the tear down job.
+
+
+|vm_alias_prefix
+|string
+|False
+a|Prefix for VM alias.
+
+
+|vm_alias_suffix
+|string
+|False
+a|Suffix for VM alias.
+
+
+|failover_count
+|integer
+|False
+a|Number of failovers.
+
+
+|test_failover_count
+|integer
+|False
+a|Number of test failovers.
+
+
+|failback_count
+|integer
+|False
+a|Number of failbacks.
+
+
+|test_tear_down_count
+|integer
+|False
+a|Number of test tear downs.
+
+
+|laps_config
+|link:#laps_config[laps_config]
+|False
+a|LAPS (Local Administrator Password Solution) configuration settings.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

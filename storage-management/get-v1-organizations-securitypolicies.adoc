@@ -183,7 +183,7 @@ a|List of security policies.
   "count": 2,
   "items": [
     {
-      "description": "Security policy for production workloads with encryption and ransomware protection",
+      "description": "Security policy for production workloads with encryption and ransomware protection.",
       "encryptionType": "ENABLED",
       "fips": "ON",
       "id": "5fa85f64-5717-4562-b3fc-2c963f66afa8",
@@ -207,7 +207,7 @@ a|List of security policies.
       "version": "1.0"
     },
     {
-      "description": "Standard security policy for non-production workloads",
+      "description": "Standard security policy for non-production workloads.",
       "encryptionType": "ANY",
       "fips": "OFF",
       "id": "6fb96g75-6828-5673-c4gd-3d074g77bgb9",
