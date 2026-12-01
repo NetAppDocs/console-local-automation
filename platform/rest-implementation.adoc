@@ -42,18 +42,32 @@ The following HTTP methods are used in NetApp Console local deployment REST APIs
 
 The following request headers are used in NetApp Console local deployment REST APIs.
 
+NOTE: Refer to the reference documentation for the specific API endpoint you are using to determine which headers are required.
+
 [cols="1,3", options="header"]
 |===
 | Request Header | Description
 
-| Authorization
+| `Authorization`
 | This header contains a bearer token used to access the Console server.
 
-| Content-Type
+| `Content-Type`
 | This representation header is used to indicate the original media type of the resource.
 
-| Accept
-| The server automatically returns content in JSON format if the Accept header is not specified.
+| `Accept`
+| The server automatically returns content in JSON format if the `Accept` header is not specified.
+
+| `x-account-id`
+| The unique identifier of the NetApp Console account or the NetApp Console organization ID can be used.
+
+
+| `x-workspace-id`
+| The unique identifier of the NetApp Console workspace.
+
+
+| `x-agent-id`
+| The unique identifier of the Console agent.
+
 |===
 
 == Query parameters

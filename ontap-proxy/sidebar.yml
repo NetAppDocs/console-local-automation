@@ -1,0 +1,5 @@
+section: ontap-proxy
+title: ONTAP service proxy
+entries:
+  - title: Access ONTAP APIs through proxy access  
+    url: /ontap-proxy/ontap-service-proxy.html

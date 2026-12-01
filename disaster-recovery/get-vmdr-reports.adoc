@@ -1,0 +1,230 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-reports.html'
+keywords: 'vmdr reports,report metadata,account report,report retrieval,report details'
+summary: 'Retrieve user report metadata in NetApp Console local deployment'
+---
+
+= Retrieve user report metadata in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves metadata for the most recently created user report in a local NetApp Console deployment. Use this to access detailed information about the latest report for your account.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/reports`#
+
+== Usage notes
+
+Returns metadata for the most recently created report for the account.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+|===
+
+== Response
+
+```
+Status: 200, Ok
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the report
+
+
+|type
+|string
+|False
+a|Type of the report
+
+
+|report_scope
+|string
+|False
+a|Workload scope included in the generated report.
+
+
+|status
+|string
+|False
+a|Current status of the report
+
+
+|job_id
+|string
+|False
+a|ID of the job
+
+
+|plans_ids
+|array[string]
+|False
+a|IDs of the replication plans
+
+
+|duration_in_days
+|integer
+|False
+a|Duration of the report in days
+
+
+|time_format
+|string
+|False
+a|Format of the time
+
+
+|location
+|string
+|False
+a|Geographical location or timezone
+
+
+|created_by
+|string
+|False
+a|Identity of the user who created the report.
+
+
+|created_on
+|string
+|False
+a|Report creation date.
+
+
+|modified_on
+|string
+|False
+a|Report modified date.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "90843f50-67a7-4516-8bd8-f5bab8d32af6",
+  "type": "html",
+  "report_scope": "all",
+  "status": "Completed",
+  "job_id": "eab811ce-8744-4441-93ca-c5a3aab4bad8",
+  "plans_ids": [
+    "eab811ce-8744-4441-93ca-c5a3aab4bad8"
+  ],
+  "duration_in_days": 7,
+  "time_format": "2024-01-05T11:30:47Z",
+  "location": "UTC",
+  "created_by": "string",
+  "created_on": "2024-01-05T11:30:47Z",
+  "modified_on": "2024-01-05T11:30:47Z"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

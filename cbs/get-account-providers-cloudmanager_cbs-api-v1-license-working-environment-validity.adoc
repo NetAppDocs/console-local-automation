@@ -1,0 +1,102 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-license-working-environment-validity.html'
+keywords: 'validity check,marketplace subscription,backup license,snapmirror license,working environment,cloud manager'
+summary: 'Verify the valid licenses in a system in NetApp Console local deployment'
+---
+
+= Verify the valid licenses in a system in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Verifies the valid licenses in a system, ensuring there is a valid marketplace subscription, backup license, and SnapMirror license. Use this to confirm the licensing requirements for your NetApp Console deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/license/working-environment/{workingEnvironmentId}/validity`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Checks if there is a valid marketplace subscription, backup license, and SnapMirror license in a system.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|marketplace-subscription
+|boolean
+|False
+a|Whether a valid marketplace subscription exists
+
+
+|cloud-backup-license
+|boolean
+|False
+a|Whether a valid Backup and Recovery license exists
+
+
+|snapmirror-license
+|boolean
+|False
+a|Whether a valid SnapMirror license exists, which replication requires
+
+
+|===
+
+

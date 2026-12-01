@@ -1,0 +1,191 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-storages-svms-.html'
+keywords: 'peer svms,retrieve svms,svm id,specified svm,peer relationships,storage virtual machines'
+summary: 'Retrieve peer SVMs in NetApp Console local deployment'
+---
+
+= Retrieve peer SVMs in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves peer SVMs for a specified SVM ID. Use this endpoint to view the peer SVMs associated with your local deployment in the NetApp Console.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/storages/svms/{id}`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|SVM ID
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the list of peer svms.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|svms
+|array[link:#svms[svms]]
+|False
+a|List of peer storage VMs.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "svms": [
+    {
+      "id": "string",
+      "name": "string",
+      "state": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#svms]
+[.api-collapsible-fifth-title]
+svms
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|SVM ID
+
+
+|name
+|string
+|False
+a|SVM name
+
+
+|state
+|string
+|False
+a|SVM state
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

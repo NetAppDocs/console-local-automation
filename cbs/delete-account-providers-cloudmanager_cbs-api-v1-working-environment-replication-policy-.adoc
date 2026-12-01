@@ -1,0 +1,82 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/delete-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy-.html'
+keywords: 'snapmirror policy,delete snapmirror,replication policy,cluster level,snapmirror cluster,netapp console'
+summary: 'Delete a replication policy in NetApp Console local deployment'
+---
+
+= Delete a replication policy in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes a replication policy in NCL Backup and Recovery. Use this operation to remove SnapMirror policies created at the cluster level for a specific system.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/replication-policy/{policyId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Deletes the SnapMirror policies created on the cluster level for the specified system.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|policyId
+|string
+|path
+|True
+a|Policy ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+

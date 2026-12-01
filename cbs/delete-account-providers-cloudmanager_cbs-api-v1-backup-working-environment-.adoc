@@ -1,0 +1,106 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-.html'
+keywords: 'unregister system,delete backups,remove configuration,backup recovery,datalocked bucket'
+summary: 'Unregister a system and delete its backups in NetApp Console local deployment'
+---
+
+= Unregister a system and delete its backups in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes a system and its associated backups in a NetApp Console local deployment. Use this operation when you need to completely remove a system and its backup data from the Backup and Recovery configuration.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Unregisters a system and deletes its backups. Runs as one job with a sub job per step - pause all backups, delete all backups, then remove the Backup and Recovery configuration. There are no prerequisites - you no longer need to pause all backups or delete the backups first. Backups are deleted without the force option, so a datalocked bucket behaves exactly as it does when its backups are deleted on their own.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|ignore-errors
+|boolean
+|query
+|False
+a|Continue past a failed step instead of stopping at the first one. Completed steps are never reversed.
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

@@ -1,0 +1,461 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-backups.html'
+keywords: 'replication plan,backup retrieval,backup group,replication backup,backup filter'
+summary: 'Retrieve backups for a replication plan in NetApp Console local deployment'
+---
+
+= Retrieve backups for a replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the backups for a specified replication plan. Use this to review the available backup data associated with your disaster recovery strategy.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/{id}/backups`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|Replication plan ID
+
+
+|order_by
+|string
+|query
+|False
+a|Order the results, for example, `order_by=backup_status desc,create_time asc`.
+
+
+|backup_group_id
+|string
+|query
+|False
+a|Filter backups by backup group ID.
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the backups for the specified replication plan.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_records
+|integer
+|False
+a|Total number of records.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned.
+
+
+|records
+|array[link:#records[records]]
+|False
+a|List of replication plan backups.
+
+
+|_links
+|link:#_links[_links]
+|False
+a|Links to related resources.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "records": [
+    {
+      "id": "string",
+      "name": "string",
+      "plan_id": "string",
+      "plan_name": "string",
+      "resourcegroup_id": "string",
+      "resourcegroup_name": "string",
+      "date_created": "string",
+      "backup_resources": [
+        {
+          "resource_name": "string",
+          "resource_type": "string",
+          "snapshot_id": "string",
+          "source_snapshot_id": "string",
+          "path": "string",
+          "volume_id": "string",
+          "cg_name": "string",
+          "consistency_group_id": "string",
+          "consistency_type": "string",
+          "type": "string",
+          "source_weid": "string",
+          "destination_weid": "string",
+          "destination_vol_uuid": "string",
+          "relationship_uuid": "string",
+          "state": "string",
+          "message": "string"
+        }
+      ],
+      "status": "string",
+      "start_time": "string",
+      "end_time": "string",
+      "backup_group_id": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#backup_resources]
+[.api-collapsible-fifth-title]
+backup_resources
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|resource_name
+|string
+|False
+a|Name of the resource.
+
+
+|resource_type
+|string
+|False
+a|Type of the resource.
+
+
+|snapshot_id
+|string
+|False
+a|ID of the snapshot.
+
+
+|source_snapshot_id
+|string
+|False
+a|ID of the source snapshot.
+
+
+|path
+|string
+|False
+a|Path of the resource.
+
+
+|volume_id
+|string
+|False
+a|ID of the volume.
+
+
+|is_primary_deleted
+|boolean
+|False
+a|Indicates if the primary resource is deleted.
+
+
+|is_secondary_deleted
+|boolean
+|False
+a|Indicates if the secondary resource is deleted.
+
+
+|is_snap_mirrored
+|boolean
+|False
+a|Indicates if the snapshot is mirrored.
+
+
+|cg_name
+|string
+|False
+a|Name of the consistency group.
+
+
+|consistency_group_id
+|string
+|False
+a|ID of the consistency group.
+
+
+|consistency_type
+|string
+|False
+a|Type of the consistency.
+
+
+|type
+|string
+|False
+a|Type of the resource.
+
+
+|source_weid
+|string
+|False
+a|ID of the source system.
+
+
+|destination_weid
+|string
+|False
+a|ID of the destination system.
+
+
+|destination_vol_uuid
+|string
+|False
+a|UUID of the destination volume.
+
+
+|relationship_uuid
+|string
+|False
+a|UUID of the relationship.
+
+
+|state
+|string
+|False
+a|State of the resource.
+
+
+|message
+|string
+|False
+a|Message related to the resource.
+
+
+|===
+
+
+[#records]
+[.api-collapsible-fifth-title]
+records
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the backup.
+
+
+|name
+|string
+|False
+a|Name of the backup.
+
+
+|plan_id
+|string
+|False
+a|ID of the replication plan.
+
+
+|plan_name
+|string
+|False
+a|Name of the replication plan.
+
+
+|resourcegroup_id
+|string
+|False
+a|ID of the resource group.
+
+
+|resourcegroup_name
+|string
+|False
+a|Name of the resource group.
+
+
+|date_created
+|string
+|False
+a|Date and time when the backup was created.
+
+
+|backup_resources
+|array[link:#backup_resources[backup_resources]]
+|False
+a|
+
+|status
+|string
+|False
+a|Status of the backup.
+
+
+|start_time
+|string
+|False
+a|Start time of the backup.
+
+
+|end_time
+|string
+|False
+a|End time of the backup.
+
+
+|backup_group_id
+|string
+|False
+a|ID of the backup group.
+
+
+|===
+
+
+[#next]
+[.api-collapsible-fifth-title]
+next
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+Links to related resources.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#next[next]
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

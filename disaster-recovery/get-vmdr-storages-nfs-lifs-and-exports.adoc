@@ -1,0 +1,304 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-storages-nfs-lifs-and-exports.html'
+keywords: 'nfs exports,nfs lifs,storage system lifs,storage system exports,svm uuid'
+summary: 'Retrieve NFS LIFs and exports in NetApp Console local deployment'
+---
+
+= Retrieve NFS LIFs and exports in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves NFS LIFs and exports for the specified storage system. Use this to manage and review NFS configurations within your local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/storages/{weid}/nfs-lifs-and-exports`#
+
+== Usage notes
+
+Retrieve NFS LIFs and exports for the specified storage system.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|weid
+|string
+|path
+|True
+a|The ID of the system
+
+
+|svm_id
+|string
+|query
+|True
+a|The SVM UUID
+
+|===
+
+== Response
+
+```
+Status: 200, Ok
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|nfs_lif_info
+|array[link:#nfs_lif_info[nfs_lif_info]]
+|False
+a|NFS logical interfaces (LIFs) on the storage system.
+
+
+|exportpolicy_info
+|array[link:#exportpolicy_info[exportpolicy_info]]
+|False
+a|NFS export policies on the storage system.
+
+
+|error_message
+|string
+|False
+a|Error message if the NFS LIFs or export policies could not be retrieved.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "nfs_lif_info": [
+    {
+      "uuid": "string",
+      "name": "string",
+      "svm": {
+        "uuid": "string"
+      },
+      "ip": {
+        "address": "string",
+        "name": "string"
+      }
+    }
+  ],
+  "exportpolicy_info": [
+    {
+      "svm": {
+        "uuid": "string"
+      },
+      "name": "string"
+    }
+  ],
+  "error_message": "string"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#svm]
+[.api-collapsible-fifth-title]
+svm
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|
+
+|===
+
+
+[#ip]
+[.api-collapsible-fifth-title]
+ip
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|address
+|string
+|False
+a|
+
+|name
+|string
+|False
+a|
+
+|===
+
+
+[#nfs_lif_info]
+[.api-collapsible-fifth-title]
+nfs_lif_info
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|
+
+|name
+|string
+|False
+a|
+
+|svm
+|link:#svm[svm]
+|False
+a|
+
+|ip
+|link:#ip[ip]
+|False
+a|
+
+|===
+
+
+[#exportpolicy_info]
+[.api-collapsible-fifth-title]
+exportpolicy_info
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|svm
+|link:#svm[svm]
+|False
+a|
+
+|id
+|integer
+|False
+a|
+
+|name
+|string
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,277 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-clusters-appmirrors.html'
+keywords: 'appmirrors,disaster recovery,trident clusters,netapp console,kubernetes namespace'
+summary: 'List AppMirrors on a cluster in NetApp Console local deployment'
+---
+
+= List AppMirrors on a cluster in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of AppMirrors on the specified cluster. Use this to view the AppMirror configurations accessible to your assigned roles.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/clusters/{cluster_id}/appmirrors`#
+
+== Usage notes
+
+Lists AppMirrors on the specified cluster. Required roles: Disaster Recovery Admin, Disaster Recovery Application Admin, Disaster Recovery Failover Admin, or Disaster Recovery Viewer.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|cluster_id
+|string
+|path
+|True
+a|Trident Protect cluster UUID.
+
+* format: uuid
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+* format: int64
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+* format: int64
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|namespace
+|string
+|query
+|False
+a|Kubernetes namespace filter.
+
+
+|name
+|string
+|query
+|False
+a|Filter AppMirrors by name substring.
+
+
+|include
+|string
+|query
+|False
+a|Comma-separated enrichment flags. Storage-classes: `working_environment` adds NetApp Console system metadata per SC.
+
+|===
+
+== Response
+
+```
+Status: 200, Paginated appmirrors.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#PaginatedLinks[PaginatedLinks]
+|False
+a|PaginatedLinks represents the Links for a paginated response.
+
+
+|total_records
+|integer
+|False
+a|Total number of records that match the request.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned in this response.
+
+
+|records
+|array[link:#records[records]]
+|False
+a|List of records.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "_links": {
+    "next": {
+      "href": "/api/resourcelink"
+    }
+  },
+  "records": [
+    "object"
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#PaginatedLinks]
+[.api-collapsible-fifth-title]
+PaginatedLinks
+
+PaginatedLinks represents the Links for a paginated response.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#records]
+[.api-collapsible-fifth-title]
+records
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

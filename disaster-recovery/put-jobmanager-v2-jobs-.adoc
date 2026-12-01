@@ -1,0 +1,170 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/put-jobmanager-v2-jobs-.html'
+keywords: 'job status update,update job,cancel job,fail job,job manager,job id'
+summary: 'Update a job status in NetApp Console local deployment'
+---
+
+= Update a job status in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Updates the job status to canceled or failed. Use this endpoint to manage and track the progress of jobs in your NetApp Console local deployment effectively.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/jobmanager/v2/jobs/{jobId}`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|jobId
+|string
+|path
+|True
+a|The job ID.
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|jobStatus
+|string
+|False
+a|
+
+|===
+
+
+== Response
+
+```
+Status: 204, No content
+```
+
+== Response
+
+```
+Status: 500, Server error
+```
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|False
+a|URI that identifies the problem type.
+
+
+|title
+|string
+|False
+a|Short summary of the problem.
+
+
+|status
+|integer
+|False
+a|HTTP status code.
+
+
+|detail
+|string
+|False
+a|Explanation of the problem.
+
+
+|instance
+|string
+|False
+a|URI of the request that caused the problem.
+
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "type": "string",
+  "title": "string",
+  "detail": "string",
+  "instance": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#JobUpdate]
+[.api-collapsible-fifth-title]
+JobUpdate
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|jobStatus
+|string
+|False
+a|
+
+|===
+
+
+//end collapsible .Definitions block
+====

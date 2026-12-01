@@ -1,0 +1,457 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-.html'
+keywords: 'comprehensive protection,backup topology,cluster peering,backup to cloud,object-store bucket,cloudmanager cbs'
+summary: 'Activate comprehensive protection in a system (v1) in NetApp Console local deployment'
+---
+
+= Activate comprehensive protection in a system (v1) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Activates comprehensive protection for a system, ensuring that backup processes are configured correctly based on the chosen topology. Use this endpoint to verify and establish cluster peering and initiate cloud backup by creating necessary object-store buckets.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/panoramic-protection/working-environment/{workingEnvironmentId}`#
+
+== Usage notes
+
+Based on
+the selected backup topology (cascading or fan-out), this API verifies
+whether cluster peering exists between the primary and secondary
+clusters and creates it if needed. To enable backup to cloud, the API
+enables backup on the system and creates the object-store bucket used
+to transfer backups.
+
+NOTE: For new multi-bucket or per-volume
+object storage integrations, use the https://docs.netapp.com/us-en/console-local-automation/cbs/post-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-volume.html[v2
+panoramic protection API to
+enable backup on volumes].
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|provider
+|string
+|False
+a|Required input field for on-premises use cases
+
+* enum: ["SGWS", "ONTAP_S3"]
+
+
+|region
+|string
+|False
+a|Required input field for on-premises use cases
+
+
+|sgws
+|link:#sgws[sgws]
+|False
+a|StorageGRID object store settings
+
+
+|ontap-s3
+|link:#ontap-s3[ontap-s3]
+|False
+a|ONTAP S3 object store settings
+
+
+|bucket
+|string
+|False
+a|Optional input
+
+
+|ip-space
+|string
+|False
+a|Required input field for on-premises use cases
+
+
+|backup-policy
+|link:#backup-policy[backup-policy]
+|False
+a|Backup policy of the system
+
+
+|auto-backup-enabled
+|boolean
+|False
+a|Automatically backs up all volumes in the system
+
+
+|max-transfer-rate
+|number
+|False
+a|Modifies node-level throttling of an ONTAP cluster. Value to be specified in kilo bytes per second(kbps). A value of 0 implies unlimited throttling.
+
+
+|export-existing-snapshots
+|boolean
+|False
+a|Exports pre-existing snapshots to object storage
+
+
+|architecture
+|string
+|False
+a|Type of storage architecture. Fan-out or cascading.
+
+
+|snapshot-policy
+|string
+|False
+a|Snapshot policy name
+
+
+|replication-target
+|link:#replication-target[replication-target]
+|False
+a|Replication target for the volumes of the system
+
+
+|fix-mismatch-labels
+|boolean
+|False
+a|Whether Backup and Recovery fixes SnapMirror labels that do not match between the snapshot policy and the backup policy
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "provider": "string",
+  "region": "string",
+  "sgws": {
+    "storage-grid-id": "string",
+    "storage-server": "string",
+    "access-key": "string",
+    "secret-password": "string"
+  },
+  "ontap-s3": {
+    "storage-server": "string",
+    "access-key": "string",
+    "secret-password": "string"
+  },
+  "bucket": "string",
+  "ip-space": "string",
+  "backup-policy": {
+    "name": "string",
+    "rule": [
+      {
+        "label": "string",
+        "retention": "string"
+      }
+    ],
+    "object-lock": "string"
+  },
+  "architecture": "string",
+  "snapshot-policy": "string",
+  "replication-target": {
+    "policy-name": "string",
+    "working-environment-id": "string",
+    "working-environment-name": "string",
+    "svm": "string",
+    "prefix": "string",
+    "suffix": "string",
+    "aggregates": [
+      "string"
+    ]
+  }
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#sgws]
+[.api-collapsible-fifth-title]
+sgws
+
+StorageGRID object store settings
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|storage-grid-id
+|string
+|False
+a|StorageGRID ID. Required input field for StorageGRID provider
+
+
+|storage-server
+|string
+|False
+a|StorageGRID server URL. Required input field for a StorageGRID provider
+
+
+|access-key
+|string
+|False
+a|Required input field for on-premises use cases
+
+
+|secret-password
+|string
+|False
+a|Required input field for on-premises use cases
+
+
+|===
+
+
+[#ontap-s3]
+[.api-collapsible-fifth-title]
+ontap-s3
+
+ONTAP S3 object store settings
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|storage-server
+|string
+|False
+a|ONTAP S3 server URL. Required input field for ONTAP_S3 provider
+
+
+|access-key
+|string
+|False
+a|Required input field for on-premises use cases
+
+
+|secret-password
+|string
+|False
+a|Required input field for on-premises use cases
+
+
+|===
+
+
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|===
+
+
+[#backup-policy]
+[.api-collapsible-fifth-title]
+backup-policy
+
+Backup policy of the system
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Required input
+
+
+|rule
+|array[link:#rule[rule]]
+|False
+a|Rules of the backup policy
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the backup policy
+
+
+|===
+
+
+[#replication-target]
+[.api-collapsible-fifth-title]
+replication-target
+
+Replication target for the volumes of the system
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|policy-name
+|string
+|False
+a|Replication policy for the relationships
+
+
+|working-environment-id
+|string
+|False
+a|ID of the replication target system
+
+
+|working-environment-name
+|string
+|False
+a|Name of the replication target system
+
+
+|svm
+|string
+|False
+a|Storage VM for the destination volumes
+
+
+|prefix
+|string
+|False
+a|Prefix added to the names of the destination volumes
+
+
+|suffix
+|string
+|False
+a|Suffix added to the names of the destination volumes
+
+
+|aggregates
+|array[string]
+|False
+a|Aggregates for the destination volumes
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -219,6 +219,70 @@ components:
                         $ref: '#/components/schemas/type_bxp_problem_detail'
             description: Service Not Ready
     schemas:
+        autoprovisiontarget_1.0_get_response_body:
+            additionalProperties: false
+            example:
+                organizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                roleIds:
+                    - a1b2c3d4-e5f6-7890-1234-56789abcdef0
+                type: application/vnd.netapp.bxp.autoprovisiontarget
+                version: "1.0"
+            properties:
+                organizationId:
+                    description: Organization that should receive JIT-provisioned users for this connection.
+                    example: 9b0ee210-70a0-4158-b025-0decde66e4de
+                    format: uuid
+                    type: string
+                roleIds:
+                    description: Default role identifiers to assign to JIT-provisioned users in the organization.
+                    example:
+                        - a1b2c3d4-e5f6-7890-1234-56789abcdef0
+                    items:
+                        format: uuid
+                        type: string
+                    maxItems: 5
+                    type: array
+                    uniqueItems: true
+                type:
+                    description: Media type of the resource.
+                    enum:
+                        - application/vnd.netapp.bxp.autoprovisiontarget
+                    example: application/vnd.netapp.bxp.autoprovisiontarget
+                    type: string
+                version:
+                    description: Version of the resource.
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - organizationId
+                - roleIds
+            type: object
+        autoprovisiontarget_1.0_list_response_body:
+            additionalProperties: false
+            example:
+                items:
+                    - organizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                      roleIds:
+                        - a1b2c3d4-e5f6-7890-1234-56789abcdef0
+                      type: application/vnd.netapp.bxp.autoprovisiontarget
+                      version: "1.0"
+                    - organizationId: 8a9dce10-61b1-4159-a026-1fedee77f5ef
+                      roleIds:
+                        - b2c3d4e5-f6a7-8901-2345-6789abcdef01
+                      type: application/vnd.netapp.bxp.autoprovisiontarget
+                      version: "1.0"
+            properties:
+                items:
+                    description: Organizations and default roles for JIT provisioning. Empty when there are no enabled targets.
+                    items:
+                        $ref: '#/components/schemas/autoprovisiontarget_1.0_get_response_body'
+                    type: array
+                    uniqueItems: true
+            required:
+                - items
+            type: object
         connection_1.0_get_response_body:
             properties:
                 domains:
@@ -482,69 +546,36 @@ components:
             type: object
         federation_1.0_get_response_body:
             properties:
-                auth0Id:
-                    description: The ID of the connection in Auth0.
-                    example: con_jxQFVfPHKSdiwoxs
-                    type: string
-                auth0Name:
-                    description: The name of the connection in Auth0.
-                    example: fed-example-com-waad
-                    type: string
-                autoAssignDefaultRoleIds:
-                    description: Identifier of roles assigned to first-time users automatically added to the organization
-                    example:
-                        - 4336388b-2992-43af-81de-ba9284b7dc36
-                    items:
-                        format: uuid
-                        type: string
-                    maxItems: 5
-                    type: array
-                    uniqueItems: true
-                autoAssignUsersEnabled:
-                    default: false
-                    description: Whether first-time users should be automatically added to the organization when using this federation for SSO.
-                    example: false
-                    type: boolean
-                domains:
-                    description: Array of email domain names that are associated with the federation.
-                    example:
-                        - example.com
-                        - example2.com
-                    items:
-                        type: string
-                    minItems: 1
-                    type: array
-                    uniqueItems: true
-                expirationNotificationPeriod:
-                    description: |-
-                        The time period when expiration notifications are generated. Defined values are:
-                        * "P7D" - Notifications are sent daily 7 days before expiration.
-                        * "P30D" - Notifications are sent weekly 30 days before expiration. Notifications are sent daily 7 days before expiration.
-                    enum:
-                        - P7D
-                        - P30D
-                    example: P30D
-                    type: string
-                expirationTimestamp:
-                    description: |-
-                        The date that the credentials or certificate expires. When a certificate is provided, the value is set to
-                        the certificate's expiration timestamp.
-                    example: "2024-11-18T20:58:16.305662Z"
-                    format: date-time
-                    type: string
                 id:
                     description: Globally unique identifier of the resource conforming to the UUIDv4 schema.
                     example: 4336388b-2992-43af-81de-ba9284b7dc36
                     format: uuid
                     type: string
                 keycloakComponentId:
-                    description: Keycloak component identifier for LDAP provider.
+                    description: |-
+                        Keycloak component identifier for LDAP provider. For multi-OU federations,
+                        populated with the primary (first, priority 0) component for backward
+                        compatibility. See `keycloakComponents` for the full list.
                     example: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
                     type: string
+                    x-scope: private,ncl
                 keycloakComponentName:
-                    description: Keycloak component name for LDAP provider.
+                    description: |-
+                        Keycloak component name for LDAP provider. For multi-OU federations,
+                        populated with the primary (first, priority 0) component for backward
+                        compatibility. See `keycloakComponents` for the full list.
                     example: Active Directory
                     type: string
+                    x-scope: private,ncl
+                keycloakComponents:
+                    description: |-
+                        One entry per Keycloak LDAP `UserStorageProvider` component backing this
+                        federation. Multi-OU federations have one component per OU; single-OU
+                        federations have exactly one entry.
+                    items:
+                        $ref: '#/components/schemas/federation_1.0_keycloak_component'
+                    type: array
+                    x-scope: private,ncl
                 ldapOptions:
                     $ref: '#/components/schemas/federation_1.0_ldap_response_options'
                 metadata:
@@ -600,6 +631,127 @@ components:
                     example: "1.0"
                     type: string
             type: object
+        federation_1.0_keycloak_component:
+            description: |-
+                A single Keycloak LDAP UserStorageProvider component backing one Organizational Unit (OU) of a
+                federation. Entries are ordered ascending by priority (index 0 has priority
+                0, the highest lookup priority).
+            properties:
+                keycloakComponentId:
+                    description: Keycloak component identifier for this `usersDn`.
+                    example: aU_wYICyR-OrRJi6NBIrpw
+                    type: string
+                keycloakComponentName:
+                    description: Keycloak component name for this `usersDn`.
+                    example: corpAD-1
+                    type: string
+                priority:
+                    description: Lookup priority among sibling components (0 is the highest priority and is searched first).
+                    example: 0
+                    format: int32
+                    type: integer
+                usersDn:
+                    description: Maps this Keycloak component to its `usersDn` in `ldapOptions.usersDns` for multi-OU federations.
+                    example: cn=Users,dc=example,dc=com
+                    type: string
+            type: object
+            x-scope: private,ncl
+        federation_1.0_ldap_patch_request_options:
+            description: Lightweight Directory Access Protocol (LDAP) configuration options when `providerType=LDAP`.
+            properties:
+                bindCredential:
+                    description: Password for the bind DN.
+                    example: P@ssw0rd!
+                    type: string
+                bindDn:
+                    description: Distinguished Name (DN) or UPN to bind to the LDAP server.
+                    example: cn=admin,dc=example,dc=com
+                    type: string
+                connectionTimeout:
+                    default: 5000
+                    description: LDAP connection timeout, in milliseconds.
+                    example: 5000
+                    format: int32
+                    minimum: 1
+                    type: integer
+                connectionUrl:
+                    description: LDAP connection URL.
+                    example: ldap://example.com:389
+                    type: string
+                groupsDn:
+                    description: |-
+                        LDAP search base Distinguished Names (DNs) for Active Directory groups. Used as Keycloak group-ldap-mapper groups.dn. Not a list of group names.
+                        The list replaces the existing group search bases. Send an empty array to remove all of them.
+                    example:
+                        - OU=Security,DC=example,DC=com
+                    items:
+                        description: Distinguished name of an Active Directory group search base. Values are used as provided; they are not lowercased or rewritten.
+                        minLength: 1
+                        type: string
+                    type: array
+                    uniqueItems: true
+                importUsers:
+                    default: false
+                    description: Indicates whether to import users from LDAP.
+                    example: true
+                    type: boolean
+                pagination:
+                    default: true
+                    description: Indicates whether to use LDAP pagination for user searches.
+                    example: true
+                    type: boolean
+                rdnLdapAttribute:
+                    description: LDAP attribute used as the Relative Distinguished Name (RDN).
+                    example: cn
+                    type: string
+                searchScope:
+                    default: SUBTREE
+                    description: LDAP search scope.
+                    enum:
+                        - ONELEVEL
+                        - SUBTREE
+                    example: SUBTREE
+                    type: string
+                syncRegistrations:
+                    default: false
+                    description: Indicates whether to synchronize user registrations from LDAP.
+                    example: true
+                    type: boolean
+                userObjectClasses:
+                    description: LDAP object class for users.
+                    example: person
+                    type: string
+                usernameLdapAttribute:
+                    description: LDAP attribute used as the username.
+                    example: sAMAccountName
+                    type: string
+                usersDn:
+                    description: |-
+                        Base DN for user searches in single-OU federations. Provide either `usersDn`
+                        or `usersDns`, not both.
+                    example: cn=Users,dc=example,dc=com
+                    type: string
+                usersDns:
+                    description: |-
+                        List of base DNs for user searches, one entry per Organizational Unit (OU)
+                        for multi-OU federations. Provide either `usersDn` or `usersDns`, not both. One
+                        Keycloak LDAP component is created per entry, in listing order. Index 0 has
+                        priority 0 which is the highest lookup priority.
+                    example:
+                        - OU=Sales,DC=ncl,DC=iam,DC=com
+                        - OU=IT,DC=ncl,DC=iam,DC=com
+                    items:
+                        type: string
+                    maxItems: 5
+                    minItems: 1
+                    type: array
+                    uniqueItems: true
+                uuidLdapAttribute:
+                    description: LDAP attribute used as the universally unique identifier (UUID).
+                    example: objectGUID
+                    type: string
+            type: object
+            x-scope: private,ncl
         federation_1.0_ldap_post_request_options:
             description: Lightweight Directory Access Protocol (LDAP) configuration options when `providerType=LDAP`.
             properties:
@@ -622,6 +774,17 @@ components:
                     description: LDAP connection URL.
                     example: ldap://example.com:389
                     type: string
+                groupsDn:
+                    description: LDAP search base Distinguished Names (DNs) for Active Directory groups (one or more). Used as Keycloak group-ldap-mapper groups.dn. Not a list of group names.
+                    example:
+                        - OU=Security,DC=example,DC=com
+                    items:
+                        description: Distinguished name of an Active Directory group search base. Values are used as provided; they are not lowercased or rewritten.
+                        minLength: 1
+                        type: string
+                    minItems: 1
+                    type: array
+                    uniqueItems: true
                 importUsers:
                     default: false
                     description: Indicates whether to import users from LDAP.
@@ -633,7 +796,7 @@ components:
                     example: true
                     type: boolean
                 rdnLdapAttribute:
-                    description: LDAP attribute used as Relative Distinguished Name (RDN).
+                    description: LDAP attribute used as the Relative Distinguished Name (RDN).
                     example: cn
                     type: string
                 searchScope:
@@ -654,24 +817,41 @@ components:
                     example: person
                     type: string
                 usernameLdapAttribute:
-                    description: LDAP attribute used as username.
+                    description: LDAP attribute used as the username.
                     example: sAMAccountName
                     type: string
                 usersDn:
-                    description: Base DN for user searches.
+                    description: |-
+                        Base DN for user searches in single-OU federations. Provide either `usersDn`
+                        or `usersDns`, not both.
                     example: cn=Users,dc=example,dc=com
                     type: string
+                usersDns:
+                    description: |-
+                        List of base DNs for user searches, one entry per Organizational Unit (OU)
+                        for multi-OU federations. Provide either `usersDn` or `usersDns`, not both. One
+                        Keycloak LDAP component is created per entry, in listing order. Index 0 has
+                        priority 0 which is the highest lookup priority.
+                    example:
+                        - OU=Sales,DC=ncl,DC=iam,DC=com
+                        - OU=IT,DC=ncl,DC=iam,DC=com
+                    items:
+                        type: string
+                    maxItems: 5
+                    minItems: 1
+                    type: array
+                    uniqueItems: true
                 uuidLdapAttribute:
-                    description: LDAP attribute used as universally unique identifier (UUID).
+                    description: LDAP attribute used as the universally unique identifier (UUID).
                     example: objectGUID
                     type: string
             required:
                 - connectionUrl
                 - bindDn
                 - bindCredential
-                - usersDn
                 - connectionTimeout
             type: object
+            x-scope: private,ncl
         federation_1.0_ldap_response_options:
             description: Lightweight Directory Access Protocol (LDAP) configuration options when `providerType=LDAP`.
             properties:
@@ -694,6 +874,17 @@ components:
                     description: LDAP connection URL.
                     example: ldap://example.com:389
                     type: string
+                groupsDn:
+                    description: LDAP search base Distinguished Names (DNs) for Active Directory groups (one or more). Used as Keycloak group-ldap-mapper groups.dn. Not a list of group names.
+                    example:
+                        - OU=Security,DC=example,DC=com
+                    items:
+                        description: Distinguished name of an Active Directory group search base. Values are used as provided; they are not lowercased or rewritten.
+                        minLength: 1
+                        type: string
+                    minItems: 1
+                    type: array
+                    uniqueItems: true
                 importUsers:
                     default: false
                     description: Indicates whether to import users from LDAP.
@@ -705,7 +896,7 @@ components:
                     example: true
                     type: boolean
                 rdnLdapAttribute:
-                    description: LDAP attribute used as Relative Distinguished Name (RDN).
+                    description: LDAP attribute used as the Relative Distinguished Name (RDN).
                     example: cn
                     type: string
                 searchScope:
@@ -726,18 +917,35 @@ components:
                     example: person
                     type: string
                 usernameLdapAttribute:
-                    description: LDAP attribute used as username.
+                    description: LDAP attribute used as the username.
                     example: sAMAccountName
                     type: string
                 usersDn:
-                    description: Base DN for user searches.
+                    description: |-
+                        Base DN for user searches (single usersDn federations). Populated with the
+                        first/primary Organizational Unit (OU) for backward compatibility when the federation has
+                        multiple OUs; see usersDns for the full list.
                     example: cn=Users,dc=example,dc=com
                     type: string
+                usersDns:
+                    description: |-
+                        List of base DNs for user searches, one entry per Organizational Unit (OU)
+                        for multi-OU federations. Not present for single-OU federations.
+                    example:
+                        - OU=Sales,DC=ncl,DC=iam,DC=com
+                        - OU=IT,DC=ncl,DC=iam,DC=com
+                    items:
+                        type: string
+                    maxItems: 5
+                    minItems: 1
+                    type: array
+                    uniqueItems: true
                 uuidLdapAttribute:
-                    description: LDAP attribute used as universally unique identifier (UUID).
+                    description: LDAP attribute used as the universally unique identifier (UUID).
                     example: objectGUID
                     type: string
             type: object
+            x-scope: private,ncl
         federation_1.0_list_response_body:
             properties:
                 count:
@@ -757,6 +965,20 @@ components:
         federation_1.0_patch_request_body:
             additionalProperties: false
             properties:
+                ldapOptions:
+                    $ref: '#/components/schemas/federation_1.0_ldap_patch_request_options'
+                name:
+                    description: The name of the federation.
+                    example: Example Co.
+                    type: string
+                providerType:
+                    description: |-
+                        The type of the identity provider. Defined values are:
+                        * "LDAP" - Lightweight Directory Access Protocol
+                    enum:
+                        - LDAP
+                    example: LDAP
+                    type: string
                 stateDesired:
                     description: |-
                         The desired state of the federation. Defined values are:
@@ -792,46 +1014,6 @@ components:
         federation_1.0_post_request_body:
             additionalProperties: false
             properties:
-                autoAssignDefaultRoleIds:
-                    description: Role IDs assigned on JIT first-login provision. View-only roles only - Max 5.
-                    example:
-                        - 4336388b-2992-43af-81de-ba9284b7dc36
-                    items:
-                        format: uuid
-                        type: string
-                    maxItems: 5
-                    type: array
-                    uniqueItems: true
-                autoAssignUsersEnabled:
-                    default: false
-                    description: 'When true, Console auto-creates (JIT) a user identity and org membership      '
-                    example: false
-                    type: boolean
-                domains:
-                    description: "Array of email domain names that are associated with the federation.\n<br/>\nIf a domain matches the user's email address or is an Entra ID `*.onmicrosoft.com` tenant domain, then it \ndoes not need to be in a `VERIFIED` state. All other domains must be added to the domains \ncollection and be in a `VERIFIED` state."
-                    example:
-                        - example.com
-                        - example2.com
-                    items:
-                        type: string
-                    minItems: 1
-                    type: array
-                    uniqueItems: true
-                expirationNotificationPeriod:
-                    description: |-
-                        The time period when expiration notifications are generated. Defined values are:
-                        * "P7D" - Notifications are sent daily 7 days before expiration.
-                        * "P30D" - Notifications are sent weekly 30 days before expiration. Notifications are sent daily 7 days before expiration.
-                    enum:
-                        - P7D
-                        - P30D
-                    example: P30D
-                    type: string
-                expirationTimestamp:
-                    description: Not applicable for LDAP federations.
-                    example: "2024-11-18T20:58:16.305662Z"
-                    format: date-time
-                    type: string
                 ldapOptions:
                     $ref: '#/components/schemas/federation_1.0_ldap_post_request_options'
                 name:
@@ -851,7 +1033,7 @@ components:
                         The state of the federation. Defined values are:
                         * "DRAFT" - The federation is partially configured.
                         * "CREATED" - The federation is configured but not tested.
-                        * "ENABLED" - The federation is enabled (Allowed only in case of LDAP provider type).
+                        * "ENABLED" - The federation is enabled (allowed only for the LDAP provider type).
                     enum:
                         - DRAFT
                         - CREATED
@@ -1113,6 +1295,121 @@ components:
                 - type
                 - version
                 - clientId
+            type: object
+        federationgroup_1.0_post_request_body:
+            additionalProperties: false
+            properties:
+                description:
+                    description: |-
+                        Description of the federated Active Directory group.
+                        This string is internally validated to prevent XSS, Unicode,
+                        directory traversal, and SQL-injection attacks.
+                    example: Federated Active Directory group for storage administrators
+                    maxLength: 254
+                    minLength: 1
+                    type: string
+                groupName:
+                    description: |-
+                        Exact Active Directory group common name. The value is used as provided;
+                        it is not lowercased or otherwise normalized.
+                    example: StorageAdmins
+                    maxLength: 300
+                    minLength: 1
+                    type: string
+                type:
+                    description: Media type of the resource.
+                    enum:
+                        - application/vnd.netapp.bxp.federationgroup
+                    example: application/vnd.netapp.bxp.federationgroup
+                    type: string
+                version:
+                    description: Version of the resource.
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - groupName
+            type: object
+        federationgroup_1.0_post_response_body:
+            additionalProperties: false
+            properties:
+                description:
+                    description: 'JSON string containing the description of the user group. Values must meet criteria: * Minimum length: 1 * Maximum length: 254'
+                    example: Federated Active Directory group for storage administrators
+                    maxLength: 254
+                    minLength: 1
+                    type: string
+                id:
+                    description: Globally unique identifier of the resource conforming to the UUIDv4 schema.
+                    example: 666a3f38-d4fa-5b62-a391-a69029758d32
+                    format: uuid
+                    type: string
+                isSystem:
+                    description: Indicates whether the group is system generated.
+                    example: false
+                    type: boolean
+                metadata:
+                    $ref: '#/components/schemas/type_bxp_metadata'
+                name:
+                    description: 'JSON string containing a name for the user group. Values must meet criteria: * Minimum length: 1 * Maximum length: 300'
+                    example: StorageAdmins
+                    maxLength: 300
+                    minLength: 1
+                    type: string
+                organizationId:
+                    description: JSON string containing the ID of the organization.
+                    example: 9b0ee210-70a0-4158-b025-0decde66e4de
+                    format: uuid
+                    type: string
+                tags:
+                    description: JSON array of tags (name/value pairs) representing metadata for the user group.
+                    items:
+                        additionalProperties:
+                            type: string
+                        type: object
+                    type: array
+                type:
+                    description: |-
+                        Media type of the resource.
+                        Defined values are:
+                        * "application/vnd.netapp.bxp.federationgroup"
+                    enum:
+                        - application/vnd.netapp.bxp.federationgroup
+                    example: application/vnd.netapp.bxp.federationgroup
+                    type: string
+                usergroupType:
+                    description: |-
+                        Specifies type of userGroup.
+                        Defined values are:
+                        * SYSTEM
+                        * FEDERATED
+                        * USERGROUP
+                        Defaults to SYSTEM
+                    enum:
+                        - FEDERATED
+                        - USERGROUP
+                        - SYSTEM
+                    example: FEDERATED
+                    type: string
+                version:
+                    description: |-
+                        Version of the resource.
+                        Defined values are:
+                        * "1.0"
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - id
+                - name
+                - metadata
+                - organizationId
             type: object
         query_continue:
             description: Format of the continue query parameter.
@@ -1462,7 +1759,7 @@ components:
             required:
                 - type
                 - title
-                - description
+                - detail
                 - status
             type: object
             x-common: true
@@ -1782,6 +2079,7 @@ info:
         <li>domain</li>
         <li>federation</li>
         <li>federation association</li>
+        <li>federation group</li>
         <li>unmigrated connection</li>
         </ul>
 
@@ -1875,37 +2173,40 @@ paths:
                 "200":
                     content:
                         application/vnd.netapp.bxp.federations+json:
-                            example:
-                                count: 1
-                                items:
-                                    - id: 845eae30-ea32-4542-af58-1d9012fed81a
-                                      keycloakComponentId: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
-                                      keycloakComponentName: Active Directory
-                                      ldapOptions:
-                                        bindDn: cn=admin,dc=example,dc=com
-                                        connectionTimeout: 5000
-                                        connectionUrl: ldap://ldap.example.com:389
-                                        importUsers: false
-                                        pagination: true
-                                        rdnLdapAttribute: cn
-                                        searchScope: SUBTREE
-                                        syncRegistrations: false
-                                        userObjectClasses: person
-                                        usernameLdapAttribute: sAMAccountName
-                                        usersDn: ou=users,dc=example,dc=com
-                                        uuidLdapAttribute: objectGUID
-                                      metadata:
-                                        createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
-                                        creationTimestamp: "2022-10-06T20:58:16.305662Z"
-                                        modificationTimestamp: "2022-10-06T20:58:16.305662Z"
-                                        modifiedBy: 666a3f38-d4fa-5b62-a391-a69029758d32
-                                      name: LDAP Federation
-                                      organizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
-                                      providerType: LDAP
-                                      resourceId: 862b6f03-58ac-479b-9ca5-5cb4429d8996
-                                      state: ENABLED
-                                      type: application/vnd.netapp.bxp.federation
-                                      version: "1.0"
+                            examples:
+                                LDAP Provider:
+                                    value:
+                                        count: 1
+                                        items:
+                                            - id: 845eae30-ea32-4542-af58-1d9012fed81a
+                                              keycloakComponentId: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
+                                              keycloakComponentName: Active Directory
+                                              ldapOptions:
+                                                bindDn: cn=admin,dc=example,dc=com
+                                                connectionTimeout: 5000
+                                                connectionUrl: ldap://ldap.example.com:389
+                                                importUsers: false
+                                                pagination: true
+                                                rdnLdapAttribute: cn
+                                                searchScope: SUBTREE
+                                                syncRegistrations: false
+                                                userObjectClasses: person
+                                                usernameLdapAttribute: sAMAccountName
+                                                usersDn: ou=users,dc=example,dc=com
+                                                uuidLdapAttribute: objectGUID
+                                              metadata:
+                                                createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                                creationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                                modificationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                                modifiedBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                              name: LDAP Federation
+                                              organizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                                              providerType: LDAP
+                                              resourceId: 862b6f03-58ac-479b-9ca5-5cb4429d8996
+                                              state: ENABLED
+                                              type: application/vnd.netapp.bxp.federation
+                                              version: "1.0"
+                                    x-scope: private,ncl
                             schema:
                                 $ref: '#/components/schemas/federation_1.0_list_response_body'
                     description: List of federations.
@@ -1944,12 +2245,30 @@ paths:
                                         bindDn: cn=admin,dc=example,dc=com
                                         connectionTimeout: 5000
                                         connectionUrl: ldap://ldap.example.com:389
+                                        groupsDn:
+                                            - OU=Security,DC=example,DC=com
                                         usersDn: ou=users,dc=example,dc=com
                                     name: LDAP Federation
                                     providerType: LDAP
                                     state: CREATED
                                     type: application/vnd.netapp.bxp.federation
                                     version: "1.0"
+                                x-scope: private,ncl
+                            LDAP Provider (Multi-OU):
+                                value:
+                                    ldapOptions:
+                                        bindDn: cn=admin,dc=example,dc=com
+                                        connectionTimeout: 5000
+                                        connectionUrl: ldap://ldap.example.com:389
+                                        usersDns:
+                                            - OU=Sales,DC=example,DC=com
+                                            - OU=IT,DC=example,DC=com
+                                    name: LDAP Federation
+                                    providerType: LDAP
+                                    state: CREATED
+                                    type: application/vnd.netapp.bxp.federation
+                                    version: "1.0"
+                                x-scope: private,ncl
                         schema:
                             $ref: '#/components/schemas/federation_1.0_post_request_body'
                 description: Creates a new federation.
@@ -1985,6 +2304,8 @@ paths:
                                             bindDn: cn=admin,dc=example,dc=com
                                             connectionTimeout: 5000
                                             connectionUrl: ldap://ldap.example.com:389
+                                            groupsDn:
+                                                - OU=Security,DC=example,DC=com
                                             importUsers: false
                                             pagination: true
                                             rdnLdapAttribute: cn
@@ -2006,6 +2327,48 @@ paths:
                                         state: CREATED
                                         type: application/vnd.netapp.bxp.federation
                                         version: "1.0"
+                                    x-scope: private,ncl
+                                LDAP Provider (Multi-OU):
+                                    value:
+                                        id: 845eae30-ea32-4542-af58-1d9012fed81a
+                                        keycloakComponentId: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
+                                        keycloakComponentName: LDAP Federation-1
+                                        keycloakComponents:
+                                            - keycloakComponentId: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
+                                              keycloakComponentName: LDAP Federation-1
+                                              priority: 0
+                                            - keycloakComponentId: c4a8d3f3-2c4c-5f3b-ad9f-234567890bcd
+                                              keycloakComponentName: LDAP Federation-2
+                                              priority: 1
+                                        ldapOptions:
+                                            bindDn: cn=admin,dc=example,dc=com
+                                            connectionTimeout: 5000
+                                            connectionUrl: ldap://ldap.example.com:389
+                                            importUsers: false
+                                            pagination: true
+                                            rdnLdapAttribute: cn
+                                            searchScope: SUBTREE
+                                            syncRegistrations: false
+                                            userObjectClasses: person
+                                            usernameLdapAttribute: sAMAccountName
+                                            usersDn: OU=Sales,DC=example,DC=com
+                                            usersDns:
+                                                - OU=Sales,DC=example,DC=com
+                                                - OU=IT,DC=example,DC=com
+                                            uuidLdapAttribute: objectGUID
+                                        metadata:
+                                            createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                            creationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                            modificationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                            modifiedBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                        name: LDAP Federation
+                                        organizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                                        providerType: LDAP
+                                        resourceId: 862b6f03-58ac-479b-9ca5-5cb4429d8996
+                                        state: CREATED
+                                        type: application/vnd.netapp.bxp.federation
+                                        version: "1.0"
+                                    x-scope: private,ncl
                             schema:
                                 $ref: '#/components/schemas/federation_1.0_get_response_body'
                     description: Returns the newly created federation in the JSON response body.
@@ -2069,6 +2432,8 @@ paths:
                                             bindDn: cn=admin,dc=example,dc=com
                                             connectionTimeout: 5000
                                             connectionUrl: ldap://ldap.example.com:389
+                                            groupsDn:
+                                                - OU=Security,DC=example,DC=com
                                             importUsers: false
                                             pagination: true
                                             rdnLdapAttribute: cn
@@ -2090,6 +2455,48 @@ paths:
                                         state: ENABLED
                                         type: application/vnd.netapp.bxp.federation
                                         version: "1.0"
+                                    x-scope: private,ncl
+                                LDAP Provider (Multi-OU):
+                                    value:
+                                        id: 845eae30-ea32-4542-af58-1d9012fed81a
+                                        keycloakComponentId: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
+                                        keycloakComponentName: LDAP Federation-1
+                                        keycloakComponents:
+                                            - keycloakComponentId: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
+                                              keycloakComponentName: LDAP Federation-1
+                                              priority: 0
+                                            - keycloakComponentId: c4a8d3f3-2c4c-5f3b-ad9f-234567890bcd
+                                              keycloakComponentName: LDAP Federation-2
+                                              priority: 1
+                                        ldapOptions:
+                                            bindDn: cn=admin,dc=example,dc=com
+                                            connectionTimeout: 5000
+                                            connectionUrl: ldap://ldap.example.com:389
+                                            importUsers: false
+                                            pagination: true
+                                            rdnLdapAttribute: cn
+                                            searchScope: SUBTREE
+                                            syncRegistrations: false
+                                            userObjectClasses: person
+                                            usernameLdapAttribute: sAMAccountName
+                                            usersDn: OU=Sales,DC=example,DC=com
+                                            usersDns:
+                                                - OU=Sales,DC=example,DC=com
+                                                - OU=IT,DC=example,DC=com
+                                            uuidLdapAttribute: objectGUID
+                                        metadata:
+                                            createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                            creationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                            modificationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                            modifiedBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                        name: LDAP Federation
+                                        organizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                                        providerType: LDAP
+                                        resourceId: 862b6f03-58ac-479b-9ca5-5cb4429d8996
+                                        state: ENABLED
+                                        type: application/vnd.netapp.bxp.federation
+                                        version: "1.0"
+                                    x-scope: private,ncl
                             schema:
                                 $ref: '#/components/schemas/federation_1.0_get_response_body'
                     description: Returns the stored federation in the JSON response body.
@@ -2118,8 +2525,7 @@ paths:
                 format: uuid
                 type: string
         patch:
-            description: |-
-                Updates the specified federation.
+            description: Updates the specified federation.
             requestBody:
                 content:
                     application/vnd.netapp.bxp.federation+json:
@@ -2129,6 +2535,37 @@ paths:
                                     stateDesired: ENABLED
                                     type: application/vnd.netapp.bxp.federation
                                     version: "1.0"
+                                x-scope: private,ncl
+                            LDAP Provider:
+                                value:
+                                    ldapOptions:
+                                        bindCredential: p@ssw0rd!
+                                        bindDn: cn=admin,dc=example,dc=com
+                                        connectionTimeout: 5000
+                                        connectionUrl: ldap://ldap.example.com:389
+                                        groupsDn:
+                                            - OU=Security,DC=example,DC=com
+                                        usersDn: ou=users,dc=example,dc=com
+                                    name: LDAP Federation
+                                    providerType: LDAP
+                                    type: application/vnd.netapp.bxp.federation
+                                    version: "1.0"
+                                x-scope: private,ncl
+                            LDAP Provider (Multi-OU):
+                                value:
+                                    ldapOptions:
+                                        bindCredential: p@ssw0rd!
+                                        bindDn: cn=admin,dc=example,dc=com
+                                        connectionTimeout: 5000
+                                        connectionUrl: ldap://ldap.example.com:389
+                                        usersDns:
+                                            - OU=Sales,DC=example,DC=com
+                                            - OU=IT,DC=example,DC=com
+                                    name: LDAP Federation
+                                    providerType: LDAP
+                                    type: application/vnd.netapp.bxp.federation
+                                    version: "1.0"
+                                x-scope: private,ncl
                         schema:
                             $ref: '#/components/schemas/federation_1.0_patch_request_body'
                 description: Replaces the specified attributes in the request body with the values provided.
@@ -2164,6 +2601,8 @@ paths:
                                             bindDn: cn=admin,dc=example,dc=com
                                             connectionTimeout: 5000
                                             connectionUrl: ldap://ldap.example.com:389
+                                            groupsDn:
+                                                - OU=Security,DC=example,DC=com
                                             importUsers: false
                                             pagination: true
                                             rdnLdapAttribute: cn
@@ -2185,6 +2624,48 @@ paths:
                                         state: ENABLED
                                         type: application/vnd.netapp.bxp.federation
                                         version: "1.0"
+                                    x-scope: private,ncl
+                                LDAP Provider (Multi-OU):
+                                    value:
+                                        id: 845eae30-ea32-4542-af58-1d9012fed81a
+                                        keycloakComponentId: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
+                                        keycloakComponentName: LDAP Federation-1
+                                        keycloakComponents:
+                                            - keycloakComponentId: b3f7c2e2-1b3b-4e2a-9c8e-123456789abc
+                                              keycloakComponentName: LDAP Federation-1
+                                              priority: 0
+                                            - keycloakComponentId: c4a8d3f3-2c4c-5f3b-ad9f-234567890bcd
+                                              keycloakComponentName: LDAP Federation-2
+                                              priority: 1
+                                        ldapOptions:
+                                            bindDn: cn=admin,dc=example,dc=com
+                                            connectionTimeout: 5000
+                                            connectionUrl: ldap://ldap.example.com:389
+                                            importUsers: false
+                                            pagination: true
+                                            rdnLdapAttribute: cn
+                                            searchScope: SUBTREE
+                                            syncRegistrations: false
+                                            userObjectClasses: person
+                                            usernameLdapAttribute: sAMAccountName
+                                            usersDn: OU=Sales,DC=example,DC=com
+                                            usersDns:
+                                                - OU=Sales,DC=example,DC=com
+                                                - OU=IT,DC=example,DC=com
+                                            uuidLdapAttribute: objectGUID
+                                        metadata:
+                                            createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                            creationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                            modificationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                            modifiedBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                        name: LDAP Federation
+                                        organizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                                        providerType: LDAP
+                                        resourceId: 862b6f03-58ac-479b-9ca5-5cb4429d8996
+                                        state: ENABLED
+                                        type: application/vnd.netapp.bxp.federation
+                                        version: "1.0"
+                                    x-scope: private,ncl
                             schema:
                                 $ref: '#/components/schemas/federation_1.0_get_response_body'
                     description: Returns the updated federation in the JSON response body.
@@ -2202,6 +2683,78 @@ paths:
             x-permission: bxp:federation-modify
             x-persistence: true
             x-scope: documentation,private,public,nco,ncl
+    /organizations/{organization_id}/federations/{federation_id}/groups:
+        parameters:
+            - $ref: '#/components/parameters/organization_id'
+            - description: ID of the federation.
+              example: 645eae30-ea32-4542-af58-1d9012fed81a
+              in: path
+              name: federation_id
+              required: true
+              schema:
+                format: uuid
+                type: string
+        post:
+            description: Creates a federated Active Directory group for the specified Lightweight Directory Access Protocol (LDAP) federation. The group name must exactly match the Active Directory group's common name. The LDAP group search bases are taken from the federation's `ldapOptions.groupsDn` setting and are not specified in this request.
+            requestBody:
+                content:
+                    application/vnd.netapp.bxp.federationgroup+json:
+                        example:
+                            description: Federated Active Directory group for storage administrators
+                            groupName: StorageAdmins
+                            type: application/vnd.netapp.bxp.federationgroup
+                            version: "1.0"
+                        schema:
+                            $ref: '#/components/schemas/federationgroup_1.0_post_request_body'
+                description: Creates a federated Active Directory group for this federation.
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/vnd.netapp.bxp.federationgroup+json:
+                            example:
+                                description: Federated Active Directory group for storage administrators.
+                                id: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                metadata:
+                                    createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                    creationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                    modificationTimestamp: "2022-10-06T20:58:16.305662Z"
+                                    modifiedBy: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                name: StorageAdmins
+                                ownerOrganizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                                tags:
+                                    - internal:bxp:connectionName: NCL AD
+                                    - internal:bxp:ownerOrganizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                                    - internal:bxp:organizationId: 9b0ee210-70a0-4158-b025-0decde66e4de
+                                    - internal:bxp:usergroupId: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                type: application/vnd.netapp.bxp.federationgroup
+                                usergroupType: FEDERATED
+                                version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/federationgroup_1.0_post_response_body'
+                    description: Returns the newly created federation group in the JSON response body.
+                    headers:
+                        Location:
+                            description: Location of the newly created resource.
+                            schema:
+                                format: uri
+                                type: string
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+                "409":
+                    $ref: '#/components/responses/409Conflict'
+            summary: Create a federated Active Directory group.
+            tags:
+                - Federation Group
+            x-permission: bxp:federation-modify
+            x-persistence: false
+            x-scope: private,ncl
 security:
     - bxp_bearer_auth: []
 servers:
@@ -2219,3 +2772,11 @@ tags:
         <li>Update a federation</li>
         </ul>
       name: Federation
+    - description: |-
+        The federation group endpoints enable you to create federated Active Directory groups for an LDAP federation. Listing federated groups remains on Authorizer GET /usergroups with filter usergroupType eq "FEDERATED".
+
+        You can perform the following actions using the federation group endpoints:
+        <ul>
+        <li>Create a federated Active Directory group</li>
+        </ul>
+      name: Federation Group

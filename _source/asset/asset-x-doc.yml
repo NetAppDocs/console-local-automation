@@ -31,10 +31,10 @@ paths:
   "/organizations/{organization_id}/fleets":
     get:
       x-doc:
-        title: List fleets in NetApp Console local deployment
+        title: List fleets in an organization in NetApp Console local deployment
         category: Fleet
         filename: get-organizations-fleets.html
-        sidebar_title: List fleets
+        sidebar_title: List fleets in an organization
         subcategory: 
         explorer: false
         ai-gen:
@@ -70,10 +70,10 @@ paths:
   "/organizations/{organization_id}/fleets/{fleet_id}/luns":
     get:
       x-doc:
-        title: List LUNs in NetApp Console local deployment
-        category: Lun
+        title: List LUNs in a fleet in NetApp Console local deployment
+        category: LUN
         filename: get-organizations-fleets-luns.html
-        sidebar_title: List LUNs
+        sidebar_title: List LUNs in a fleet
         subcategory: 
         explorer: false
         ai-gen:
@@ -83,7 +83,8 @@ paths:
   "/organizations/{organization_id}/fleets/{fleet_id}/metricsql":
     post:
       x-doc:
-        title: Run a MetricsQL query for systems in the specified fleet in NetApp Console local deployment
+        title: Run a MetricsQL query for systems in the specified fleet in NetApp
+          Console local deployment
         category: Timeseries
         filename: post-organizations-fleets-metricsql.html
         sidebar_title: Run a MetricsQL query for systems in the specified fleet
@@ -113,7 +114,7 @@ paths:
         title: List interfaces in a fleet in NetApp Console local deployment
         category: Network interface
         filename: get-organizations-fleets-networkinterfaces.html
-        sidebar_title: List interfaces in a fleet 
+        sidebar_title: List interfaces in a fleet
         subcategory: 
         explorer: false
         ai-gen:
@@ -126,7 +127,7 @@ paths:
         title: List nodes in a fleet in NetApp Console local deployment
         category: Node
         filename: get-organizations-fleets-nodes.html
-        sidebar_title: List nodes in a fleet 
+        sidebar_title: List nodes in a fleet
         subcategory: 
         explorer: false
         ai-gen:
@@ -198,7 +199,8 @@ paths:
   "/organizations/{organization_id}/fleets/{fleet_id}/timeseries":
     post:
       x-doc:
-        title: Retrieve time series data for systems in a fleet in NetApp Console local deployment
+        title: Retrieve time series data for systems in a fleet in NetApp Console
+          local deployment
         category: Timeseries
         filename: post-organizations-fleets-timeseries.html
         sidebar_title: Retrieve time series data for systems in a fleet
@@ -239,7 +241,7 @@ paths:
     get:
       x-doc:
         title: List LUNs in an organization in NetApp Console local deployment
-        category: Lun
+        category: LUN
         filename: get-organizations-luns.html
         sidebar_title: List LUNs in an organization
         subcategory: 
@@ -250,16 +252,18 @@ paths:
           lead: Retrieves all LUNs in the specified organization.
     patch:
       x-doc:
-        title: Create or update multiple LUNs for an organization in NetApp Console local deployment
-        category: Lun
+        title: Create or update multiple LUNs for an organization in NetApp Console
+          local deployment
+        category: LUN
         filename: patch-organizations-luns.html
-        sidebar_title: Create or update multiple LUNs for an organization 
+        sidebar_title: Create or update multiple LUNs for an organization
         subcategory: 
         explorer: false
   "/organizations/{organization_id}/metricsql":
     post:
       x-doc:
-        title: Run a MetricsQL query for systems in an organization in NetApp Console local deployment
+        title: Run a MetricsQL query for systems in an organization in NetApp Console
+          local deployment
         category: Timeseries
         filename: post-organizations-metricsql.html
         sidebar_title: Run a MetricsQL query for systems in an organization
@@ -378,7 +382,8 @@ paths:
   "/organizations/{organization_id}/timeseries":
     post:
       x-doc:
-        title: Retrieve time series data for systems in an organization in NetApp Console local deployment
+        title: Retrieve time series data for systems in an organization in NetApp
+          Console local deployment
         category: Timeseries
         filename: post-organizations-timeseries.html
         sidebar_title: Retrieve time series data for systems in an organization
@@ -403,52 +408,491 @@ paths:
           lead: Retrieves volumes in the specified organization.
     patch:
       x-doc:
-        title: Create or update multiple volumes for an organization in NetApp Console local deployment
+        title: Create or update multiple volumes for an organization in NetApp Console
+          local deployment
         category: Volume
         filename: patch-organizations-volumes.html
         sidebar_title: Create or update multiple volumes for an organization
         subcategory: 
         explorer: false
+  "/organizations/{organization_id}/{system_type}/{system_id}/{resource_type}/{resource_id}/labels":
+    get:
+      x-doc:
+        title: List labels on a resource in NetApp Console local deployment
+        category: Label
+        filename: get-organizations---labels.html
+        sidebar_title: List labels on a resource in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: labels,resource labels,resource management,label management,system labels,organization resource
+          lead: Retrieves the labels on a specified resource in a NetApp Console local deployment. Use this to view and manage the labels associated with the resource.
+    patch:
+      x-doc:
+        title: Replace manual labels on a resource in NetApp Console local deployment
+        category: Label
+        filename: patch-organizations---labels.html
+        sidebar_title: Replace manual labels on a resource in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replace labels,manual labels,edit resource labels,remove labels,update manual labels
+          lead: Replaces all manual labels on a specified resource with the provided labels. Use this to update or clear manual labels efficiently on the resource.
+    post:
+      x-doc:
+        title: Create a label assignment in NetApp Console local deployment
+        category: Label
+        filename: post-organizations---labels.html
+        sidebar_title: Create a label assignment in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: label assignment,create label,resource label,system resource,organization resource
+          lead: Creates a label assignment on the specified resource. Use this endpoint to organize and categorize resources effectively within your local deployment.
+  "/organizations/{organization_id}/{system_type}/{system_id}/{resource_type}/{resource_id}/labels/{label_id}":
+    delete:
+      x-doc:
+        title: Delete a label assignment in NetApp Console local deployment
+        filename: delete-organizations---labels-.html
+        sidebar_title: Delete a label assignment in an organization
+        subcategory: 
+        explorer: false
+        category: Label
+        ai-gen:
+          keywords: remove label,label deletion,manual provenance,resource label,delete label
+          lead: Deletes a label assignment from a resource. Only labels with a provenance of MANUAL can be deleted.
+    get:
+      x-doc:
+        title: Retrieve a label assignment in NetApp Console local deployment
+        category: Label
+        filename: get-organizations---labels-.html
+        sidebar_title: Retrieve a label assignment in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: label retrieval,label assignment,resource label,system label,organization label
+          lead: Retrieves a label assignment in a NetApp Console local deployment, providing details about the specified assignment on a resource.
+  "/organizations/{organization_id}/{system_type}/{system_id}/labels":
+    get:
+      x-doc:
+        title: List labels on a system in NetApp Console local deployment
+        category: Label
+        filename: get-organizations--labels.html
+        sidebar_title: List labels on a system in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: system labels,system type,organization labels,system id,organization systems,system label list
+          lead: Retrieves the labels on a specified system in a NetApp Console local deployment. Use this to view and manage system labels effectively.
+    patch:
+      x-doc:
+        title: Replace manual labels on a system in NetApp Console local deployment
+        category: Label
+        filename: patch-organizations--labels.html
+        sidebar_title: Replace manual labels on a system in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: manual labels,replace labels,system labels,update labels,remove labels,organization system
+          lead: Replaces all manual labels on the specified system with the labels provided in the input array. Use this endpoint to update or clear existing manual labels efficiently, ensuring that only the desired labels remain on the system.
+    post:
+      x-doc:
+        title: Create a label assignment on a system in NetApp Console local deployment
+        category: Label
+        filename: post-organizations--labels.html
+        sidebar_title: Create a label assignment on a system in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: label assignment,create label,label system,organization label,system label
+          lead: Creates a label assignment on a system in NetApp Console local deployment. Use this to organize and categorize systems efficiently within your deployment.
+  "/organizations/{organization_id}/{system_type}/{system_id}/labels/{label_id}":
+    delete:
+      x-doc:
+        title: Delete a label assignment on a system in NetApp Console local deployment
+        category: Label
+        filename: delete-organizations--labels-.html
+        sidebar_title: Delete a label assignment on a system
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: remove label,manual label,delete label,label assignment,system label
+          lead: Deletes a label assignment on a system in a NetApp Console local deployment. Use this to manage or organize your system configurations by removing manual labels that are no longer needed.
+    get:
+      x-doc:
+        title: Retrieve a label assignment on a system in NetApp Console local deployment
+        category: Label
+        filename: get-organizations--labels-.html
+        sidebar_title: Retrieve a label assignment on a system
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: label assignment,retrieve label,label system,system label,organization label
+          lead: Retrieves the specified label assignment on a system. Use this to identify and manage label associations within your local deployment environment.
+  "/organizations/{organization_id}/fleets/{fleet_id}/{system_type}/{system_id}/{resource_type}/{resource_id}/labels":
+    get:
+      x-doc:
+        title: List labels on a system in NetApp Console local deployment
+        category: Label
+        filename: get-organizations-fleets---labels.html
+        sidebar_title: List labels on a resource of a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: labels,resource labels,system labels,fleet resource,system resource,organization fleet
+          lead: Retrieves the labels on a specified resource of a system within a fleet. Use this to identify and manage the categorization of resources in your deployment.
+    patch:
+      x-doc:
+        title: Replace manual labels on a resource of a system in a fleet in NetApp
+          Console local deployment
+        category: Label
+        filename: patch-organizations-fleets---labels.html
+        sidebar_title: Replace manual labels on a resource of a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replace labels,manual labels,fleet labels,system resource labels,label management,label update
+          lead: Replaces all manual labels on a specified resource of a system within a fleet. This is useful when you need to update or clear existing manual labels on a resource.
+    post:
+      x-doc:
+        title: Create a label assignment on a resource of a system in a fleet in NetApp
+          Console local deployment
+        category: Label
+        filename: post-organizations-fleets---labels.html
+        sidebar_title: Create a label assignment on a resource of a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: label assignment,resource labeling,fleet management,system resource,label creation
+          lead: Creates a label assignment on the specified resource of a system within a fleet. Use this to organize and manage resources effectively in your NetApp Console local deployment.
+  "/organizations/{organization_id}/fleets/{fleet_id}/{system_type}/{system_id}/{resource_type}/{resource_id}/labels/{label_id}":
+    delete:
+      x-doc:
+        title: Delete a label assignment on a resource of a system in a fleet in NetApp
+          Console local deployment
+        category: Label
+        filename: delete-organizations-fleets---labels-.html
+        sidebar_title: Delete a label assignment on a resource of a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: remove label,delete label,manual label removal,label assignment removal,fleet resource management
+          lead: Deletes a label assignment from a resource of a system within a specified fleet. Use this endpoint to manage resource labels that were manually assigned.
+    get:
+      x-doc:
+        title: Retrieve a label assignment on a resource of a system in a fleet in
+          NetApp Console local deployment
+        category: Label
+        filename: get-organizations-fleets---labels-.html
+        sidebar_title: Retrieve a label assignment on a resource of a system in a
+          fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: label assignment,retrieve label,fleet resource,system label,resource label,system resource
+          lead: Retrieves a label assignment on a resource of a system within a fleet. Use this to view the specific label configuration associated with that resource.
+  "/organizations/{organization_id}/fleets/{fleet_id}/{system_type}/{system_id}/labels":
+    get:
+      x-doc:
+        title: List labels on a system in NetApp Console local deployment
+        category: Label
+        filename: get-organizations-fleets--labels.html
+        sidebar_title: List labels on a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: labels,system labels,fleet system,organization system,system type
+          lead: Retrieves the labels on a specified system within a designated fleet. Use this to view the label assignments for systems in your local deployment.
+    patch:
+      x-doc:
+        title: Replace manual labels on a system in a fleet in NetApp Console local
+          deployment
+        category: Label
+        filename: patch-organizations-fleets--labels.html
+        sidebar_title: Replace manual labels on a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replace labels,manual labels,label management,fleet system labels,system type labels
+          lead: Replaces all `MANUAL` labels on a specified system within a fleet with the provided labels. Use this endpoint to ensure the system's labels reflect your current labeling requirements, removing any omitted `MANUAL` labels.
+    post:
+      x-doc:
+        title: Create a label assignment on a system in a fleet in NetApp Console
+          local deployment
+        category: Label
+        filename: post-organizations-fleets--labels.html
+        sidebar_title: Create a label assignment on a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: label assignment,label creation,fleet system,label management,system labels
+          lead: Creates a label assignment on a system within a specified fleet. Use this to organize and manage systems effectively in a local deployment.
+  "/organizations/{organization_id}/fleets/{fleet_id}/{system_type}/{system_id}/labels/{label_id}":
+    delete:
+      x-doc:
+        title: Delete a label assignment on a system in a fleet in NetApp Console
+          local deployment
+        category: Label
+        filename: delete-organizations-fleets--labels-.html
+        sidebar_title: Delete a label assignment on a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: remove label,label assignment,fleet label,system label,manual label,label deletion
+          lead: Deletes a label assignment from a system in a fleet. Use this to manage label assignments for systems with a provenance of `MANUAL`.
+    get:
+      x-doc:
+        title: Retrieve a label assignment on a system in a fleet in NetApp Console
+          local deployment
+        category: Label
+        filename: get-organizations-fleets--labels-.html
+        sidebar_title: Retrieve a label assignment on a system in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: label assignment,retrieve label,fleet system,label retrieval,system label
+          lead: Retrieves a label assignment on a system within a specified fleet. Use this to view the label configuration assigned to individual systems for better organization and management of resources.
+  "/organizations/{organization_id}/fleets/{fleet_id}/systemluns":
+    get:
+      x-doc:
+        title: List LUNs in a fleet in NetApp Console local deployment
+        category: System LUN
+        filename: get-organizations-fleets-systemluns.html
+        sidebar_title: List LUNs in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap luns,e-series volumes,fleet luns,organization fleet,lun list
+          lead: Retrieves all ONTAP LUNs and E-Series volumes in the specified fleet. Use this to view the available storage resources within your deployment.
+  "/organizations/{organization_id}/fleets/{fleet_id}/systemnodes":
+    get:
+      x-doc:
+        title: List system nodes in a fleet in NetApp Console local deployment
+        category: System node
+        filename: get-organizations-fleets-systemnodes.html
+        sidebar_title: List system nodes in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap nodes,storagegrid nodes,fleet nodes,system nodes,organization fleet,storage systems
+          lead: Retrieves all nodes from ONTAP and StorageGRID systems in the specified fleet. Use this to view the system nodes available in your deployment.
+  "/organizations/{organization_id}/fleets/{fleet_id}/systems":
+    get:
+      x-doc:
+        title: List systems in a fleet in NetApp Console local deployment
+        category: System
+        filename: get-organizations-fleets-systems.html
+        sidebar_title: List systems in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: organizations,fleet systems,list systems,fleet management,system inventory
+          lead: Retrieves all systems in the specified fleet. Use this to view the systems available in a local deployment of NetApp Console.
+  "/organizations/{organization_id}/labelusages":
+    get:
+      x-doc:
+        title: List label usage counts in NetApp Console local deployment
+        category: Label
+        filename: get-organizations-labelusages.html
+        sidebar_title: List label usage counts
+        subcategory: 
+        explorer: false
+  "/organizations/{organization_id}/systemluns":
+    get:
+      x-doc:
+        title: List LUNs in an organization in NetApp Console local deployment
+        category: System LUN
+        filename: get-organizations-systemluns.html
+        sidebar_title: List LUNs in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap luns,e-series volumes,organization luns,system luns,lun list
+          lead: Retrieves all ONTAP LUNs and E-Series volumes in the specified organization. Use this to view the available storage units within your organizational environment.
+  "/organizations/{organization_id}/systemnodes":
+    get:
+      x-doc:
+        title: List system nodes in an organization in NetApp Console local deployment
+        category: System node
+        filename: get-organizations-systemnodes.html
+        sidebar_title: List system nodes in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: organization nodes,storagegrid nodes,ontap nodes,system nodes,organization systems
+          lead: Retrieves system nodes in an organization, including nodes from ONTAP and StorageGRID systems. Use this to view all nodes within the specified organization.
+  "/organizations/{organization_id}/systems":
+    get:
+      x-doc:
+        title: List systems in an organization in NetApp Console local deployment
+        category: System
+        filename: get-organizations-systems.html
+        sidebar_title: List systems in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: systems list,organization systems,systems in organization,organization overview,system details
+          lead: Retrieves all systems within the specified organization. Use this to view the systems available in your organization.
+  "/organizations/{organization_id}/eseriesarrays":
+    get:
+      x-doc:
+        title: List E-Series arrays in an organization in NetApp Console local deployment
+        category: E-series array
+        filename: get-organizations-eseriesarrays.html
+        sidebar_title: List E-Series arrays in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: eseries arrays,organization arrays,eseries list,storage arrays,netapp eseries
+          lead: Retrieves all E-Series arrays in the specified organization. Use this to view the arrays available within your organization.
+  "/organizations/{organization_id}/eseriesvolumes":
+    get:
+      x-doc:
+        title: List E-Series volumes in an organization in NetApp Console local deployment
+        category: E-series volume
+        filename: get-organizations-eseriesvolumes.html
+        sidebar_title: List E-Series volumes in an organization
+        subcategory: 
+        explorer: false   
+        ai-gen:
+          keywords: eseries volumes,organization volumes,netapp volumes,ontap eseries,volume list
+          lead: Retrieves E-Series volumes in the specified organization. Use this to view the storage volumes available within the organization.
+  "/organizations/{organization_id}/fleets/{fleet_id}/eseriesarrays":
+    get:
+      x-doc:
+        title: List E-Series arrays in a fleet in NetApp Console local deployment
+        category: E-series array
+        filename: get-organizations-fleets-eseriesarrays.html
+        sidebar_title: List E-Series arrays in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: e-series arrays,fleet arrays,organization fleet,eseries list,e-series management
+          lead: Retrieves a list of E-Series arrays in a specified fleet. Use this to review all arrays available within that fleet.
+  "/organizations/{organization_id}/fleets/{fleet_id}/eseriesvolumes":
+    get:
+      x-doc:
+        title: List E-Series volumes in a fleet in NetApp Console local deployment
+        category: E-series volume
+        filename: get-organizations-fleets-eseriesvolumes.html
+        sidebar_title: List E-Series volumes in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: e-series volumes,fleet volumes,organization volumes,list volumes,volume management,netapp ontap
+          lead: Retrieves E-Series volumes in a specified fleet. Use this to view the volumes available in your fleet for management or monitoring purposes.
+  "/organizations/{organization_id}/fleets/{fleet_id}/gridnodes":
+    get:
+      x-doc:
+        title: List StorageGRID nodes in a fleet in NetApp Console local deployment
+        category: Storagegrid node
+        filename: get-organizations-fleets-gridnodes.html
+        sidebar_title: List StorageGRID nodes in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid nodes,fleet storagegrid,gridnodes list,storage nodes,grid nodes
+          lead: Retrieves all StorageGRID nodes in the specified fleet. Use this to view and manage the nodes within your deployment.
+  "/organizations/{organization_id}/fleets/{fleet_id}/grids":
+    get:
+      x-doc:
+        title: List StorageGRID grids in a fleet in NetApp Console local deployment
+        category: Storagegrid
+        filename: get-organizations-fleets-grids.html
+        sidebar_title: List StorageGRID grids in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid,organization,fleet,grids,list storagegrid,storage management
+          lead: Retrieves all StorageGRID grids in the specified fleet. Use this to view the grids available in your local deployment.
+  "/organizations/{organization_id}/fleets/{fleet_id}/gridtenants":
+    get:
+      x-doc:
+        title: List StorageGRID tenant accounts in a fleet in NetApp Console local deployment
+        category: Storagegrid tenant
+        filename: get-organizations-fleets-gridtenants.html
+        sidebar_title: List StorageGRID tenant accounts in a fleet
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid,tenant accounts,fleet storagegrid,organization storagegrid,grid tenants
+          lead: Retrieves all StorageGRID tenant accounts in the specified fleet. Use this to manage and view tenant accounts within your deployment.
+  "/organizations/{organization_id}/gridnodes":
+    get:
+      x-doc:
+        title: List StorageGRID nodes in an organization in NetApp Console local deployment
+        category: Storagegrid node
+        filename: get-organizations-gridnodes.html
+        sidebar_title: List StorageGRID nodes in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid nodes,organization nodes,gridnodes list,organization storagegrid,storage nodes,gridnodes organization
+          lead: Retrieves all StorageGRID nodes in the specified organization. Use this to view the available nodes within your organization.
+  "/organizations/{organization_id}/grids":
+    get:
+      x-doc:
+        title: List StorageGRID grids in an organization in NetApp Console local deployment
+        category: Storagegrid
+        filename: get-organizations-grids.html
+        sidebar_title: List StorageGRID grids in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid,organization,grid list,storage management,data storage
+          lead: Retrieves all StorageGRID grids in the specified organization. Use this to view the grid configurations available within your organization.
+  "/organizations/{organization_id}/gridtenants":
+    get:
+      x-doc:
+        title: List StorageGRID tenant accounts in an organization in NetApp Console local deployment
+        category: Storagegrid tenant
+        filename: get-organizations-gridtenants.html
+        sidebar_title: List StorageGRID tenant accounts in an organization
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid,tenant accounts,organization tenants,grid tenants,storage management
+          lead: Retrieves all StorageGRID tenant accounts in the specified organization. Use this to view and manage the tenant accounts within your organization effectively.
 categories:
 - id: aggregate
-  title: "Assets API aggregate endpoints"
+  title: Assets API aggregate endpoints
   permalink: aggregate_endpoints.html
 - id: cluster
-  title: "Assets API cluster endpoints"
+  title: Assets API cluster endpoints
   permalink: cluster_endpoints.html
 - id: fleet
-  title: "Assets API fleet endpoints"
+  title: Assets API fleet endpoints
   permalink: fleet_endpoints.html
 - id: lun
-  title: "Assets API lun endpoints"
+  title: Assets API LUN endpoints
   permalink: lun_endpoints.html
 - id: namespace
-  title: "Assets API namespace endpoints"
+  title: Assets API namespace endpoints
   permalink: namespace_endpoints.html
 - id: network interface
-  title: "Assets API network interface endpoints"
+  title: Assets API network interface endpoints
   permalink: network_interface_endpoints.html
 - id: node
-  title: "Assets API node endpoints"
+  title: Assets API node endpoints
   permalink: node_endpoints.html
 - id: port
-  title: "Assets API port endpoints"
+  title: Assets API port endpoints
   permalink: port_endpoints.html
 - id: qos policy group
-  title: "Assets API Qos policy group endpoints"
+  title: Assets API Qos policy group endpoints
   permalink: qos_policy_group_endpoints.html
 - id: qtree
-  title: "Assets API qtree endpoints"
+  title: Assets API qtree endpoints
   permalink: qtree_endpoints.html
 - id: smb share
-  title: "Assets API SMB share endpoints"
+  title: Assets API SMB share endpoints
   permalink: smb_share_endpoints.html
 - id: storage virtual machine
-  title: "Assets API storage virtual machine endpoints"
+  title: Assets API storage virtual machine endpoints
   permalink: storage_virtual_machine_endpoints.html
 - id: timeseries
-  title: "Assets API timeseries endpoints"
+  title: Assets API timeseries endpoints
   permalink: timeseries_endpoints.html
 - id: volume
-  title: "Assets API volume endpoints"
+  title: Assets API volume endpoints
   permalink: volume_endpoints.html

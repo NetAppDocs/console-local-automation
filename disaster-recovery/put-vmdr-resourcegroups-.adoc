@@ -1,0 +1,482 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/put-vmdr-resourcegroups-.html'
+keywords: 'resource group,modify resource,resource id,vmdr,modify attributes,resource management'
+summary: 'Modify a resource group in NetApp Console local deployment'
+---
+
+= Modify a resource group in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Modifies the specified resource group. Use this endpoint to update the configuration or attributes of a resource group in your local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/vmdr/resourcegroups/{id}`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|id
+|string
+|path
+|True
+a|Resource group ID
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the resource group .
+
+
+|name
+|string
+|False
+a|Name of the resource group .
+
+
+|description
+|string
+|False
+a|Description of the resource group .
+
+
+|editallowed
+|boolean
+|False
+a|Indicates if editing is allowed.
+
+
+|resources
+|array[link:#VmdrResource[VmdrResource]]
+|False
+a|Resources in the resource group.
+
+
+|reference_type
+|string
+|False
+a|Type of resource group mapping (datastore or VM)
+
+
+|reference_value
+|array[link:#VmdrReferenceValue[VmdrReferenceValue]]
+|False
+a|Values that identify the resources included in the resource group.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "name": "prodpg",
+  "description": "prodpg",
+  "resources": [
+    {
+      "id": "string",
+      "name": "string",
+      "vcenter_id": "string",
+      "vcenter_name": "string",
+      "site_name": "string",
+      "site_id": "string",
+      "data_center": "string",
+      "datastore_id": "string"
+    }
+  ],
+  "reference_type": "string",
+  "reference_value": [
+    {
+      "id": "string",
+      "name": "string",
+      "datacenter_id": "string",
+      "datacenter_name": "string"
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 202, Accepted
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|link:#JobLink[JobLink]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": {
+    "_links": {
+      "self": {
+        "href": "/api/resourcelink"
+      }
+    },
+    "uuid": "string"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#VmdrResource]
+[.api-collapsible-fifth-title]
+VmdrResource
+
+Creatable/modifiable parameters of a protection resources.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the resource group.
+
+
+|name
+|string
+|False
+a|Name of the virtual machine.
+
+
+|vcenter_id
+|string
+|False
+a|ID of the vCenter.
+
+
+|vcenter_name
+|string
+|False
+a|Name of the vCenter.
+
+
+|site_name
+|string
+|False
+a|Name of the site.
+
+
+|site_id
+|string
+|False
+a|ID of the site.
+
+
+|data_center
+|string
+|False
+a|Name of the data center.
+
+
+|datastore_id
+|string
+|False
+a|ID of the datastore.
+
+
+|===
+
+
+[#VmdrReferenceValue]
+[.api-collapsible-fifth-title]
+VmdrReferenceValue
+
+Information about datastores
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the datastore.
+
+
+|name
+|string
+|False
+a|Name of the datastore.
+
+
+|datacenter_id
+|string
+|False
+a|Datacenter ID.
+
+
+|datacenter_name
+|string
+|False
+a|Datacenter name.
+
+
+|===
+
+
+[#VmdrResourceGroup]
+[.api-collapsible-fifth-title]
+VmdrResourceGroup
+
+Creatable/modifiable parameters of a resource group can be set through this.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the resource group .
+
+
+|name
+|string
+|False
+a|Name of the resource group .
+
+
+|description
+|string
+|False
+a|Description of the resource group .
+
+
+|editallowed
+|boolean
+|False
+a|Indicates if editing is allowed.
+
+
+|resources
+|array[link:#VmdrResource[VmdrResource]]
+|False
+a|Resources in the resource group.
+
+
+|reference_type
+|string
+|False
+a|Type of resource group mapping (datastore or VM)
+
+
+|reference_value
+|array[link:#VmdrReferenceValue[VmdrReferenceValue]]
+|False
+a|Values that identify the resources included in the resource group.
+
+
+|===
+
+
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#JobLink]
+[.api-collapsible-fifth-title]
+JobLink
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|uuid
+|string
+|False
+a|The UUID of the asynchronous job that is triggered by a POST, PATCH, or DELETE operation.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

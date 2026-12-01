@@ -1,0 +1,193 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-replicationplans-compute-resources.html'
+keywords: 'replication plan,compute resources,replication compute,compute retrieval,replication details'
+summary: 'Retrieve compute resources in NetApp Console local deployment'
+---
+
+= Retrieve compute resources in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves compute resources for the specified replication plan. Use this to identify the resources available for disaster recovery processes.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/replicationplans/{id}/compute-resources`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|Replication plan ID
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the compute resources.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|compute_resources
+|array[link:#compute_resources[compute_resources]]
+|False
+a|List of compute resources.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "compute_resources": [
+    {
+      "id": "string",
+      "name": "string",
+      "type": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#compute_resources]
+[.api-collapsible-fifth-title]
+compute_resources
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Compute resource ID
+
+
+|name
+|string
+|False
+a|Compute resource name
+
+
+|type
+|string
+|False
+a|Compute resource type
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,186 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-jobmanager-v2-jobs-rerun.html'
+keywords: 'rerun job,failed job,job queueing,workflow permissions,job retry,job lineage'
+summary: 'Rerun a job in NetApp Console local deployment'
+---
+
+= Rerun a job in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Reruns a job in NetApp Console local deployment, resuming a previously failed, cancelled, or timed out job. This can be useful to ensure that important tasks are completed without starting from scratch.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/jobmanager/v2/jobs/{jobId}/rerun`#
+
+== Usage notes
+
+Reruns a failed, cancelled or timed out job. The request payload, workflow and queueing settings are read from the stored job, so no request body is needed. Only the most recent job of a rerun lineage can be rerun. After a rerun has reached a terminal state the job it was started from is locked. A maximum of one rerun can be queued behind a running job, this lets an operator queue a retry for a job that appears stuck. A job can be rerun by any user with one of the permissions that start its workflow (reported in the job's `rerunPermissions` field), regardless of who started the original job. Administrators can always rerun a job. Jobs for workflows without a start permission, such as license or subscription usage reporting, can't be rerun. A rerun creates a new job that's recorded as started by the user who initiated the rerun, not the user who ran the original job.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|jobId
+|string
+|path
+|True
+a|Unique identifier of the job to rerun
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 201, On success, returns a link to the newly created rerun job.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|id
+|string
+|False
+a|Unique identifier of the newly created rerun job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "_links": {
+    "self": {
+      "href": "string"
+    }
+  },
+  "id": "string"
+}
+====
+
+== Response
+
+```
+Status: 401, The caller is not signed in or cannot view jobs (dr:job-view). no job is created.
+```
+
+== Response
+
+```
+Status: 403, The caller holds none of the permissions that start the job's workflow (its `rerunpermissions`). this is checked before the status and lineage rules, and no job is created.
+```
+
+== Response
+
+```
+Status: 404, Job not found
+```
+
+== Response
+
+```
+Status: 409, The rerun could not start because of competing work: another rerun of this job is already running or queued, or the resource queue is full. the message names the rerun job when one was created, and that job is visible in the job list with its own error.
+```
+
+== Response
+
+```
+Status: 500, The rerun job was created but could not be handed to the workflow engine. the message names the job so its error can be inspected.
+```
+
+== Response
+
+```
+Status: 503, The caller's permissions could not be checked, so the job was not rerun. try again later.
+```
+
+== Error
+
+```
+Status: 400, The job cannot be rerun because of one or more of the following reasons: no user action starts its workflow, rerun is disabled on the deployment, the job status is not failed, cancelled or timed out, the job type does not support rerun, the job has already been rerun, a newer run of the same job has superseded it, or the stored request data is unavailable.
+```
+
+
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#self]
+[.api-collapsible-fifth-title]
+self
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|Path of the newly created rerun job
+
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#self[self]
+|False
+a|
+
+|===
+
+
+//end collapsible .Definitions block
+====

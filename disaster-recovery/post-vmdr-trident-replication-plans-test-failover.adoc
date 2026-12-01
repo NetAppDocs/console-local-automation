@@ -1,0 +1,312 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-trident-replication-plans-test-failover.html'
+keywords: 'trident replication,test failover,disaster recovery,replication plan,failover admin,disaster recovery admin'
+summary: 'Test failover for a Trident replication plan in NetApp Console local deployment'
+---
+
+= Test failover for a Trident replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Tests failover of a specified Trident replication plan. Use this to verify the readiness of your disaster recovery setup before executing an actual failover.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/trident/replication-plans/{rp_id}/test-failover`#
+
+== Usage notes
+
+Required roles: Disaster Recovery Admin, Disaster Recovery Application Admin, or Disaster Recovery Failover Admin.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|rp_id
+|string
+|path
+|True
+a|Trident replication plan UUID.
+
+* format: uuid
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|take_snapshot_now
+|boolean
+|False
+a|When set to true, create and replicate a fresh AppSnapshot before promoting the replication plan.
+
+
+|snapshot_name
+|string
+|False
+a|Name of an existing replicated AppSnapshot to promote. Mutually exclusive with `take_snapshot_now`.
+
+
+|skip_protect
+|boolean
+|False
+a|When set to true, skip the automatic protect workflow after commit; the replication plan remains not protected until manually re-protected.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "snapshot_name": "string"
+}
+====
+
+== Response
+
+```
+Status: 202, Accepted, asynchronous workflow started; poll the returned job url for completion.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|link:#JobLink[JobLink]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": {
+    "_links": {
+      "self": {
+        "href": "/api/resourcelink"
+      }
+    },
+    "uuid": "string"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#TridentFailoverFailbackRequest]
+[.api-collapsible-fifth-title]
+TridentFailoverFailbackRequest
+
+Optional snapshot-selection and re-protection behavior for Trident failover and failback operations. `take_snapshot_now` and `snapshot_name` are mutually exclusive.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|take_snapshot_now
+|boolean
+|False
+a|When set to true, create and replicate a fresh AppSnapshot before promoting the replication plan.
+
+
+|snapshot_name
+|string
+|False
+a|Name of an existing replicated AppSnapshot to promote. Mutually exclusive with `take_snapshot_now`.
+
+
+|skip_protect
+|boolean
+|False
+a|When set to true, skip the automatic protect workflow after commit; the replication plan remains not protected until manually re-protected.
+
+
+|===
+
+
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#JobLink]
+[.api-collapsible-fifth-title]
+JobLink
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|uuid
+|string
+|False
+a|The UUID of the asynchronous job that is triggered by a POST, PATCH, or DELETE operation.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

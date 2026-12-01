@@ -1,0 +1,131 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-snapshot-files-status.html'
+keywords: 'snapshot status,file status,folder status,restore operation,file search,snapshot location'
+summary: 'Retrieve the file and folder status in NetApp Console local deployment'
+---
+
+= Retrieve the file and folder status in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the file and folder status during a restore operation in a NetApp Console local deployment. Use this to check the status of files and folders when performing a search as part of the restoration process.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}/files/status`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Returns the file and folder status when you initiate a file or folder search during a restore operation.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|path
+|string
+|query
+|False
+a|The path of the directory
+
+
+|snapshotLocation
+|string
+|query
+|False
+a|Location of the snapshot
+
+
+|actualCount
+|boolean
+|query
+|False
+a|By default, the count is retrieved from the browsestatus table. When this flag is true, it retrieves the count of the actual records existing in the browsedb table.
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|volumeId
+|string
+|path
+|True
+a|File system or volume ID
+
+
+|snapshotId
+|string
+|path
+|True
+a|Snapshot ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|counter
+|integer
+|False
+a|Number of files and folders processed so far
+
+
+|inProgress
+|boolean
+|False
+a|Whether the operation is still in progress
+
+
+|===
+
+

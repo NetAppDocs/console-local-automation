@@ -1,0 +1,171 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-snapshot.html'
+keywords: 'snapshot information,snapshot details,netapp console,snapshot creation,snapshot size'
+summary: 'Retrieve a list of snapshots using the account ID in NetApp Console local deployment'
+---
+
+= Retrieve a list of snapshots using the account ID in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves snapshot information for a specified account in a NetApp Console local deployment. Use this to obtain details such as snapshot name, creation time, size, and other relevant attributes for managing your account's snapshots.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/snapshot`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves snapshot information for a specified account by using the account ID. This API endpoint retrieves the details of the snapshots from the NetApp Console. It retrieves the snapshot name, snapshot creation time, and size. It also retrieves the object-lock, ransomware-scan-status-failure, and ransomware-scan-status.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|snapshot
+|array[link:#snapshot[snapshot]]
+|False
+a|Snapshots
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "snapshot": [
+    {
+      "id": "string",
+      "name": "string",
+      "object-lock": "string",
+      "ransomware-scan-status-failure": "string",
+      "ransomware-scan-status": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#snapshot]
+[.api-collapsible-fifth-title]
+snapshot
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the snapshot
+
+
+|name
+|string
+|False
+a|Name of the snapshot
+
+
+|creation-time
+|number
+|False
+a|Creation time of the snapshot
+
+
+|size
+|number
+|False
+a|Size of the snapshot
+
+
+|last-ransomware-scan
+|number
+|False
+a|Time of the last ransomware scan of the snapshot
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the snapshot
+
+
+|ransomware-scan-status-failure
+|string
+|False
+a|Reason the last ransomware scan of the snapshot failed
+
+
+|ransomware-scan-status
+|string
+|False
+a|Result of the last ransomware scan of the snapshot
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

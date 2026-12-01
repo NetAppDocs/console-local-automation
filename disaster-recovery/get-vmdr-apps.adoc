@@ -1,0 +1,268 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-apps.html'
+keywords: 'tenant workload,workload registration,tenant startup,license records,replication plan'
+summary: 'Retrieve the Disaster Recovery application state in NetApp Console local deployment'
+---
+
+= Retrieve the Disaster Recovery application state in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the Disaster Recovery application state, including tenant workload registration and startup readiness from persisted records. Use this to assess your deployment's configuration without inferring source health or discovery state.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/apps`#
+
+== Usage notes
+
+Retrieves tenant workload registration and startup readiness from persisted license, site, source, and replication-plan records. The configured values do not represent source health, discovery state, inventory, or feature flags.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the netapp disaster recovery application state, including workload registration and license, site, and replication-plan readiness
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|workloads
+|link:#WorkloadStates[WorkloadStates]
+|True
+a|Registration state keyed by workload name. Additional workload keys can be added without changing the response contract.
+
+
+|license_activated
+|boolean
+|True
+a|True when license metadata exists for the tenant. License activation gates the remaining fields: when false, `workloads`, `sites_configured`, and `plans_configured` are all reported as false without querying them.
+
+
+|sites_configured
+|boolean
+|True
+a|True when at least one VMware or Kubernetes site exists for the tenant (a registered vCenter or cluster implies a site). Always false when `license_activated` is false.
+
+
+|plans_configured
+|boolean
+|True
+a|True when at least one VMware or Kubernetes replication plan exists for the tenant. Only evaluated when the matching workload is registered; false when neither workload is registered or `license_activated` is false.
+
+
+|license
+|link:#GetVmdrLicense[GetVmdrLicense]
+|False
+a|Parameters of a license.
+
+
+|===
+
+
+== Error
+
+```
+Status: Default, Error reading tenant workload registration state
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#WorkloadState]
+[.api-collapsible-fifth-title]
+WorkloadState
+
+A workload is configured when the tenant has at least one persisted registered source.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|configured
+|boolean
+|True
+a|True when the tenant has at least one persisted registered source for the workload.
+
+
+|===
+
+
+[#WorkloadStates]
+[.api-collapsible-fifth-title]
+WorkloadStates
+
+Registration state keyed by workload name. Additional workload keys can be added without changing the response contract.
+
+Hash mapping strings to link:#WorkloadState[WorkloadState]
+
+[#GetVmdrLicense]
+[.api-collapsible-fifth-title]
+GetVmdrLicense
+
+Parameters of a license.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Tenant ID
+
+
+|created_on
+|string
+|False
+a|License creation date. Displayed on 'Inbuilt' type only
+
+
+|ending_on
+|string
+|False
+a|License end date. Displayed on 'Inbuilt' type only
+
+
+|notified_on
+|string
+|False
+a|Last notified time about any license reminders or violations
+
+
+|next_is_on_queue
+|boolean
+|False
+a|Set as true if the user has any valid license/subscription in queue
+
+
+|type
+|string
+|False
+a|Type of the license effective as of now.
+
+
+|status
+|string
+|False
+a|License compliance state
+
+
+|used_capacity
+|string
+|False
+a|Used capacity (provisioned capacity), in TB.
+
+
+|total_capacity
+|string
+|False
+a|Total capacity (sum of licensed capacity or contract capacity), in TB.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

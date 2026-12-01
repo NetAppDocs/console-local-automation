@@ -124,7 +124,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -189,7 +189,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -254,7 +254,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 

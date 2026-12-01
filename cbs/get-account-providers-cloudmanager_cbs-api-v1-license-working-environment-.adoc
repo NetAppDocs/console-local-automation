@@ -1,0 +1,102 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-license-working-environment-.html'
+keywords: 'license validity,netapp console,trial license,license eligibility,working environment'
+summary: 'Retrieve license validity in NetApp Console local deployment'
+---
+
+= Retrieve license validity in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the license validity of systems in a NetApp Console local deployment. Use this to check the eligibility of the current license and view the days remaining on a trial license.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/license/working-environment/{workingEnvironmentId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves the license validity of the systems from the NetApp Console. The API retrieves the eligibility of the current license used and it also returns the days remaining if you are using a trial license.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|provider
+|string
+|query
+|True
+a|
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|free-trial-end
+|number
+|False
+a|Time when the free trial ends
+
+
+|eligible
+|boolean
+|False
+a|Whether the system is eligible to use Backup and Recovery
+
+
+|===
+
+

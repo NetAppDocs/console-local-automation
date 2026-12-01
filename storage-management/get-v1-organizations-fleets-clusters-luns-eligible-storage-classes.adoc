@@ -1,0 +1,615 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'storage-management/get-v1-organizations-fleets-clusters-luns-eligible-storage-classes.html'
+keywords: 'storage classes,lun storage,eligible storage,performance recommendation,policy requirements'
+summary: 'Lists all eligible storage classes for a LUN in NetApp Console local deployment'
+---
+
+= Lists all eligible storage classes for a LUN in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of all eligible storage classes for a LUN, including information on unmet policy requirements and a recommended storage class based on performance. Use this to evaluate suitable storage configurations for your deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/v1/organizations/{organizationId}/fleets/{fleetId}/clusters/{clusterId}/luns/{lunId}/eligible-storage-classes`#
+
+== Usage notes
+
+Retrieves a list of all eligible storage classes that can be associated with a LUN.
+The response also contains information about specific policy requirements that are not met (if any) and one recommended storage class based on performance.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organizationId
+|string
+|path
+|True
+a|Unique identifier of the organization.
+
+
+|fleetId
+|string
+|path
+|True
+a|Unique identifier of the fleet.
+
+
+|clusterId
+|string
+|path
+|True
+a|Unique identifier of the cluster.
+
+
+|lunId
+|string
+|path
+|True
+a|Unique identifier of the LUN.
+
+
+|filter
+|string
+|query
+|False
+a|Specifies which fields should be matched when listing resources.
+
+Supported comparison operators:
+
+* eq - Equality
+* ne - Not equal
+* lt - Less than
+* le - Less than or equal to
+* gt - Greater than
+* ge - Greater than or equal to
+* re - Regular expression match
+* ex - Existence check (field exists)
+* in - Membership test (value in list)
+
+Logical operators:
+
+* and - Logical AND
+* or - Logical OR
+* not - Logical NOT
+
+Property names support:
+
+* Dot notation for nested fields: metadata.name
+* Array indexing: items[0].name or items[*].name or items.name
+
+Value types:
+
+* Strings: wrapped in single quotes ('value') or double quotes ("value")
+* Numbers: integers (42) or floats (3.14)
+* Booleans: true or false
+* Null: null
+
+Grouping:
+
+* Use parentheses to group expressions and control precedence
+* Example: (a eq 'x' or b eq 'y') and c eq 'z'
+
+IN operator syntax:
+
+* Use parentheses with comma-separated quoted values
+* Example: resourceType in ('AWS','AZURE','GCP')
+
+Examples:
+
+* Simple: resourceType eq 'cluster'
+* With negation: not (tags.internal:bxp:workingEnvironmentId ex)
+* Multiple conditions: resourceType eq 'cluster' and state ne 'INACTIVE'
+* With grouping: (resourceType eq 'organization' or state ne 'INACTIVE') and tier gt '1'
+* With IN operator: resourceType in ('AWS','AZURE','GCP') and state eq 'active'
+
+URL-encoded example: "filter=field1%20eq%20'value1'%20or%20field2%20ne%20'value2'"
+
+
+|orderBy
+|string
+|query
+|False
+a|Specifies the field and direction for sorting resources when listing a collection.
+
+Format: field [asc/desc]
+
+Direction keywords (case-insensitive):
+
+* asc - Ascending order (default if omitted)
+* desc - Descending order
+
+Examples:
+
+* Field only: orderBy=name (defaults to ascending)
+* Ascending: orderBy=name asc
+* Descending: orderBy=name desc
+
+
+|skip
+|string
+|query
+|False
+a|Specifies the number of resources to skip when listing a collection.
+
+URL examples: "skip=1"
+
+OpenAPI examples: "1"
+
+
+|limit
+|string
+|query
+|False
+a|Specifies the maximum number of resources to return when listing a collection.
+
+URL examples: "limit=2"
+
+OpenAPI examples: "2"
+
+
+|count
+|string
+|query
+|False
+a|Indicates if the total number of resources should be returned in the response object.
+
+URL examples: "count=true"
+
+OpenAPI examples: "true"
+
+
+|===
+
+== Response
+
+```
+Status: 200, Eligible storage classes (that can be associated with the LUN) retrieved successfully.
+
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|integer
+|False
+a|Total number of eligible storage classes that match the query.
+
+
+|items
+|array[link:#eligiblestorageclass_1_0_get_response_body[eligiblestorageclass_1.0_get_response_body]]
+|False
+a|List of eligible storage classes.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "count": 2,
+  "items": [
+    {
+      "isRecommended": true,
+      "storageClassId": "0fedcba9-8765-4321-0fed-cba987654321",
+      "storageClassName": "Revenue Apps",
+      "type": "application/vnd.netapp.bxp.eligiblestorageclass",
+      "unmetPolicyConstraints": [],
+      "version": "1.0"
+    },
+    {
+      "isRecommended": false,
+      "storageClassId": "123e4567-e89b-12d3-a456-426614174000",
+      "storageClassName": "High Performance Configuration",
+      "type": "application/vnd.netapp.bxp.eligiblestorageclass",
+      "unmetPolicyConstraints": [],
+      "version": "1.0"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Error
+
+```
+Status: 404, Not found
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The collection specified in the request URI wasn't found.",
+  "status": "404",
+  "title": "Collection not found",
+  "type": "https://bluexp.netapp.io/problems/2"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#unmetPolicyConstraints]
+[.api-collapsible-fifth-title]
+unmetPolicyConstraints
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|currentValue
+|any
+|False
+a|Current value of the property.
+
+
+|desiredValue
+|any
+|False
+a|Value of the property that it should be set to, in order to associate the storage class with the workload.
+
+
+|policyType
+|string
+|False
+a|Type of the policy whose property does not match with the storage class constraints.
+
+
+|propertyName
+|string
+|False
+a|Name of the property that does not match with the storage class constraints.
+
+
+|===
+
+
+[#eligiblestorageclass_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+eligiblestorageclass_1.0_get_response_body
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|isRecommended
+|boolean
+|False
+a|Indicates whether the storage class is the recommended storage class that is best suited for associating with the workload.
+
+
+|storageClassId
+|string
+|False
+a|Unique identifier of the eligible storage class.
+
+
+|storageClassName
+|string
+|False
+a|Name of the eligible storage class.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+
+
+|unmetPolicyConstraints
+|array[link:#unmetPolicyConstraints[unmetPolicyConstraints]]
+|False
+a|List of properties of the storage class policy that currently are not met by the workload.
+
+
+|version
+|string
+|False
+a|Version of the resource schema.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

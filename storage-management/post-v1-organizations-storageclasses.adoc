@@ -118,7 +118,7 @@ Defined values are:
 [source,json,subs=+macros]
 {
   "capacityPolicy": "b336b8c1-b388-43e4-8f85-4ca84121ebda",
-  "description": "Configuration for high performance workloads",
+  "description": "Configuration for high performance workloads.",
   "name": "High Performance Configuration",
   "performancePolicy": "494a3e48-812a-4204-8450-32aa6aaf1c5f",
   "protectionPolicies": [
@@ -241,7 +241,7 @@ Defined values are:
     "id": "b336b8c1-b388-43e4-8f85-4ca84121ebda",
     "name": "General Purpose Capacity Policy"
   },
-  "description": "Configuration for high performance workloads",
+  "description": "Configuration for high performance workloads.",
   "id": "0fedcba9-8765-4321-0fed-cba987654321",
   "metadata": {
     "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",

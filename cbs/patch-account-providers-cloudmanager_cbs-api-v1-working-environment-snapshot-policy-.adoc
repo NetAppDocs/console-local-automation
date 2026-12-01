@@ -1,0 +1,182 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/patch-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policy-.html'
+keywords: 'snapshot policy,modify snapshot,snapmirror label,schedule management,working environment,cloud manager'
+summary: 'Modify the snapshot policy in a system in NetApp Console local deployment'
+---
+
+= Modify the snapshot policy in a system in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Modifies the snapshot policy in a system, allowing you to adjust existing schedules' SnapMirror label and count, as well as add or remove schedules.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-patch]#PATCH# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/snapshot-policy/{policyId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+For existing schedules attached to a snapshot policy, the SnapMirror label and count can be modified, it also supports the addition and removal of schedules.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|policyId
+|string
+|path
+|True
+a|Snapshot policy ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|rules
+|array[link:#rules[rules]]
+|False
+a|Rules to modify
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "rules": [
+    {
+      "name": "string",
+      "label": "string",
+      "count": 0
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|status
+|string
+|False
+a|Result of the request
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "status": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rules]
+[.api-collapsible-fifth-title]
+rules
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the rule
+
+
+|label
+|string
+|True
+a|Label for SnapMirror operations
+
+
+|count
+|number
+|True
+a|Number of snapshots to maintain for this rule
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

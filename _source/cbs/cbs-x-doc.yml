@@ -1,0 +1,1830 @@
+---
+overview: NetApp Backup and Recovery REST API
+permalink: overview.html
+paths:
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/volume/{volumeId}/file-explore/start":
+    post:
+      x-doc:
+        title: Start a file explore operation in NetApp Console local deployment
+        category: SFR
+        filename: post-account-providers-cloudmanager_cbs-api-v1-sfr-volume-file-explore-start.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Start a file explore operation
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/volume/{volumeId}/file-explore/status":
+    get:
+      x-doc:
+        title: Retrieve file explore status (v1) in NetApp Console local deployment
+        category: SFR
+        filename: get-account-providers-cloudmanager_cbs-api-v1-sfr-volume-file-explore-status.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve file explore status (v1)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/sfr/volume/{volumeId}/file-explore/status":
+    get:
+      x-doc:
+        title: Retrieve file explore status (v2) in NetApp Console local deployment
+        category: SFR
+        filename: get-account-providers-cloudmanager_cbs-api-v2-sfr-volume-file-explore-status.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve file explore status (v2)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/volume/{volumeId}/snapshot/{snapshotId}/file-explore/list":
+    get:
+      x-doc:
+        title: Retrieve files (v1) in NetApp Console local deployment
+        category: SFR
+        filename: get-account-providers-cloudmanager_cbs-api-v1-sfr-volume-snapshot-file-explore-list.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve files (v1)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/sfr/volume/{volumeId}/snapshot/{snapshotId}/file-explore/list":
+    get:
+      x-doc:
+        title: Retrieve files (v2) in NetApp Console local deployment
+        category: SFR
+        filename: get-account-providers-cloudmanager_cbs-api-v2-sfr-volume-snapshot-file-explore-list.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve files (v2)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/volume/{volumeId}/backup/export":
+    post:
+      x-doc:
+        title: Export a filesystem in NetApp Console local deployment
+        category: SFR
+        filename: post-account-providers-cloudmanager_cbs-api-v1-sfr-volume-backup-export.html
+        explorer: false
+        sidebar_title: Export a filesystem
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/backup/export":
+    delete:
+      x-doc:
+        title: Unexport a filesystem in NetApp Console local deployment
+        category: SFR
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-sfr-backup-export.html
+        explorer: false
+        sidebar_title: Unexport a filesystem
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment":
+    get:
+      x-doc:
+        title: Retrieve system details in NetApp Console local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve system details
+        ai-gen:
+          keywords: netapp backup,recovery service,working environment,backup status,backup policy,metrocluster id
+          lead: Retrieves the details of all systems backed up using the NetApp Backup and Recovery service within an account. Use this to view backup enablement status, catalog enablement status, auto enablement status, maximum transfer status, backup policy details, and remote MetroCluster ID.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}":
+    get:
+      x-doc:
+        title: Retrieve specific system details in NetApp Console local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve specific system details
+        ai-gen:
+          keywords: backup details,backup policy,working environment,netapp backup,recovery service,cloud manager
+          lead: Retrieves the details of a specific system backed up by using the NetApp Backup and Recovery service within an account. Use this to access information such as backup enablement status, catalog enablement status, and backup policy details.
+    post:
+      x-doc:
+        title: Enable the Backup and Recovery service in NetApp Console local deployment
+        category: Backup
+        filename: post-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable the Backup and Recovery service
+    put:
+      x-doc:
+        title: Modify the Backup and Recovery service in NetApp Console local deployment
+        category: Backup
+        filename: put-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Modify the Backup and Recovery service
+    delete:
+      x-doc:
+        title: Unregister a system and delete its backups in NetApp Console local deployment
+        category: Backup
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Unregister a system and delete its backups
+        ai-gen:
+          keywords: unregister system,delete backups,remove configuration,backup recovery,datalocked bucket
+          lead: Deletes a system and its associated backups in a NetApp Console local deployment. Use this operation when you need to completely remove a system and its backup data from the Backup and Recovery configuration.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/status":
+    get:
+      x-doc:
+        title: Retrieve the backup status in NetApp Console local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-status.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve the backup status
+        ai-gen:
+          keywords: backup status,backup enablement,netapp backup,working environment,backup policy,metrocluster id
+          lead: Retrieves the backup status of a specified system using the NetApp Backup and Recovery service within an account. Use this to obtain details such as backup enablement status, catalog enablement status, and backup policy information.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/backup/working-environment/{workingEnvironmentId}":
+    post:
+      x-doc:
+        title: Enable Backup and Recovery (v2) in NetApp Console local deployment
+        category: Backup
+        filename: post-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable Backup and Recovery (v2)
+    put:
+      x-doc:
+        title: Modify the backup configuration in NetApp
+          Console local deployment
+        category: Backup
+        filename: put-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Modify the backup configuration
+        ai-gen:
+          keywords: netapp backup,backup configuration,backup recovery,storagegrid ontap,automatic backup,backup policy
+          lead: Modifies the backup configuration in NCL Backup and Recovery for a specific system. Use this endpoint to adjust settings such as backup policy, StorageGRID access, and automatic backup options.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v3/backup/working-environment/{workingEnvironmentId}":
+    post:
+      x-doc:
+        title: Enable Backup and Recovery (v3) in NetApp Console local deployment
+        category: Backup
+        filename: post-account-providers-cloudmanager_cbs-api-v3-backup-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable Backup and Recovery (v3)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}":
+    post:
+      x-doc:
+        title: Enable backup for a volume in NetApp Console local deployment
+        category: Backup
+        filename: post-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable backup for a volume
+    get:
+      x-doc:
+        title: Retrieve volume information in NetApp Console local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve volume information
+        ai-gen:
+          keywords: netapp console,backup recovery,volume details,backup status,ransomware scan
+          lead: Retrieves information for a specified volume backed up using the NetApp Backup and Recovery service. This helps you understand backup status, policy details, and ransomware protection status associated with the volume.
+    put:
+      x-doc:
+        title: Modify a backed up volume in NetApp Console local deployment
+        category: Backup
+        filename: put-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Modify a backed up volume
+        ai-gen:
+          keywords: volume modification,backup policy,volume state,cloud provider,backup retention,working environment
+          lead: Modifies a specified backed up volume in the NetApp Console local deployment. Use this endpoint to adjust the volume state, backup policy, or backup policy rule-retention according to your needs.
+    delete:
+      x-doc:
+        title: Remove backup settings in NetApp Console local deployment
+        category: Backup
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Remove backup settings
+        ai-gen:
+          keywords: remove backup,backup settings,disable backup,volume snapshots,delete volume
+          lead: Removes backup settings on a specified backed-up volume. Use this endpoint to disable backup by ensuring that volume snapshots are deleted.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}":
+    post:
+      x-doc:
+        title: Enable backup for a volume (v2) in NetApp Console local deployment
+        category: Backup
+        filename: post-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-volume-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable backup for a volume (v2)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v3/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}":
+    post:
+      x-doc:
+        title: Enable backup for a volume (v3) in NetApp Console local deployment
+        category: Backup
+        filename: post-account-providers-cloudmanager_cbs-api-v3-backup-working-environment-volume-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable backup for a volume (v3)
+        ai-gen:
+          keywords: volume backup,backup modes,adhoc backup,snapmirror cloud,snaplock restriction
+          lead: Enables backup for a specified volume using the NCL Backup and Recovery API. Use this to configure different backup modes, such as on-demand snapshots with the AD_HOC mode or scheduled snapshots according to ONTAP policies.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume":
+    get:
+      x-doc:
+        title: Retrieve volume details in NetApp Console local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve volume details
+        ai-gen:
+          keywords: backup recovery,volume details,netapp backup,working environment,backup policy
+          lead: Retrieves details of all volumes for a specified system backed up using the NCL Backup and Recovery service. Use this to view comprehensive information about each volume, including backup status, snapshot details, and ransomware scan results.
+    post:
+      x-doc:
+        title: Enable backup of multiple volumes in NetApp Console local deployment
+        category: Backup
+        filename: post-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable backup of multiple volumes
+    put:
+      x-doc:
+        title: Modify multiple backed up volumes in NetApp Console local deployment
+        category: Backup
+        filename: put-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Modify multiple backed up volumes
+        ai-gen:
+          keywords: backup volume,volume state,backup policy,policy rule,volume retention,modify volume
+          lead: Modifies multiple backed-up volumes in a specific system, adjusting their state, backup policy, backup policy rule, and retention. Use this to manage backup configurations efficiently within your NetApp Console local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/backup/working-environment/{workingEnvironmentId}/volume":
+    post:
+      x-doc:
+        title: Enable backup for multiple volumes (v2) in NetApp Console local deployment
+        category: Backup
+        filename: post-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-volume.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable backup for multiple volumes (v2)
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}"
+  : get:
+      x-doc:
+        title: Retrieve specific snapshot information for a volume in NetApp Console
+          local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve specific snapshot information for a volume
+        ai-gen:
+          keywords: snapshot information,volume snapshot,backup recovery,netapp console,snapshot details
+          lead: Retrieves information of a specific snapshot for a volume backed up using the Backup and Recovery service. Use this to access details such as snapshot name, creation time, size, and additional status information related to object-lock and ransomware scan results.
+    delete:
+      x-doc:
+        title: Delete a snapshot in NetApp Console local deployment
+        category: Backup
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Delete a snapshot
+        ai-gen:
+          keywords: netapp snapshot,delete snapshot,backup recovery,snapshot deletion,volume snapshot,cloud manager
+          lead: Deletes the specified snapshot of a volume backed up using the NCL Backup and Recovery API. Use this to manage your storage resources by removing outdated or unnecessary snapshots.
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot"
+  : get:
+      x-doc:
+        title: Retrieve volume snapshot information in NetApp Console local
+          deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve volume snapshot information
+        ai-gen:
+          keywords: snapshot information,volume snapshot,netapp backup,backup recovery,netapp console,snapshot details
+          lead: Retrieves snapshot information for a specified volume backed up using the NetApp Backup and Recovery service. Use this to access details such as snapshot name, creation time, size, and additional security-related attributes.
+    delete:
+      x-doc:
+        title: Delete all snapshots (volume) in NetApp Console local deployment
+        category: Backup
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Delete all snapshots (volume)
+        ai-gen:
+          keywords: netapp backup,delete snapshots,volume snapshot removal,cloudmanager cbs,working environment
+          lead: Deletes all snapshots for a specified volume in a NetApp Console local deployment. Use this when you need to remove all backup snapshots for a particular volume within your system.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/backup/working-environment/{workingEnvironmentId}/snapshot":
+    delete:
+      x-doc:
+        title: Delete all snapshots (system) in NetApp Console local deployment
+        category: Backup
+        filename: delete-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-snapshot.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Delete all snapshots (system)
+        ai-gen:
+          keywords: delete snapshots,backup recovery,remove snapshots,working environment,netapp backup,cloudmanager cbs
+          lead: Deletes all snapshots for a specified system that are backed up using the NetApp Backup and Recovery service. Use this to manage and clear storage space in your NetApp Console local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/restore":
+    post:
+      x-doc:
+        title: Perform a volume and file-level restore in NetApp Console local deployment
+        category: Restore
+        filename: post-account-providers-cloudmanager_cbs-api-v1-restore.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Perform a volume and file-level restore
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/restore":
+    post:
+      x-doc:
+        title: Perform a volume and file-level restore (v2) in NetApp Console local
+          deployment
+        category: Restore
+        filename: post-account-providers-cloudmanager_cbs-api-v2-restore.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Perform a volume and file-level restore (v2)
+        ai-gen:
+          keywords: volume restore,file restore,cloudmanager restore,dataprotection restriction,snaplock restriction,ransomware scan
+          lead: Performs a volume and file-level restore to recover data from a backup. Use this to validate the existence of a volume backup and ensure compatibility between source and target environments before initiating a restore.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/restore/status":
+    get:
+      x-doc:
+        title: Retrieve volume-level restore status in NetApp Console local deployment
+        category: Restore
+        filename: get-account-providers-cloudmanager_cbs-api-v1-restore-status.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve volume-level restore status
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/backup-policy":
+    get:
+      x-doc:
+        title: Retrieve ONTAP backup policies in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve ONTAP backup policies
+        ai-gen:
+          keywords: ontap backup,backup policies,cloud manager,working environment,object lock,volume count
+          lead: Retrieves a list of ONTAP backup policies associated with a system. Use this to view the backup-policy name, rule, attached volume count, and object-lock mode information.
+    post:
+      x-doc:
+        title: Create a backup policy in NetApp Console local deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Create a backup policy
+        ai-gen:
+          keywords: backup policy,retained backups,backup activation,datalock protection,ransomware protection,ontap 9.11.1
+          lead: Creates a backup policy in a system. Use this to define the number of retained backups and manage backup operations effectively.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/backup-policy/{policyName}":
+    put:
+      x-doc:
+        title: Update a backup policy in NetApp Console local deployment
+        category: System
+        filename: put-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Update a backup policy
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/ip-space":
+    get:
+      x-doc:
+        title: Retrieve IP spaces in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-ip-space.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve IP spaces
+        ai-gen:
+          keywords: ipspaces retrieval,ipspaces list,ip space lookup,netapp ontap ipspaces,working environment ipspaces
+          lead: Retrieves a list of IPspaces within a specified system. Use this to identify the network configurations available in your deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment":
+    get:
+      x-doc:
+        title: Retrieve systems in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve systems
+        ai-gen:
+          keywords: systems details,cloud manager,working environment,ontap version,cloud provider,provider account
+          lead: Retrieves a list of systems in a NetApp Console local deployment, providing details such as name, region, status, type, and more. Use this to access comprehensive system information for monitoring and management purposes.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}":
+    get:
+      x-doc:
+        title: Retrieve system details in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve system details
+        ai-gen:
+          keywords: system details,system region,cloud provider,ontap version,total volumes,working environment
+          lead: Retrieves the details of a specific system, including its name, region, status, type, cloud provider, provider account ID, ONTAP version, and total volumes count. Use this to gain insights into system configurations and performance.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/svm":
+    get:
+      x-doc:
+        title: Retrieve storage VMs in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-svm.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve storage VMs
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/volume":
+    get:
+      x-doc:
+        title: Retrieve volumes in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve volumes
+        ai-gen:
+          keywords: volume details,storage vm,snapmirror label,volume type,capacity used
+          lead: Retrieves a list of volumes and their details from a specific system. Use this to access information such as the volume name, status, and capacity metrics in your NetApp Console local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/configure-object-store":
+    post:
+      x-doc:
+        title: Configure object storage in NetApp Console local deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v1-working-environment-configure-object-store.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Configure object storage
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/working-environment/{workingEnvironmentId}/configure-object-store":
+    post:
+      x-doc:
+        title: Configure object storage (v2) in NetApp Console local deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v2-working-environment-configure-object-store.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Configure object storage (v2)
+        ai-gen:
+          keywords: netapp ontap,object store configure,cloudmanager cbs,configure object storage,working environment,backup recovery
+          lead: Configures object storage in a local deployment to set up storage resources for backup and recovery when none are initially detected.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/volume/{volumeId}/list":
+    get:
+      x-doc:
+        title: Retrieve system volume directories in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-list.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve system volume directories
+        ai-gen:
+          keywords: system volume,volume directories,storage vm,directory path,file system
+          lead: Retrieves a list of system volume directories. You can query using a target storage VM and browse the directories within the volume.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/object-store-config/status":
+    get:
+      x-doc:
+        title: Retrieve an object store configuration status in NetApp Console local
+          deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-object-store-config-status.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve an object store configuration status
+        ai-gen:
+          keywords: object store,store configuration,store status,cloud manager,working environment,object store config
+          lead: Retrieves an object store configuration status. Use this to check the current status and details of the object store configuration within your local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/aws/account":
+    get:
+      x-doc:
+        title: Retrieve AWS accounts in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-aws-account.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve AWS accounts
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/aws/region":
+    get:
+      x-doc:
+        title: Retrieve subscribed AWS regions in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-aws-region.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve subscribed AWS regions
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/aws/awsAccountId/{awsAccountId}/region/{regionCode}/key":
+    get:
+      x-doc:
+        title: Retrieve AWS keys in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-aws-awsaccountid-region-key.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve AWS keys
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/aws/awsAccountId/{awsAccountId}/region/{regionCode}/privateLink":
+    get:
+      x-doc:
+        title: Retrieve AWS private links in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-aws-awsaccountid-region-privatelink.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve AWS private links
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/aws/archival-storage-class":
+    get:
+      x-doc:
+        title: Retrieve AWS storage classes in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-aws-archival-storage-class.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve AWS storage classes
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/azure/subscription/{subscriptionId}/region":
+    get:
+      x-doc:
+        title: Retrieve regions in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-azure-subscription-region.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve regions
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/azure/subscription/{subscriptionId}/resource-group":
+    post:
+      x-doc:
+        title: Create an Azure resource group in NetApp Console local deployment
+        category: Cloud
+        filename: post-account-providers-cloudmanager_cbs-api-v1-azure-subscription-resource-group.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Create an Azure resource group
+    get:
+      x-doc:
+        title: Retrieve Azure resource groups in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-azure-subscription-resource-group.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve Azure resource groups
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/azure/subscription/{subscriptionId}/vnet":
+    get:
+      x-doc:
+        title: Retrieve Azure virtual networks in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-azure-subscription-vnet.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve Azure virtual networks
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/azure/subscription":
+    get:
+      x-doc:
+        title: Retrieve Azure subscriptions in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-azure-subscription.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve Azure subscriptions
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/azure/subscription/{subscriptionId}/vault/{vaultName}/key":
+    get:
+      x-doc:
+        title: Retrieve Azure vault keys in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-azure-subscription-vault-key.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve Azure vault keys
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/azure/subscription/{subscriptionId}/vault":
+    get:
+      x-doc:
+        title: Retrieve Azure vaults in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-azure-subscription-vault.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve Azure vaults
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/gcp/project":
+    get:
+      x-doc:
+        title: Retrieve Google Cloud projects in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-gcp-project.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve Google Cloud projects
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/gcp/project/{projectId}/region":
+    get:
+      x-doc:
+        title: Retrieve Google Cloud regions in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-gcp-project-region.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve Google Cloud regions
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/job":
+    get:
+      x-doc:
+        title: Retrieve jobs in NetApp Console local deployment
+        category: Job
+        filename: get-account-providers-cloudmanager_cbs-api-v1-job.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve jobs
+        ai-gen:
+          keywords: netapp console,jobs list,job type,job status,cloudmanager cbs,account id
+          lead: Retrieves a list of jobs from the NetApp Console. You can query jobs based on type and status for better tracking and management of your tasks.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/job/{jobId}":
+    get:
+      x-doc:
+        title: Retrieve particular job details in NetApp Console local deployment
+        category: Job
+        filename: get-account-providers-cloudmanager_cbs-api-v1-job-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve particular job details
+        ai-gen:
+          keywords: netapp console,job details,cloudmanager job,specific job,account jobs
+          lead: Retrieves the details of specific jobs in the NetApp Console. Use this to review job information for monitoring or troubleshooting purposes.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/working-environments/{workingEnvironmentId}/setup":
+    post:
+      x-doc:
+        title: Configure a service in NetApp Console local deployment
+        category: Catalog
+        filename: post-account-providers-cloudmanager_cbs-api-v1-catalog-working-environments-setup.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Configure a service
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/search":
+    post:
+      x-doc:
+        title: Search a specific file in NetApp Console local deployment
+        category: Catalog
+        filename: post-account-providers-cloudmanager_cbs-api-v1-catalog-search.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Search a specific file
+        ai-gen:
+          keywords: netapp backup,recovery service,file search,volume search,backup location,creation date
+          lead: Searches for a specific file from backups taken by the NetApp Backup and Recovery service across volumes and systems. You can narrow down your search based on file extensions, size ranges, creation date range, and backup location.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/snapshots":
+    post:
+      x-doc:
+        title: Retrieve snapshots in NetApp Console local deployment
+        category: Catalog
+        filename: post-account-providers-cloudmanager_cbs-api-v1-catalog-snapshots.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve snapshots
+        ai-gen:
+          keywords: cloud snapshots,volume snapshots,local snapshots,catalog index,resource name,working environment
+          lead: Retrieves a list of local and cloud snapshots related to a particular volume. Use this to access the catalog index and view snapshot details for backup or recovery workflows.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/working-environments/{workingEnvironmentId}":
+    put:
+      x-doc:
+        title: Enable or disable the service in NetApp Console local deployment
+        category: Catalog
+        filename: put-account-providers-cloudmanager_cbs-api-v1-catalog-working-environments-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Enable or disable the service
+        ai-gen:
+          keywords: cataloging service,indexed cataloging,enable cataloging,disable cataloging,working environments,dark sites
+          lead: Modifies the indexed cataloging service for a specified system in on-premises or dark site deployments. Use this to manage the availability of cataloging services based on your deployment needs.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/license/working-environment/{workingEnvironmentId}":
+    get:
+      x-doc:
+        title: Retrieve license validity in NetApp Console local deployment
+        category: License
+        filename: get-account-providers-cloudmanager_cbs-api-v1-license-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve license validity
+        ai-gen:
+          keywords: license validity,netapp console,trial license,license eligibility,working environment
+          lead: Retrieves the license validity of systems in a NetApp Console local deployment. Use this to check the eligibility of the current license and view the days remaining on a trial license.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/working-environment/{workingEnvironmentId}/backup-policy":
+    put:
+      x-doc:
+        title: Update a backup policy (v2) in NetApp Console local deployment
+        category: System
+        filename: put-account-providers-cloudmanager_cbs-api-v2-working-environment-backup-policy.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Update a backup policy (v2)
+        ai-gen:
+          keywords: backup policy,working environment,storagegrid,policy update,retention rule,transfer schedule
+          lead: Updates a backup policy in the system. Use this to modify rule, label, retention, and StorageGRID details for your backup configurations.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/catalog/working-environments/{workingEnvironmentId}/setup":
+    post:
+      x-doc:
+        title: Configure a service in NetApp Console local deployment
+        category: Catalog
+        filename: post-account-providers-cloudmanager_cbs-api-v2-catalog-working-environments-setup.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Configure a service
+        ai-gen:
+          keywords: cataloging service,storagegrid configuration,duckdb enablement,working environment,cloudmanager cbs
+          lead: Configures the service to include an indexed cataloging service with DuckDB for StorageGRID. Use this to manage and organize data efficiently in a local deployment.
+  "/api/account/{accountId}/v1/jobs":
+    get:
+      x-doc:
+        title: Retrieve a job list in NetApp Console local deployment
+        category: Jobs
+        filename: get-api-account-v1-jobs.html
+        explorer: false
+        sidebar_title: Retrieve a job list
+    post:
+      x-doc:
+        title: Register a job in NetApp Console local deployment
+        category: Jobs
+        filename: post-api-account-v1-jobs.html
+        explorer: false
+        sidebar_title: Register a job
+  "/api/account/{accountId}/v1/jobs/{jobId}":
+    get:
+      x-doc:
+        title: Retrieve job details in NetApp Console local deployment
+        category: Jobs
+        filename: get-api-account-v1-jobs-.html
+        explorer: false
+        sidebar_title: Retrieve job details
+    patch:
+      x-doc:
+        title: Update a job in NetApp Console local deployment
+        category: Jobs
+        filename: patch-api-account-v1-jobs-.html
+        explorer: false
+        sidebar_title: Update a job
+    delete:
+      x-doc:
+        title: Delete a job in NetApp Console local deployment
+        category: Jobs
+        filename: delete-api-account-v1-jobs-.html
+        explorer: false
+        sidebar_title: Delete a job
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/ransomware/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}"
+  : post:
+      x-doc:
+        title: Initiate a ransomware scan in NetApp Console local deployment
+        category: Ransomware Scan
+        filename: post-account-providers-cloudmanager_cbs-api-v1-ransomware-working-environment-volume-snapshot-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Initiate a ransomware scan
+        ai-gen:
+          keywords: ransomware scan,cloud backup,volume snapshot,cloud object storage,snapmirror cloud
+          lead: Initiates a ransomware scan on a cloud backup related to a volume snapshot transferred to the cloud object storage system. Use this to detect potential ransomware threats in your cloud backups.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/sfr/volume/{volumeId}/file-explore/start":
+    post:
+      x-doc:
+        title: Start a file and folder explore operation in NetApp Console local deployment
+        category: SFR
+        filename: post-account-providers-cloudmanager_cbs-api-v2-sfr-volume-file-explore-start.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Start a file and folder explore operation
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v3/restore":
+    post:
+      x-doc:
+        title: Perform a volume, file, and folder-level restore operation (v3) in
+          NetApp Console local deployment
+        category: Restore
+        filename: post-account-providers-cloudmanager_cbs-api-v3-restore.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Perform a volume, file, and folder-level restore operation (v3)
+        ai-gen:
+          keywords: restore operation,volume restore,file restore,folder restore,cloud backup,application restore
+          lead: Performs a volume, file, and folder-level restore operation, including multi-level or nested-level folder restores. Use this to validate and execute restore actions, ensuring compatibility of source and target environments, and optional ransomware scanning.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/working-environment/{workingEnvironmentId}/svm":
+    get:
+      x-doc:
+        title: Retrieve a list of storage VMs in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v2-working-environment-svm.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve a list of storage VMs
+        ai-gen:
+          keywords: ''
+          lead: Retrieves a list of storage VMs and their details, including the ID, name, and associated aggregate information. Use this to access detailed configurations and statuses of storage resources in a specific system.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/gcp/project/{projectId}/region/{locationId}/keyrings":
+    get:
+      x-doc:
+        title: Retrieve a list of KeyRings for a region in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-gcp-project-region-keyrings.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve a list of KeyRings for a region
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/gcp/project/{projectId}/region/{locationId}/keyrings/{keyRingId}/cryptokey"
+  : get:
+      x-doc:
+        title: Retrieve a list of CryptoKeys in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-gcp-project-region-keyrings-cryptokey.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve a list of CryptoKeys
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sg/version":
+    post:
+      x-doc:
+        title: Retrieve the StorageGRID server version in NetApp Console local deployment
+        category: StorageGRID
+        filename: post-account-providers-cloudmanager_cbs-api-v1-sg-version.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve the StorageGRID server version
+        ai-gen:
+          keywords: storagegrid,storagegrid version,storage servers,sg version,netapp console
+          lead: Retrieves the version of the StorageGRID servers. Use this to determine the current server version for compatibility and update planning.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sg":
+    get:
+      x-doc:
+        title: Retrieve StorageGRID WebScale servers in NetApp Console local deployment
+        category: StorageGRID
+        filename: get-account-providers-cloudmanager_cbs-api-v1-sg.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve StorageGRID WebScale servers
+    post:
+      x-doc:
+        title: Discover a new StorageGRID WebScale server in NetApp Console local
+          deployment
+        category: StorageGRID
+        filename: post-account-providers-cloudmanager_cbs-api-v1-sg.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Discover a new StorageGRID WebScale server
+        ai-gen:
+          keywords: netapp console,storagegrid server,storagegrid discovery,discover storagegrid,netapp storagegrid
+          lead: Discovers a new StorageGRID server in the NetApp Console. Use this to integrate additional StorageGRID resources into your local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sg/credentials/working-environment/{workingEnvironmentId}":
+    post:
+      x-doc:
+        title: Save StorageGRID credentials in NetApp Console local deployment
+        category: StorageGRID
+        filename: post-account-providers-cloudmanager_cbs-api-v1-sg-credentials-working-environment-.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Save StorageGRID credentials
+        ai-gen:
+          keywords: storagegrid credentials,storagegrid credentials save,storage credentials,storagegrid working environment,netapp storagegrid
+          lead: Creates StorageGRID credentials for a NetApp Console local deployment. Use this to securely store credentials for managing StorageGRID resources within the console.
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/working-environment/{workingEnvironmentId}/volume/{volumeId}/file-explore/start"
+  : post:
+      x-doc:
+        title: Start a file and folder explore operation (v1) in NetApp Console local
+          deployment
+        category: SFR
+        filename: post-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-file-explore-start.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Start a file and folder explore operation (v1)
+        ai-gen:
+          keywords: file explore,start explore,single file restore,active data connector,on-premises ontap
+          lead: Starts a file and folder explore operation while initiating a single file restore operation. Use this to deploy an Active Data Connector container on the Console agent and browse files and folders from backups stored on StorageGRID and ONTAP S3.
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}/file-explore/list"
+  : get:
+      x-doc:
+        title: Retrieve a list of files and folders in NetApp Console local deployment
+        category: SFR
+        filename: get-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-snapshot-file-explore-list.html
+        explorer: false
+        subcategory: 
+        sidebar_title: Retrieve a list of files and folders
+        ai-gen:
+          keywords: volume snapshot,cloudmanager cbs,file restore,file explore,paginated list,file catalog
+          lead: Retrieves a list of files and folders within a specified volume snapshot in a paginated format. Use this to browse and restore files during a file or folder restore operation in a NetApp Console local deployment.
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}/files/status"
+  : get:
+      x-doc:
+        title: Retrieve the file and folder status in NetApp Console local deployment
+        category: SFR
+        filename: get-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-snapshot-files-status.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve the file and folder status
+        ai-gen:
+          keywords: snapshot status,file status,folder status,restore operation,file search,snapshot location
+          lead: Retrieves the file and folder status during a restore operation in a NetApp Console local deployment. Use this to check the status of files and folders when performing a search as part of the restoration process.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/backup/working-environment":
+    get:
+      x-doc:
+        title: Retrieve the details of all systems that are backed up in NetApp
+          Console local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v2-backup-working-environment.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve the details of all systems that are backed up
+        ai-gen:
+          keywords: backup details,backup recovery,working environment,backup policy,metrocluster id,maximum transfer
+          lead: Retrieves the details of all systems that are backed up using the NetApp Backup and Recovery service within an account. Use this to view backup enablement status, catalog enablement status, auto enablement status, maximum transfer status, backup policy details, and remote MetroCluster ID.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/volume/{volumeId}/snapshot":
+    get:
+      x-doc:
+        title: Retrieve a list of snapshots using the volume ID in NetApp Console
+          local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-volume-snapshot.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of snapshots using the volume ID
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/snapshot":
+    get:
+      x-doc:
+        title: Retrieve a list of snapshots using the account ID in NetApp Console
+          local deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-snapshot.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of snapshots using the account ID
+        ai-gen:
+          keywords: snapshot information,snapshot details,netapp console,snapshot creation,snapshot size
+          lead: Retrieves snapshot information for a specified account in a NetApp Console local deployment. Use this to obtain details such as snapshot name, creation time, size, and other relevant attributes for managing your account's snapshots.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/panoramic-protection/working-environment/{workingEnvironmentId}":
+    post:
+      x-doc:
+        title: Activate comprehensive protection in a system (v1) in NetApp Console
+          local deployment
+        category: Panoramic Protection
+        filename: post-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Activate comprehensive protection in a system (v1)
+        ai-gen:
+          keywords: comprehensive protection,backup topology,cluster peering,backup to cloud,object-store bucket,cloudmanager cbs
+          lead: Activates comprehensive protection for a system, ensuring that backup processes are configured correctly based on the chosen topology. Use this endpoint to verify and establish cluster peering and initiate cloud backup by creating necessary object-store buckets.
+    put:
+      x-doc:
+        title: Modify the comprehensive protection configuration in a system (v1)
+          in NetApp Console local deployment
+        category: Panoramic Protection
+        filename: put-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify the comprehensive protection configuration in a system (v1)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/panoramic-protection/working-environment/{workingEnvironmentId}":
+    post:
+      x-doc:
+        title: Activate comprehensive protection in a system (v2) in NetApp Console
+          local deployment
+        category: Panoramic Protection
+        filename: post-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Activate comprehensive protection in a system (v2)
+    put:
+      x-doc:
+        title: Modify the comprehensive protection configuration in a system (v2)
+          in NetApp Console local deployment
+        category: Panoramic Protection
+        filename: put-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify the comprehensive protection configuration in a system (v2)
+        ai-gen:
+          keywords: cloud manager,comprehensive protection,replication,backup topology,cluster peering
+          lead: Modifies the comprehensive protection configuration in a system. Use this to enhance protection capabilities by adding replication or backup functionalities, enabling the creation of complex backup topologies in the cloud.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/panoramic-protection/working-environment/{workingEnvironmentId}/volume":
+    post:
+      x-doc:
+        title: Enable comprehensive panoramic protection for multiple volumes (v1)
+          in NetApp Console local deployment
+        category: Panoramic Protection
+        filename: post-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-volume.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Enable comprehensive panoramic protection for multiple volumes (v1)
+        ai-gen:
+          keywords: panoramic protection,volume replication,cloud backup,cluster peering,snapmirror initialize,storagegrid integration
+          lead: Creates comprehensive panoramic protection for multiple volumes in a NetApp Console local deployment. This process establishes replication and backup relationships across clusters and object stores, ensuring data protection through SnapMirror operations and bucket creation for cloud storage integration.
+    put:
+      x-doc:
+        title: Modify comprehensive protection for multiple volumes (v1) in NetApp
+          Console local deployment
+        category: Panoramic Protection
+        filename: put-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-volume.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify comprehensive protection for multiple volumes (v1)
+        ai-gen:
+          keywords: volumes protection,modify replication,replication policy,cluster peering,backup policy,snapmirror cloud
+          lead: Modifies comprehensive protection for multiple volumes, including replication and backup policies. Use this endpoint to manage replication relationships, create peering connections, and initialize SnapMirror operations for enhanced volume protection.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/snapshot":
+    get:
+      x-doc:
+        title: Retrieve volume snapshot information for a system in NetApp Console local
+          deployment
+        category: Backup
+        filename: get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-snapshot.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve volume snapshot information for a system
+        ai-gen:
+          keywords: snapshot information,volume snapshots,netapp backup,netapp recovery,snapshot creation,size details
+          lead: Retrieves snapshot information for a specified volume backed up in a NetApp Console local deployment. Use this to access details such as snapshot name, creation time, and size, along with object-lock and ransomware scan status.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/replication/working-environment/{workingEnvironmentId}/relationship":
+    patch:
+      x-doc:
+        title: Perform an action on a volume with SnapMirror replication in NetApp
+          Console local deployment
+        category: Replication
+        filename: patch-account-providers-cloudmanager_cbs-api-v1-replication-working-environment-relationship.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Perform an action on a volume with SnapMirror replication
+        ai-gen:
+          keywords: snapmirror relationship,replication action,volume replication,relationship update,snapmirror resync
+          lead: Performs an action on a volume with SnapMirror replication, such as updating, deleting, pausing, or resuming the SnapMirror relationship. Use this endpoint to manage SnapMirror functionality on replicated volumes effectively.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/revert/working-environment/{workingEnvironmentId}/volume/{volumeId}":
+    post:
+      x-doc:
+        title: Revert a snapshot for a volume in NetApp Console local deployment
+        category: Restore
+        filename: post-account-providers-cloudmanager_cbs-api-v1-revert-working-environment-volume-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Revert a snapshot for a volume
+        ai-gen:
+          keywords: revert snapshot,volume restore,working environment,volume family,snapshot restore
+          lead: Reverts a snapshot for a volume, restoring it as the read-write parent volume for the volume family. This operation replaces the current working copy of the volume with the snapshot, resulting in the loss of all changes made since the snapshot was created.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/backup-policy/{policyId}":
+    delete:
+      x-doc:
+        title: Delete a backup policy in NetApp Console local deployment
+        category: System
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Delete a backup policy
+        ai-gen:
+          keywords: backup policy,delete backup,working environment,cloudmanager cbs,system backup
+          lead: Deletes the backup policies associated with a system. Use this to manage and update your backup policy configurations in a NetApp Console local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/byPage/volume":
+    get:
+      x-doc:
+        title: Retrieve a list of volumes from a system in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-bypage-volume.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of volumes from a system
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/snapshot-policies":
+    get:
+      x-doc:
+        title: List the snapshot policies associated with a system in NetApp Console
+          local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policies.html
+        subcategory: 
+        explorer: false
+        sidebar_title: List the snapshot policies associated with a system
+        ai-gen:
+          keywords: snapshot policies,snapshot list,system policies,cluster level policies,policy rules,working environment
+          lead: Retrieves the snapshot policies associated with a system. Use this to review the snapshot policies and their associated rules created at the cluster level for the specified system.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/snapshot-policies/{policyId}":
+    delete:
+      x-doc:
+        title: Delete a snapshot policy using the UUID in NetApp Console local deployment
+        category: System
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policies-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Delete a snapshot policy using the UUID
+        ai-gen:
+          keywords: snapshot policy,delete policy,working environment,cloudmanager cbs,system id
+          lead: Deletes the snapshot policy for the specified system. Use this operation to manage and remove unwanted or obsolete snapshot policies efficiently.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/replication-policy":
+    get:
+      x-doc:
+        title: Retrieve a list of ONTAP replication policies in NetApp Console local
+          deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of ONTAP replication policies
+        ai-gen:
+          keywords: ontap replication,replication policies,snapmirror policies,cluster level replication,policy rules,snapmirror rules
+          lead: Retrieves a list of ONTAP replication policies associated with a system. Use this to view the SnapMirror policies and their associated rules for a specified system.
+    post:
+      x-doc:
+        title: Create a replication policy in a system in NetApp Console local deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Create a replication policy in a system
+        ai-gen:
+          keywords: replication policy,cloud manager,working environment,system replication,transfer schedule,copy snapshots
+          lead: Creates a replication policy in a system. Use this to define how data is replicated within your local deployment in the NetApp Console.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/replication-policy/{policyId}":
+    delete:
+      x-doc:
+        title: Delete a replication policy in NetApp Console local deployment
+        category: System
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Delete a replication policy
+        ai-gen:
+          keywords: snapmirror policy,delete snapmirror,replication policy,cluster level,snapmirror cluster,netapp console
+          lead: Deletes a replication policy in NCL Backup and Recovery. Use this operation to remove SnapMirror policies created at the cluster level for a specific system.
+    patch:
+      x-doc:
+        title: Modify a replication policy in a system in NetApp Console local deployment
+        category: System
+        filename: patch-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify a replication policy in a system
+        ai-gen:
+          keywords: replication policy,modify replication,working environment,cloudmanager cbs,transfer schedule,netapp console
+          lead: Modifies a replication policy in a system. Use this to adjust the replication parameters to meet your data protection requirements.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/relationship":
+    get:
+      x-doc:
+        title: Retrieve a list of ONTAP relationships associated with a system in
+          NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-relationship.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of ONTAP relationships associated with a system
+        ai-gen:
+          keywords: ontap relationships,system id,cloud manager,working environment,volume uuid,netapp console
+          lead: Retrieves a list of ONTAP relationships associated with a system. Use this to specify parameters for filtering the records returned, such as the maximum number of records, the next volume UUID, and the relationship type.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/peercluster":
+    get:
+      x-doc:
+        title: Retrieve a list of ONTAP clusters peered to a system in NetApp Console
+          local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-peercluster.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of ONTAP clusters peered to a system
+        ai-gen:
+          keywords: ontap cluster,peer cluster,working environment,system id,cloudmanager cbs
+          lead: Retrieves a list of ONTAP clusters peered to a specific system. Use this to identify and manage cluster relationships within your local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot":
+    get:
+      x-doc:
+        title: Retrieve a list of snapshot details for a volume in NetApp Console
+          local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of snapshot details for a volume
+        ai-gen:
+          keywords: snapshot details,volume snapshot,system volume,working environment,snapshot list
+          lead: Retrieves a list of snapshot details for a specified volume in a local deployment. Use this to obtain information about snapshots within a particular system for management and analysis purposes.
+    post:
+      x-doc:
+        title: Create a snapshot for a volume in NetApp Console local deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Create a snapshot for a volume
+        ai-gen:
+          keywords: snapshot creation,volume snapshot,cloudmanager snapshot,volume backup,netapp snapshot,working environment
+          lead: Creates a snapshot for a volume in a local deployment. Use this to capture the volume state based on the assigned snapshot policy.
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}"
+  : delete:
+      x-doc:
+        title: Delete a snapshot for a volume in NetApp Console local deployment
+        category: System
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Delete a snapshot for a volume
+        ai-gen:
+          keywords: snapshot delete,volume snapshot,snapshot removal,delete snapshot,netapp snapshot,volume management
+          lead: Deletes a snapshot of a volume. Use this endpoint to remove a specific snapshot from a particular volume within a specified system.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/relationship/{relationshipId}":
+    get:
+      x-doc:
+        title: List the relationship details associated with a volume SnapMirror replication
+          in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-relationship-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: List the relationship details associated with a volume SnapMirror replication
+        ai-gen:
+          keywords: snapmirror replication,relationship details,volume relationship,source details,destination details,policy details
+          lead: Retrieves the relationship details associated with a volume SnapMirror replication relationship. Use this to access comprehensive information about the source, destination, policy, status, health, transfer type, and relationship status.
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot-policy"
+  : put:
+      x-doc:
+        title: Modify a snapshot policy in NetApp Console local deployment
+        category: System
+        filename: put-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot-policy.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify a snapshot policy
+        ai-gen:
+          keywords: snapshot policy,volume snapshot,snapmirror relationship,modify snapshot,working environment,cloudmanager cbs
+          lead: Modifies a snapshot policy to align with the volume snapshot policy based on the SnapMirror relationship associated with a volume in a system. Use this to ensure that snapshot policies are consistent with the configured SnapMirror relationships.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/schedules":
+    get:
+      x-doc:
+        title: Retrieve a list of schedules in a system in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-schedules.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of schedules in a system
+        ai-gen:
+          keywords: schedules retrieval,working environment,system schedules,netapp console,cloud manager
+          lead: Retrieves a list of schedules in a system. Use this to view the available schedules configured for backup and recovery tasks.
+    post:
+      x-doc:
+        title: Create a new cron schedule in a system in NetApp Console local deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v1-working-environment-schedules.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Create a new cron schedule in a system
+        ai-gen:
+          keywords: cron schedule,netapp console,cloudmanager cbs,working environment,account id,schedule creation
+          lead: Creates a new cron schedule in a system. Use this to automate recurring tasks or processes within your NetApp Console local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/snapshot-policy":
+    post:
+      x-doc:
+        title: Create a snapshot policy in NetApp Console local deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policy.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Create a snapshot policy
+        ai-gen:
+          keywords: snapshot policy,snapshot schedule,cloudmanager cbs,snapmirror labels,working environment,system id
+          lead: Creates a snapshot policy with a specified schedule, count, and SnapMirror labels in a system. Use this to manage your backup and recovery operations efficiently.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/snapshot-policy/{policyId}":
+    patch:
+      x-doc:
+        title: Modify the snapshot policy in a system in NetApp Console local deployment
+        category: System
+        filename: patch-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policy-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify the snapshot policy in a system
+        ai-gen:
+          keywords: snapshot policy,modify snapshot,snapmirror label,schedule management,working environment,cloud manager
+          lead: Modifies the snapshot policy in a system, allowing you to adjust existing schedules' SnapMirror label and count, as well as add or remove schedules.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/discover/volumes":
+    post:
+      x-doc:
+        title: Discover all volumes for a list of systems in NetApp Console local
+          deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v1-working-environment-discover-volumes.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Discover all volumes for a list of systems
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/working-environment/discover/volumes":
+    post:
+      x-doc:
+        title: Discover all volumes with relationships for a list of systems in NetApp
+          Console local deployment
+        category: System
+        filename: post-account-providers-cloudmanager_cbs-api-v2-working-environment-discover-volumes.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Discover all volumes with relationships for a list of systems
+        ai-gen:
+          keywords: cloud volumes,volume discovery,working environment,system relationships,cloud manager
+          lead: Discovers all volumes with relationships for a list of systems. Use this to identify and manage volume dependencies in a local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/aws/awsAccountId/{awsAccountId}/buckets":
+    get:
+      x-doc:
+        title: Retrieve a list of AWS S3 buckets from a region in NetApp Console local
+          deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-aws-awsaccountid-buckets.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of AWS S3 buckets from a region
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/aws/awsAccountId/{awsAccountId}/buckets/{bucketName}":
+    get:
+      x-doc:
+        title: Retrieve an AWS S3 bucket from a region in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-aws-awsaccountid-buckets-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve an AWS S3 bucket from a region
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/azure/subscription/{subscriptionId}/resourceGroup/{resourceGroup}/storageAccounts"
+  : get:
+      x-doc:
+        title: Retrieve a list of Azure storage accounts for a subscription ID in
+          NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-azure-subscription-resourcegroup-storageaccounts.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of Azure storage accounts for a subscription ID
+  ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/azure/subscription/{subscriptionId}/resourceGroup/{resourceGroup}/storageAccounts/{storageAccountName}"
+  : get:
+      x-doc:
+        title: Retrieve a specific Azure storage account for a subscription ID in
+          NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-azure-subscription-resourcegroup-storageaccounts-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a specific Azure storage account for a subscription ID
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/gcp/project/{projectId}/buckets":
+    get:
+      x-doc:
+        title: Retrieve a list of Google Cloud buckets in a region in NetApp Console
+          local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-gcp-project-buckets.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of Google Cloud buckets in a region
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/gcp/project/{projectId}/buckets/{bucketName}":
+    get:
+      x-doc:
+        title: Retrieve a Google Cloud bucket in a region in NetApp Console local
+          deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v1-gcp-project-buckets-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a Google Cloud bucket in a region
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/gcp/credentials":
+    get:
+      x-doc:
+        title: List Google Cloud credentials in NetApp Console local deployment
+        category: Cloud
+        filename: get-account-providers-cloudmanager_cbs-api-v2-gcp-credentials.html
+        subcategory: 
+        explorer: false
+        sidebar_title: List Google Cloud credentials
+    post:
+      x-doc:
+        title: Register Google Cloud credentials in NetApp Console local deployment
+        category: Cloud
+        filename: post-account-providers-cloudmanager_cbs-api-v2-gcp-credentials.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Register Google Cloud credentials
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/gcp/credentials/{credentialsId}":
+    put:
+      x-doc:
+        title: Update Google Cloud credentials in NetApp Console local deployment
+        category: Cloud
+        filename: put-account-providers-cloudmanager_cbs-api-v2-gcp-credentials-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Update Google Cloud credentials
+    delete:
+      x-doc:
+        title: Delete Google Cloud credentials in NetApp Console local deployment
+        category: Cloud
+        filename: delete-account-providers-cloudmanager_cbs-api-v2-gcp-credentials-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Delete Google Cloud credentials
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/iamra/config-status":
+    get:
+      x-doc:
+        title: Retrieve IAMRA enabled status in NetApp Console local deployment
+        category: iamra
+        filename: get-account-providers-cloudmanager_cbs-api-v1-iamra-config-status.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve IAMRA enabled status
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/iamra/config-data":
+    get:
+      x-doc:
+        title: Retrieve IAMRA data status in NetApp Console local deployment
+        category: iamra
+        filename: get-account-providers-cloudmanager_cbs-api-v1-iamra-config-data.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve IAMRA data status
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/iamra/security-data":
+    get:
+      x-doc:
+        title: Retrieve IAMRA security data in NetApp Console local deployment
+        category: iamra
+        filename: get-account-providers-cloudmanager_cbs-api-v1-iamra-security-data.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve IAMRA security data
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/feature-flags":
+    get:
+      x-doc:
+        title: Retrieve a list of features which are enabled or disabled for the account
+          in NetApp Console local deployment
+        category: Features
+        filename: get-account-providers-cloudmanager_cbs-api-v1-feature-flags.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of features which are enabled or disabled for the account
+        ai-gen:
+          keywords: feature flags,cloudmanager cbs,enabled features,disabled features,account features,feature list
+          lead: Retrieves a list of features that are enabled or disabled for the account in a NetApp Console local deployment. Use this to assess the current feature configuration for your account.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/catalog/re-index":
+    post:
+      x-doc:
+        title: Re-index the catalog for all systems in an account in NetApp
+          Console local deployment
+        category: Catalog
+        filename: post-account-providers-cloudmanager_cbs-api-v2-catalog-re-index.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Re-index the catalog for all systems in an account
+        ai-gen:
+          keywords: re-index,catalog,cloudmanager,netapp console,cloud systems
+          lead: Re-indexes the catalog for all systems in an account in a local deployment of NetApp Console. Use this to ensure that the catalog reflects the latest system information and data.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/search/job":
+    get:
+      x-doc:
+        title: Search for a specific file (on premises) in NetApp Console local deployment
+        category: Catalog
+        filename: get-account-providers-cloudmanager_cbs-api-v1-catalog-search-job.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Search for a specific file (on premises)
+        ai-gen:
+          keywords: backup search,file search,volume search,netapp backup,netapp recovery,file extensions,creation date range
+          lead: Searches for a specific file from the backups taken by the Backup and Recovery service across on-premises volumes and systems. Use this to narrow down your search based on criteria like system, file extensions, size ranges, creation date, and backup location.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/license/working-environment/{workingEnvironmentId}/validity":
+    get:
+      x-doc:
+        title: Verify the valid licenses in a system in NetApp Console local deployment
+        category: License
+        filename: get-account-providers-cloudmanager_cbs-api-v1-license-working-environment-validity.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Verify the valid licenses in a system
+        ai-gen:
+          keywords: validity check,marketplace subscription,backup license,snapmirror license,working environment,cloud manager
+          lead: Verifies the valid licenses in a system, ensuring there is a valid marketplace subscription, backup license, and SnapMirror license. Use this to confirm the licensing requirements for your NetApp Console deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sg/buckets":
+    post:
+      x-doc:
+        title: Retrieve a list of StorageGRID buckets in NetApp Console local deployment
+        category: StorageGRID
+        filename: post-account-providers-cloudmanager_cbs-api-v1-sg-buckets.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a list of StorageGRID buckets
+        ai-gen:
+          keywords: storagegrid,buckets,cloudmanager,storagegrid server,storage bucket
+          lead: Retrieves a list of StorageGRID buckets in a NetApp Console local deployment. Use this to view the available buckets from the StorageGRID server.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/sg/buckets/{bucketName}":
+    post:
+      x-doc:
+        title: Retrieve details of a bucket from the StorageGRID server in NetApp
+          Console local deployment
+        category: StorageGRID
+        filename: post-account-providers-cloudmanager_cbs-api-v1-sg-buckets-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve details of a bucket from the StorageGRID server
+        ai-gen:
+          keywords: storagegrid,cloud bucket,storage details,bucket details,storagegrid server,netapp storage
+          lead: Retrieves details of a specific bucket from the StorageGRID server. Use this to examine the configuration and status of the bucket in your local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/sg":
+    get:
+      x-doc:
+        title: List StorageGRID servers in NetApp Console local deployment
+        category: StorageGRID
+        filename: get-account-providers-cloudmanager_cbs-api-v2-sg.html
+        subcategory: 
+        explorer: false
+        sidebar_title: List StorageGRID servers
+        ai-gen:
+          keywords: storagegrid servers,netapp console,cloudmanager cbs,storagegrid list,netapp storagegrid
+          lead: Retrieves a list of StorageGRID servers in the NetApp Console local deployment. Use this to view the available servers configured in your deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/sg/credentials":
+    post:
+      x-doc:
+        title: Register new StorageGRID credentials in NetApp Console local deployment
+        category: StorageGRID
+        filename: post-account-providers-cloudmanager_cbs-api-v2-sg-credentials.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Register new StorageGRID credentials
+        ai-gen:
+          keywords: storagegrid,netapp console,register credentials,storage server,cloudmanager cbs
+          lead: Creates new StorageGRID credentials in the NetApp Console for use in local deployments. Use this endpoint to register credentials needed for accessing StorageGRID services.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/sg/credentials/{storageServerName}":
+    put:
+      x-doc:
+        title: Update StorageGRID credentials in NetApp Console local deployment
+        category: StorageGRID
+        filename: put-account-providers-cloudmanager_cbs-api-v2-sg-credentials-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Update StorageGRID credentials
+        ai-gen:
+          keywords: storagegrid credentials,update credentials,netapp console,storagegrid server,cloudmanager providers
+          lead: Updates StorageGRID credentials in the NetApp Console. Use this to manage access and authentication for StorageGRID within your local deployment.
+    delete:
+      x-doc:
+        title: Delete StorageGRID credentials in NetApp Console local deployment
+        category: StorageGRID
+        filename: delete-account-providers-cloudmanager_cbs-api-v2-sg-credentials-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Delete StorageGRID credentials
+        ai-gen:
+          keywords: netapp console,storagegrid credentials,delete credentials,storagegrid server,netapp delete
+          lead: Deletes StorageGRID credentials in a NetApp Console local deployment. Use this endpoint to manage and secure the access credentials for your StorageGRID integrations.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/report":
+    post:
+      x-doc:
+        title: Generate an inventory report in NetApp Console local deployment
+        category: Report
+        filename: post-account-providers-cloudmanager_cbs-api-v1-report.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Generate an inventory report
+        ai-gen:
+          keywords: inventory report,account report,storage vms,backup actions,protection type,return snapshots
+          lead: Generates an inventory report for the specified resources. You can create a report for the entire account, specific systems, or storage VMs under a system.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/report/job/{jobId}":
+    get:
+      x-doc:
+        title: Retrieve inventory report data in NetApp Console local deployment
+        category: Report
+        filename: get-account-providers-cloudmanager_cbs-api-v1-report-job-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve inventory report data
+        ai-gen:
+          keywords: inventory report,inventory data,netapp console,cloud manager,job report,account system
+          lead: Retrieves the inventory report data generated by the Inventory Report POST API. Use this to download the report data based on the specified scope during deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/report/snapshot/job/{jobId}":
+    get:
+      x-doc:
+        title: Retrieve the local snapshots report in NetApp Console local deployment
+        category: Report
+        filename: get-account-providers-cloudmanager_cbs-api-v1-report-snapshot-job-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve the local snapshots report
+        ai-gen:
+          keywords: local snapshots,local snapshot report,replication inventory,cloudmanager cbs,snapshot job
+          lead: Retrieves the local snapshots report data generated by the Local Snapshot Inventory Report POST API. Use this to download the snapshot report data based on the specified scope during the deployment of the Replication Inventory Report POST API.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/report/replication/job/{jobId}":
+    get:
+      x-doc:
+        title: Retrieve replication report data in NetApp Console local deployment
+        category: Report
+        filename: get-account-providers-cloudmanager_cbs-api-v1-report-replication-job-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve replication report data
+        ai-gen:
+          keywords: replication report,replication job,cloud manager,replication data,replication inventory,report download
+          lead: Retrieves replication report data generated by the Replication Inventory Report POST API. Use this to download the data based on the specified scope during the deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/internal/working-environment/{workingEnvironmentId}/volume/{volumeId}":
+    patch:
+      x-doc:
+        title: Modify the charging flag for volumes in NetApp Console local deployment
+        category: Volumes
+        filename: patch-account-providers-cloudmanager_cbs-api-internal-working-environment-volume-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify the charging flag for volumes
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/migration/validate":
+    post:
+      x-doc:
+        title: Validate migration operations in NetApp Console local deployment
+        category: Migration
+        filename: post-account-providers-cloudmanager_cbs-api-v1-migration-validate.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Validate migration operations
+        ai-gen:
+          keywords: migration validate,backup migration,ontap cluster,source ontap,target ontap,cloudmanager cbs
+          lead: Validates the migration of backups from the source ONTAP cluster to the target ONTAP cluster. Use this to ensure backup integrity and compatibility during migration processes.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/migration":
+    post:
+      x-doc:
+        title: Trigger backup migration in NetApp Console local deployment
+        category: Migration
+        filename: post-account-providers-cloudmanager_cbs-api-v1-migration.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Trigger backup migration
+        ai-gen:
+          keywords: migration trigger,backup migration,ontap cluster,source cluster,target cluster
+          lead: Triggers the migration of backups from the source ONTAP cluster to the target ONTAP cluster. Use this to efficiently manage and relocate your backup data between clusters.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/object-storage":
+    post:
+      x-doc:
+        title: Create a bucket for a cloud provider in NetApp Console local deployment
+        category: Object storage
+        filename: post-account-providers-cloudmanager_cbs-api-v1-object-storage.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Create a bucket for a cloud provider
+        ai-gen:
+          keywords: cloud provider,bucket creation,object storage,cloud manager,create bucket,object lock
+          lead: Creates a bucket for a specified cloud provider in a local deployment. Use this to manage storage resources within your NetApp Console environment.
+    put:
+      x-doc:
+        title: Modify bucket properties for a cloud provider in NetApp Console local
+          deployment
+        category: Object storage
+        filename: put-account-providers-cloudmanager_cbs-api-v1-object-storage.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify bucket properties for a cloud provider
+        ai-gen:
+          keywords: bucket properties,bucket modify,cloudmanager cbs,object storage,storage provider,modify bucket
+          lead: Modifies the bucket properties for the specified cloud provider. Use this to adjust settings for buckets in your NetApp Console local deployment environment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/object-storage/{provider}":
+    get:
+      x-doc:
+        title: Retrieve buckets for a cloud provider in NetApp Console local deployment
+        category: Object storage
+        filename: get-account-providers-cloudmanager_cbs-api-v1-object-storage-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve buckets for a cloud provider
+        ai-gen:
+          keywords: buckets,cloud provider,object storage,cloud buckets,retrieve buckets
+          lead: Retrieves buckets for a cloud provider in a NetApp Console local deployment. Use this to view the available storage options for the specified cloud provider.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/object-storage/{provider}/{objectStoreName}":
+    get:
+      x-doc:
+        title: Retrieve a bucket for a cloud provider in NetApp Console local deployment
+        category: Object storage
+        filename: get-account-providers-cloudmanager_cbs-api-v1-object-storage-provider.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve a bucket for a cloud provider
+        ai-gen:
+          keywords: cloud provider,bucket retrieval,object storage,bucket name,cloud bucket
+          lead: Retrieves a specific bucket for the specified cloud provider. Use this to access bucket details within your NetApp Console local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v3/credentials":
+    post:
+      x-doc:
+        title: Register credentials for a cloud provider in NetApp Console local deployment
+          (v3)
+        category: Credentials
+        filename: post-account-providers-cloudmanager_cbs-api-v3-credentials.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Register credentials for a cloud provider (v3)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v3/credentials/{credentialUuid}":
+    delete:
+      x-doc:
+        title: Delete credentials for a cloud provider in NetApp Console local
+          deployment (v3)
+        category: Credentials
+        filename: delete-account-providers-cloudmanager_cbs-api-v3-credentials-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Delete credentials for a cloud provider
+    put:
+      x-doc:
+        title: Update a credential UUID in NetApp Console local deployment (v3)
+        category: Credentials
+        filename: put-account-providers-cloudmanager_cbs-api-v3-credentials-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Update a credential UUID (v3)
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/configurations":
+    put:
+      x-doc:
+        title: Modify the configuration in NetApp Console local deployment
+        category: Configuration
+        filename: put-account-providers-cloudmanager_cbs-api-v1-configurations.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify the configuration
+        ai-gen:
+          keywords: cloudmanager configuration,cloudmanager modify,configuration update,cloudmanager settings,modify configuration
+          lead: Modifies the configuration in a NetApp Console local deployment. Use this to update existing settings for optimized management of your deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/configurations/{key}":
+    get:
+      x-doc:
+        title: Retrieve the configuration value for the specified key in NetApp Console
+          local deployment
+        category: Configuration
+        filename: get-account-providers-cloudmanager_cbs-api-v1-configurations-.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Retrieve the configuration value for the specified key
+        ai-gen:
+          keywords: configuration value,retrieve configuration,cloudmanager cbs,configuration key,account id,agent id
+          lead: Retrieves the configuration value for the specified key. Use this to access specific configuration details in a NetApp Console local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/panoramic-protection/working-environment/{workingEnvironmentId}/volume":
+    post:
+      x-doc:
+        title: Enable comprehensive panoramic protection for multiple volumes in NetApp
+          Console local deployment (v2)
+        category: Panoramic Protection
+        filename: post-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-volume.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Enable comprehensive panoramic protection for multiple volumes (v2)
+        ai-gen:
+          keywords: panoramic protection,cluster peering,snapmirror relationship,backup to cloud,storagegrid replication,volume protection
+          lead: Creates comprehensive panoramic protection for multiple volumes by establishing replication and backup relationships. Use this endpoint to set up replication to a secondary cluster and back up to a cloud or StorageGRID object store, ensuring data redundancy and availability.
+    put:
+      x-doc:
+        title: Modify panoramic protection settings for multiple volumes in NetApp
+          Console local deployment (v2)
+        category: Panoramic Protection
+        filename: put-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-volume.html
+        subcategory: 
+        explorer: false
+        sidebar_title: Modify panoramic protection settings for multiple volumes (v2)
+        ai-gen:
+          keywords: panoramic protection,volume modification,backup settings,replication settings,snapshot policies,auto-backup
+          lead: Modifies the panoramic protection settings for multiple volumes. Use this to change backup and replication settings, such as enabling or disabling auto-backup, adjusting transfer rates, and modifying snapshot policies for existing volumes.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/nfs-data-lifs":
+    get:
+      x-doc:
+        title: Retrieve storage VM NFS data LIF addresses for a system in NetApp Console local deployment
+        category: System
+        filename: get-account-providers-cloudmanager_cbs-api-v1-working-environment-nfs-data-lifs.html
+        sidebar_title: Retrieve storage VM NFS data LIF addresses for a system
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: nfs data lifs,storage vm,cloudmanager cbs,working environment,storage vm addresses
+          lead: Retrieves the NFS data LIF addresses of a storage VM in a system. Use this to view the network interfaces available for NFS data access within a local NetApp Console deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/forget-working-environment":
+    delete:
+      x-doc:
+        title: Unregister a system and retain its backups in NetApp Console local deployment
+        category: Backup
+        filename: delete-account-providers-cloudmanager_cbs-api-v1-working-environment-forget-working-environment.html
+        sidebar_title: Unregister a system and retain its backups
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: unregister system,backup recovery,stop backups,delete backup relationships,remove configuration,retain backups
+          lead: Deletes a system from Backup and Recovery while retaining its existing backups in object storage. Use this to stop future backups while preserving previous backup configurations for potential restoration needs.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/catalog/setup-status":
+    get:
+      x-doc:
+        title: Return the catalog setup status of an account in NetApp Console local deployment
+        category: Catalog
+        filename: get-account-providers-cloudmanager_cbs-api-v2-catalog-setup-status.html
+        sidebar_title: Return the catalog setup status of an account
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: catalog setup,catalog status,nfs volume,mount state,volume selection
+          lead: Retrieves the catalog setup status of an account. Use this to determine if a catalog is set up and assess the state of its mount in a NetApp Console local deployment.
+  "/account/{accountId}/providers/cloudmanager_cbs/api/v2/catalog/unmount":
+    delete:
+      x-doc:
+        title: Unmount the catalog volume in NetApp Console local deployment
+        category: Catalog
+        filename: delete-account-providers-cloudmanager_cbs-api-v2-catalog-unmount.html
+        sidebar_title: Unmount the catalog volume
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: catalog unmount,volume unmount,nfs unmount,indexing off,ontap unmount
+          lead: Unmounts the catalog volume in a local deployment. Indexing is turned off for all systems in the account, and the NFS mount is removed.
+categories:
+- id: sfr
+  title: Single file restore endpoints in the NetApp Backup and Recovery REST API
+  permalink: sfr_overview.html
+- id: backup
+  title: Backup endpoints in the NetApp Backup and Recovery REST API
+  permalink: backup_overview.html
+- id: restore
+  title: Restore endpoints in the NetApp Backup and Recovery REST API
+  permalink: restore_overview.html
+- id: system
+  title: System endpoints in the NetApp Backup and Recovery REST API
+  permalink: system_overview.html
+- id: cloud
+  title: Cloud endpoints in the NetApp Backup and Recovery REST API
+  permalink: cloud_overview.html
+- id: job
+  title: Job endpoints in the NetApp Backup and Recovery REST API
+  permalink: job_overview.html
+- id: catalog
+  title: Catalog endpoints in the NetApp Backup and Recovery REST API
+  permalink: catalog_overview.html
+- id: license
+  title: License endpoints in the NetApp Backup and Recovery REST API
+  permalink: license_overview.html
+- id: ransomware scan
+  title: Ransomware scan endpoints in the NetApp Backup and Recovery REST API
+  permalink: ransomware_scan_overview.html
+- id: panoramic protection
+  title: Panoramic protection endpoints in the NetApp Backup and Recovery REST API
+  permalink: panoramic_protection_overview.html
+- id: replication
+  title: Replication endpoints in the NetApp Backup and Recovery REST API
+  permalink: replication_overview.html
+- id: report
+  title: Report endpoints in the NetApp Backup and Recovery REST API
+  permalink: report_overview.html
+- id: storagegrid
+  title: StorageGRID endpoints in the NetApp Backup and Recovery REST API
+  permalink: storagegrid_overview.html

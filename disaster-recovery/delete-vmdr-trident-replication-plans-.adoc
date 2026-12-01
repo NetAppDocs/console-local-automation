@@ -1,0 +1,169 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/delete-vmdr-trident-replication-plans-.html'
+keywords: 'trident replication,replication plan,delete replication,disaster recovery,appmirror cleanup,snapshot cleanup'
+summary: 'Delete a Trident replication plan in NetApp Console local deployment'
+---
+
+= Delete a Trident replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes the specified Trident replication plan, with optional query flags to request on-cluster cleanup of AppMirrors, schedules, snapshots, or AppVaults.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/vmdr/trident/replication-plans/{rp_id}`#
+
+== Usage notes
+
+Optional query flags request on-cluster cleanup of AppMirrors, schedules, snapshots, or AppVaults. Required roles: Disaster Recovery Admin.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|rp_id
+|string
+|path
+|True
+a|Trident replication plan UUID.
+
+* format: uuid
+
+
+|cleanup_crs
+|boolean
+|query
+|False
+a|Legacy aggregate: When set to true, enables all cleanup_* teardown behaviors.
+
+
+|cleanup_appmirror
+|boolean
+|query
+|False
+a|When true, also deletes the plan's AppMirror relationships from the cluster. Defaults to false.
+
+
+|cleanup_schedule
+|boolean
+|query
+|False
+a|When true, also deletes the plan's snapshot schedules from the cluster. Defaults to false.
+
+
+|cleanup_snapshots
+|boolean
+|query
+|False
+a|When true, also deletes the plan's snapshots from the cluster. Defaults to false.
+
+
+|cleanup_appvault
+|boolean
+|query
+|False
+a|When true, also deletes the plan's AppVaults from the cluster. AppVaults that other replication plans still use are kept. Defaults to false.
+
+|===
+
+== Response
+
+```
+Status: 204, Deleted
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

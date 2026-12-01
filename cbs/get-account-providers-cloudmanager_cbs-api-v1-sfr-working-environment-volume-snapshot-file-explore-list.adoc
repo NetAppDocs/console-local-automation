@@ -1,0 +1,340 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-snapshot-file-explore-list.html'
+keywords: 'volume snapshot,cloudmanager cbs,file restore,file explore,paginated list,file catalog'
+summary: 'Retrieve a list of files and folders in NetApp Console local deployment'
+---
+
+= Retrieve a list of files and folders in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of files and folders within a specified volume snapshot in a paginated format. Use this to browse and restore files during a file or folder restore operation in a NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}/file-explore/list`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves a list of files and folders within a specified volume snapshot in a paginated format during a file or folder restore operation (V2 version of the file-explore/list API). You can pass the number of pages and limit of the number of files that the API endpoint should retrieve while fetching the details in a paginated format. The volume snapshot is mounted under the `/opt/application/netapp` folder of the Console agent instance to create a file catalog for the "Browse and Restore" option.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|snapshotLocation
+|string
+|query
+|False
+a|Location of the snapshot
+
+
+|fileType
+|string
+|query
+|False
+a|Type of the file
+
+
+|sortBy
+|string
+|query
+|False
+a|Column name used for sorting
+
+
+|orderBy
+|string
+|query
+|False
+a|Order of the results, either ASCENDING or DESCENDING
+
+
+|name
+|string
+|query
+|False
+a|Name of the file or directory
+
+
+|path
+|string
+|query
+|False
+a|Path of files to browse
+
+
+|page
+|number
+|query
+|False
+a|Number of the page
+
+
+|limit
+|number
+|query
+|False
+a|Limit of files
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|volumeId
+|string
+|path
+|True
+a|File system or volume ID
+
+
+|snapshotId
+|string
+|path
+|True
+a|Snapshot ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|pageConfig
+|link:#pageConfig[pageConfig]
+|False
+a|Pagination details
+
+
+|context
+|array[link:#context[context]]
+|False
+a|Files and folders
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "context": [
+    {
+      "inode": "string",
+      "name": "string",
+      "path": "string",
+      "type": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#next]
+[.api-collapsible-fifth-title]
+next
+
+Details to get the next page
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|page
+|number
+|False
+a|Next page number
+
+
+|limit
+|number
+|False
+a|Limit of files
+
+
+|===
+
+
+[#previous]
+[.api-collapsible-fifth-title]
+previous
+
+Details to get the previous page
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|page
+|number
+|False
+a|Previous page number
+
+
+|limit
+|number
+|False
+a|Limit of files
+
+
+|===
+
+
+[#pageConfig]
+[.api-collapsible-fifth-title]
+pageConfig
+
+Pagination details
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#next[next]
+|False
+a|Details to get the next page
+
+
+|previous
+|link:#previous[previous]
+|False
+a|Details to get the previous page
+
+
+|startIndex
+|number
+|False
+a|Starting index of file list
+
+
+|endIndex
+|number
+|False
+a|Ending index of file list
+
+
+|===
+
+
+[#context]
+[.api-collapsible-fifth-title]
+context
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|inode
+|string
+|False
+a|Inode number of the file or folder
+
+
+|name
+|string
+|False
+a|Name of the file or folder
+
+
+|path
+|string
+|False
+a|Path of the file or folder
+
+
+|type
+|string
+|False
+a|Type of the file or folder
+
+
+|size
+|number
+|False
+a|Size of the file or folder
+
+
+|mtime
+|number
+|False
+a|Last modification time of the file or folder
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

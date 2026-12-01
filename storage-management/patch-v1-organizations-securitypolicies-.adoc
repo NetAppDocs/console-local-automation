@@ -124,7 +124,7 @@ Defined values are:
 ====
 [source,json,subs=+macros]
 {
-  "description": "Updated security policy for production workloads",
+  "description": "Updated security policy for production workloads.",
   "encryptionType": "ENABLED",
   "fips": "OFF",
   "name": "Updated High Security Policy",

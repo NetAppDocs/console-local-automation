@@ -1,0 +1,128 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/put-account-providers-cloudmanager_cbs-api-v1-configurations.html'
+keywords: 'cloudmanager configuration,cloudmanager modify,configuration update,cloudmanager settings,modify configuration'
+summary: 'Modify the configuration in NetApp Console local deployment'
+---
+
+= Modify the configuration in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Modifies the configuration in a NetApp Console local deployment. Use this to update existing settings for optimized management of your deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/configurations`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|authorization
+|string
+|header
+|True
+a|Authorization token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Agent ID
+
+
+|accountId
+|string
+|path
+|True
+a|
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|key
+|string
+|True
+a|Configuration key
+
+
+|value
+|
+|True
+a|Configuration value
+
+
+|===
+
+
+== Response
+
+```
+Status: 200, Default Response
+```
+
+== Error
+
+```
+Status: 500, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|statusCode
+|number
+|False
+a|HTTP status code
+
+
+|error
+|string
+|False
+a|Error type
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": "string",
+  "message": "string"
+}
+====
+

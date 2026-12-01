@@ -1,0 +1,300 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-catalog-snapshots.html'
+keywords: 'cloud snapshots,volume snapshots,local snapshots,catalog index,resource name,working environment'
+summary: 'Retrieve snapshots in NetApp Console local deployment'
+---
+
+= Retrieve snapshots in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of local and cloud snapshots related to a particular volume. Use this to access the catalog index and view snapshot details for backup or recovery workflows.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/snapshots`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves a list of local and cloud snapshots related to a particular volume by using the catalog index query.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|resourceName
+|string
+|True
+a|Name of the file or folder
+
+
+|workingEnvironmentId
+|string
+|True
+a|ID of the system
+
+
+|volumeId
+|string
+|True
+a|ID of the volume
+
+
+|resourceType
+|string
+|True
+a|Type of the item, file or folder
+
+
+|inode
+|string
+|False
+a|Inode number of the file or folder
+
+
+|mtime
+|number
+|False
+a|Last modification time of the file or folder
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "resourceName": "string",
+  "workingEnvironmentId": "string",
+  "volumeId": "string",
+  "resourceType": "string",
+  "inode": "string"
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|results
+|link:#results[results]
+|False
+a|Snapshot details of the item
+
+
+|endOfResults
+|boolean
+|False
+a|Whether all results have been returned
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "results": {
+    "workingEnvironmentId": "string",
+    "workingEnvironmentName": "string",
+    "volumeName": "string",
+    "volumeId": "string",
+    "snapshots": [
+      {
+        "snapshotId": "string",
+        "snapshotName": "string",
+        "location": "string",
+        "ransomware-scan-status-failure": "string",
+        "object-lock": "string",
+        "ransomware-scan-status": "string"
+      }
+    ]
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#snapshots]
+[.api-collapsible-fifth-title]
+snapshots
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|snapshotId
+|string
+|False
+a|ID of the snapshot
+
+
+|snapshotName
+|string
+|False
+a|Name of the snapshot
+
+
+|snapshotSize
+|number
+|False
+a|Size of the snapshot
+
+
+|snapshotCreationTime
+|number
+|False
+a|Creation time of the snapshot
+
+
+|location
+|string
+|False
+a|Where the snapshot is stored, locally or in the object store
+
+
+|last-ransomware-scan
+|number
+|False
+a|Time of the last ransomware scan of the snapshot
+
+
+|ransomware-scan-status-failure
+|string
+|False
+a|Reason the last ransomware scan of the snapshot failed
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the snapshot
+
+
+|ransomware-scan-status
+|string
+|False
+a|Result of the last ransomware scan of the snapshot
+
+
+|===
+
+
+[#results]
+[.api-collapsible-fifth-title]
+results
+
+Snapshot details of the item
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|workingEnvironmentId
+|string
+|False
+a|ID of the system
+
+
+|workingEnvironmentName
+|string
+|False
+a|Name of the system
+
+
+|volumeName
+|string
+|False
+a|Name of the volume
+
+
+|volumeId
+|string
+|False
+a|ID of the volume
+
+
+|snapshots
+|array[link:#snapshots[snapshots]]
+|False
+a|Snapshots that contain the item
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

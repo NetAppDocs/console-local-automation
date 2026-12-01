@@ -1,0 +1,135 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-ip-space.html'
+keywords: 'ipspaces retrieval,ipspaces list,ip space lookup,netapp ontap ipspaces,working environment ipspaces'
+summary: 'Retrieve IP spaces in NetApp Console local deployment'
+---
+
+= Retrieve IP spaces in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of IPspaces within a specified system. Use this to identify the network configurations available in your deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/ip-space`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|ip-space
+|array[link:#ip-space[ip-space]]
+|False
+a|IPspaces of the system
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "ip-space": [
+    {
+      "id": "string",
+      "name": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#ip-space]
+[.api-collapsible-fifth-title]
+ip-space
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the IPspace
+
+
+|name
+|string
+|False
+a|Name of the IPspace
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,408 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v2-restore.html'
+keywords: 'volume restore,file restore,cloudmanager restore,dataprotection restriction,snaplock restriction,ransomware scan'
+summary: 'Perform a volume and file-level restore (v2) in NetApp Console local deployment'
+---
+
+= Perform a volume and file-level restore (v2) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Performs a volume and file-level restore to recover data from a backup. Use this to validate the existence of a volume backup and ensure compatibility between source and target environments before initiating a restore.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/restore`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Performs a volume and file level restore (V2 version) operation. This API validates whether a backup of a volume exists. The restore operation is not supported on data protection volumes, on a target volume with a different language code than the source volume, and for volumes with size less than 1GB. The restore operation is not allowed on a volume enabled with a SnapLock license (WORM license). It checks whether the source and target cloud provider matches. It also verifies whether the backup and restore operation is supported in the system.
+
+If DataLock and ransomware protection is enabled on a system, ransomware scan is performed on the specified cloud backup that relates to a particular volume when it is chosen to be restored. To skip the scan, set the "skip-ransomware-check" parameter to "true".
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|restore
+|link:#restore[restore]
+|True
+a|Details of the restore
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "restore": {
+    "type": "string",
+    "restore-source": "string",
+    "source": {
+      "working-environment-id": "string",
+      "working-environment-name": "string",
+      "bucket": "string",
+      "volume-name": "string",
+      "volume-id": "string",
+      "snapshot": "string"
+    },
+    "target": {
+      "working-environment-id": "string",
+      "working-environment-name": "string",
+      "svm": "string",
+      "aggregate": "string",
+      "volume-name": "string",
+      "path": "string"
+    },
+    "file": [
+      {
+        "inode": 0,
+        "path": "string",
+        "destinationName": "string",
+        "type": "string",
+        "size": 0,
+        "mtime": 0
+      }
+    ],
+    "name-prefix": "string",
+    "name-suffix": "string"
+  }
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#source]
+[.api-collapsible-fifth-title]
+source
+
+Source of the restore
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|True
+a|ID of the system that the backup belongs to
+
+
+|working-environment-name
+|string
+|True
+a|Name of the system that the backup belongs to
+
+
+|bucket
+|string
+|True
+a|Bucket that holds the backup
+
+
+|volume-name
+|string
+|True
+a|Name of the backed-up volume
+
+
+|volume-id
+|string
+|True
+a|ID of the backed-up volume
+
+
+|snapshot
+|string
+|True
+a|Name of the backup to restore from
+
+
+|===
+
+
+[#target]
+[.api-collapsible-fifth-title]
+target
+
+Target of the restore
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|True
+a|ID of the system to restore to
+
+
+|working-environment-name
+|string
+|True
+a|Name of the system to restore to
+
+
+|svm
+|string
+|True
+a|Storage VM to restore to
+
+
+|aggregate
+|string
+|False
+a|Aggregate for the restored volume
+
+
+|volume-name
+|string
+|True
+a|Name of the volume to restore to
+
+
+|path
+|string
+|False
+a|Path in the target volume to restore the files and folders to
+
+
+|retain-source-path
+|boolean
+|False
+a|Whether to keep the source folder structure under the target path
+
+
+|===
+
+
+[#file]
+[.api-collapsible-fifth-title]
+file
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|inode
+|number
+|True
+a|Inode number of the file or folder
+
+
+|path
+|string
+|True
+a|Path of the file or folder in the source volume
+
+
+|destinationName
+|string
+|False
+a|Exact destination basename when one file or folder is selected and custom naming is on.
+
+
+|type
+|string
+|True
+a|Type of the item, file or folder
+
+
+|size
+|number
+|True
+a|Size of the file
+
+
+|mtime
+|number
+|True
+a|Last modification time of the file or folder
+
+
+|===
+
+
+[#restore]
+[.api-collapsible-fifth-title]
+restore
+
+Details of the restore
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|True
+a|Type of the restore
+
+
+|restore-source
+|string
+|False
+a|Specifies the source of the restore
+
+
+|source
+|link:#source[source]
+|True
+a|Source of the restore
+
+
+|target
+|link:#target[target]
+|True
+a|Target of the restore
+
+
+|file
+|array[link:#file[file]]
+|False
+a|Files and folders to restore
+
+
+|skip-ransomware-check
+|boolean
+|False
+a|Skips a ransomware scan
+
+
+|skip-file-rename
+|boolean
+|False
+a|Skips file rename while restore
+
+
+|name-prefix
+|string
+|False
+a|Prefix for a multi-item file or folder restore. May be empty. Files keep their last extension.
+
+
+|name-suffix
+|string
+|False
+a|Suffix for a multi-item restore, placed before a file last extension. May be empty.
+
+
+|is-on-demand-restore
+|boolean
+|False
+a|Triggers an on-demand restore
+
+
+|prioritize-restore
+|boolean
+|False
+a|Indicates whether to prioritize the restore by preempting backup transfers
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

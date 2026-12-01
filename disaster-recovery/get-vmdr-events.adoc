@@ -1,0 +1,210 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-events.html'
+keywords: 'real-time events,job lifecycle,disaster recovery,event streaming,server-sent events,task changes'
+summary: 'Subscribe to real-time events in NetApp Console local deployment'
+---
+
+= Subscribe to real-time events in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Subscribes to real-time events in a NetApp Console local deployment, facilitating monitoring of job lifecycle events, task changes, and updates to Disaster Recovery entities. Use this to stay informed about operations such as replication plans, failover, and failback within the specified tenant scope.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/events`#
+
+== Usage notes
+
+Establishes a Server-Sent Events (SSE) connection for real-time event streaming. This endpoint streams job lifecycle events (creation, updates, completion, failure), task changes, and Disaster Recovery entity updates (vCenter, replication plan, resource group). All workflows including replication plans, failover, failback, backup, and other operations are represented as jobs. The event stream is automatically scoped to the tenant specified in the `x-account-id` header to ensure account isolation. The connection remains open and streams events as they occur until the client disconnects. Additional query parameters filter events by persisted field value. Values for one field are comma-separated and ORed; separate fields are ANDed. Example: `status=Failed,Warning`.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|event_type
+|string
+|query
+|False
+a|Type of event to subscribe to. If not specified, all event types will be streamed. Job events cover all DR workflows (replication plan, failover, failback, backup, etc.), which are all stored as jobs. Entity events report changes to a vCenter, replication plan, resource group, or Trident (Kubernetes DR) replication plan.
+
+* enum: ["platform:jobs:create", "platform:jobs:update", "platform:jobs:complete", "platform:jobs:failed", "dr:vcenter:update", "dr:rp:update", "dr:rg:update", "trident:rp:update"]
+
+
+|resource_id
+|string
+|query
+|False
+a|Filter events to a specific resource (job ID). When provided, only events for the specified job will be streamed. If not specified, events for all jobs within the tenant scope will be streamed.
+
+
+|fields
+|string
+|query
+|False
+a|Optional comma-separated persisted fields that must appear in a MongoDB update before an event is emitted, and that also project the event content. For job events, supported values are `status`, `error`, `name`, `start_time`, `end_time`, `percentage_complete`, and `tasks`. When the parameter is omitted the full default content is streamed; when it is set the content carries only the requested fields, so a costly member such as `tasks` is included only when requested. Resource identity keys already present in event content (`job_id`, `id`, `resource_id`) are always retained and do not participate in change-stream matching. Example: `fields=status,error` returns `job_id`, `status`, and `error` for job events.
+
+
+|status
+|string
+|query
+|False
+a|Optional comma-separated status values used to filter events by their persisted status. Job status names are case-insensitive. Example: Failed,Warning.
+
+|===
+
+== Response
+
+```
+Status: 200, Sse stream established successfully. events will be streamed as server-sent events (sse) with content-type: text/event-stream. each event is sent as 'data: {json}' followed by two newlines. comment lines beginning with ':' are keep-alive pings and carry no data. the connection remains open until the client disconnects or the server terminates the stream.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|Unique identifier for the event.
+
+
+|type
+|string
+|True
+a|Type pattern for events following the convention: namespace:entity:operation. All DR workflows (replication plan, failover, failback, backup, etc.) are represented as jobs.
+
+
+|severity
+|string
+|True
+a|Severity level of the event indicating the importance or status type.
+
+
+|content
+|link:#content[content]
+|True
+a|Event content payload. For job events, this contains JobEventContent with job details and nested tasks. The structure varies based on event type.
+
+
+|location
+|string
+|False
+a|Location or source of the event, typically the collection name (e.g., 'jobs').
+
+
+|create_time
+|string
+|True
+a|Timestamp when the event was created, in ISO 8601 format.
+
+
+|===
+
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#content]
+[.api-collapsible-fifth-title]
+content
+
+Event content payload. For job events, this contains JobEventContent with job details and nested tasks. The structure varies based on event type.
+
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -48,43 +48,6 @@ Creates a new federation.
 |Required
 |Description
 
-|autoAssignDefaultRoleIds
-|array[string]
-|False
-a|Role IDs assigned on JIT first-login provision. View-only roles only - Max 5.
-
-
-|autoAssignUsersEnabled
-|boolean
-|False
-a|When true, Console auto-creates (JIT) a user identity and org membership
-
-
-|domains
-|array[string]
-|False
-a|Array of email domain names that are associated with the federation.
-
-If a domain matches the user's email address or is an Entra ID `*.onmicrosoft.com` tenant domain, then it
-does not need to be in a `VERIFIED` state. All other domains must be added to the domains
-collection and be in a `VERIFIED` state.
-
-
-|expirationNotificationPeriod
-|string
-|False
-a|The time period when expiration notifications are generated. Defined values are:
-
-* "P7D" - Notifications are sent daily 7 days before expiration.
-* "P30D" - Notifications are sent weekly 30 days before expiration. Notifications are sent daily 7 days before expiration.
-
-
-|expirationTimestamp
-|string
-|False
-a|Not applicable for LDAP federations.
-
-
 |ldapOptions
 |link:#federation_1_0_ldap_post_request_options[federation_1.0_ldap_post_request_options]
 |False
@@ -112,7 +75,7 @@ a|The state of the federation. Defined values are:
 
 * "DRAFT" - The federation is partially configured.
 * "CREATED" - The federation is configured but not tested.
-* "ENABLED" - The federation is enabled (Allowed only in case of LDAP provider type).
+* "ENABLED" - The federation is enabled (allowed only for the LDAP provider type).
 
 
 |type
@@ -160,52 +123,6 @@ Status: 201, Returns the newly created federation in the JSON response body.
 |Required
 |Description
 
-|auth0Id
-|string
-|False
-a|The ID of the connection in Auth0.
-
-
-|auth0Name
-|string
-|False
-a|The name of the connection in Auth0.
-
-
-|autoAssignDefaultRoleIds
-|array[string]
-|False
-a|Identifier of roles assigned to first-time users automatically added to the organization
-
-
-|autoAssignUsersEnabled
-|boolean
-|False
-a|Whether first-time users should be automatically added to the organization when using this federation for SSO.
-
-
-|domains
-|array[string]
-|False
-a|Array of email domain names that are associated with the federation.
-
-
-|expirationNotificationPeriod
-|string
-|False
-a|The time period when expiration notifications are generated. Defined values are:
-
-* "P7D" - Notifications are sent daily 7 days before expiration.
-* "P30D" - Notifications are sent weekly 30 days before expiration. Notifications are sent daily 7 days before expiration.
-
-
-|expirationTimestamp
-|string
-|False
-a|The date that the credentials or certificate expires. When a certificate is provided, the value is set to
-the certificate's expiration timestamp.
-
-
 |id
 |string
 |False
@@ -215,13 +132,25 @@ a|Globally unique identifier of the resource conforming to the UUIDv4 schema.
 |keycloakComponentId
 |string
 |False
-a|Keycloak component identifier for LDAP provider.
+a|Keycloak component identifier for LDAP provider. For multi-OU federations,
+populated with the primary (first, priority 0) component for backward
+compatibility. See `keycloakComponents` for the full list.
 
 
 |keycloakComponentName
 |string
 |False
-a|Keycloak component name for LDAP provider.
+a|Keycloak component name for LDAP provider. For multi-OU federations,
+populated with the primary (first, priority 0) component for backward
+compatibility. See `keycloakComponents` for the full list.
+
+
+|keycloakComponents
+|array[link:#federation_1_0_keycloak_component[federation_1.0_keycloak_component]]
+|False
+a|One entry per Keycloak LDAP `UserStorageProvider` component backing this
+federation. Multi-OU federations have one component per OU; single-OU
+federations have exactly one entry.
 
 
 |ldapOptions
@@ -336,7 +265,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -401,7 +330,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -466,7 +395,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -531,7 +460,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -596,7 +525,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -684,6 +613,12 @@ a|LDAP connection timeout, in milliseconds.
 a|LDAP connection URL.
 
 
+|groupsDn
+|array[string]
+|False
+a|LDAP search base Distinguished Names (DNs) for Active Directory groups (one or more). Used as Keycloak group-ldap-mapper groups.dn. Not a list of group names.
+
+
 |importUsers
 |boolean
 |False
@@ -699,7 +634,7 @@ a|Indicates whether to use LDAP pagination for user searches.
 |rdnLdapAttribute
 |string
 |False
-a|LDAP attribute used as Relative Distinguished Name (RDN).
+a|LDAP attribute used as the Relative Distinguished Name (RDN).
 
 
 |searchScope
@@ -723,19 +658,72 @@ a|LDAP object class for users.
 |usernameLdapAttribute
 |string
 |False
-a|LDAP attribute used as username.
+a|LDAP attribute used as the username.
 
 
 |usersDn
 |string
-|True
-a|Base DN for user searches.
+|False
+a|Base DN for user searches in single-OU federations. Provide either `usersDn`
+or `usersDns`, not both.
+
+
+|usersDns
+|array[string]
+|False
+a|List of base DNs for user searches, one entry per Organizational Unit (OU)
+for multi-OU federations. Provide either `usersDn` or `usersDns`, not both. One
+Keycloak LDAP component is created per entry, in listing order. Index 0 has
+priority 0 which is the highest lookup priority.
 
 
 |uuidLdapAttribute
 |string
 |False
-a|LDAP attribute used as universally unique identifier (UUID).
+a|LDAP attribute used as the universally unique identifier (UUID).
+
+
+|===
+
+
+[#federation_1_0_keycloak_component]
+[.api-collapsible-fifth-title]
+federation_1.0_keycloak_component
+
+A single Keycloak LDAP UserStorageProvider component backing one Organizational Unit (OU) of a
+federation. Entries are ordered ascending by priority (index 0 has priority
+0, the highest lookup priority).
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|keycloakComponentId
+|string
+|False
+a|Keycloak component identifier for this `usersDn`.
+
+
+|keycloakComponentName
+|string
+|False
+a|Keycloak component name for this `usersDn`.
+
+
+|priority
+|integer
+|False
+a|Lookup priority among sibling components (0 is the highest priority and is searched first).
+
+
+|usersDn
+|string
+|False
+a|Maps this Keycloak component to its `usersDn` in `ldapOptions.usersDns` for multi-OU federations.
 
 
 |===
@@ -779,6 +767,12 @@ a|LDAP connection timeout, in milliseconds.
 a|LDAP connection URL.
 
 
+|groupsDn
+|array[string]
+|False
+a|LDAP search base Distinguished Names (DNs) for Active Directory groups (one or more). Used as Keycloak group-ldap-mapper groups.dn. Not a list of group names.
+
+
 |importUsers
 |boolean
 |False
@@ -794,7 +788,7 @@ a|Indicates whether to use LDAP pagination for user searches.
 |rdnLdapAttribute
 |string
 |False
-a|LDAP attribute used as Relative Distinguished Name (RDN).
+a|LDAP attribute used as the Relative Distinguished Name (RDN).
 
 
 |searchScope
@@ -818,19 +812,28 @@ a|LDAP object class for users.
 |usernameLdapAttribute
 |string
 |False
-a|LDAP attribute used as username.
+a|LDAP attribute used as the username.
 
 
 |usersDn
 |string
 |False
-a|Base DN for user searches.
+a|Base DN for user searches (single usersDn federations). Populated with the
+first/primary Organizational Unit (OU) for backward compatibility when the federation has
+multiple OUs; see usersDns for the full list.
+
+
+|usersDns
+|array[string]
+|False
+a|List of base DNs for user searches, one entry per Organizational Unit (OU)
+for multi-OU federations. Not present for single-OU federations.
 
 
 |uuidLdapAttribute
 |string
 |False
-a|LDAP attribute used as universally unique identifier (UUID).
+a|LDAP attribute used as the universally unique identifier (UUID).
 
 
 |===

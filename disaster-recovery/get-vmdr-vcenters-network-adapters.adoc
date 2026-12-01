@@ -1,0 +1,301 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-vcenters-network-adapters.html'
+keywords: 'network adapters,vcenter network,network configurations,vcenter id,vcenter adapters'
+summary: 'Retrieve network adapters in a vCenter in NetApp Console local deployment'
+---
+
+= Retrieve network adapters in a vCenter in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the network adapters in the specified vCenter, returning all available configurations with their properties. Use this to view the network settings and details for adapters in your vCenter environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/vcenters/{id}/network-adapters`#
+
+== Usage notes
+
+This request returns all available network adapter configurations with their properties.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|ID of a vCenter
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the network adapters configuration.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_records
+|integer
+|False
+a|Total number of records.
+
+
+|networks
+|link:#networks[networks]
+|False
+a|Network adapters, grouped by network.
+
+
+|_links
+|link:#_links[_links]
+|False
+a|Links to related resources.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "networks": {
+    "id": "string",
+    "vcenter_id": "string",
+    "network_adapter": [
+      {
+        "network_name": "string",
+        "network_id": "string",
+        "datacenter_id": "string",
+        "datacenter_name": "string",
+        "subnet": "string",
+        "gateway": "string",
+        "dns": "string"
+      }
+    ]
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#network_adapter]
+[.api-collapsible-fifth-title]
+network_adapter
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|network_name
+|string
+|False
+a|Name of the network
+
+
+|network_id
+|string
+|False
+a|ID of the network
+
+
+|datacenter_id
+|string
+|False
+a|ID of the datacenter
+
+
+|datacenter_name
+|string
+|False
+a|Name of the datacenter
+
+
+|subnet
+|string
+|False
+a|Subnet address in CIDR notation
+
+
+|gateway
+|string
+|False
+a|Gateway IP address
+
+
+|dns
+|string
+|False
+a|DNS server address
+
+
+|===
+
+
+[#networks]
+[.api-collapsible-fifth-title]
+networks
+
+Network adapters, grouped by network.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the network configuration
+
+
+|vcenter_id
+|string
+|False
+a|ID of the vCenter
+
+
+|network_adapter
+|array[link:#network_adapter[network_adapter]]
+|False
+a|
+
+|===
+
+
+[#next]
+[.api-collapsible-fifth-title]
+next
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+Links to related resources.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#next[next]
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

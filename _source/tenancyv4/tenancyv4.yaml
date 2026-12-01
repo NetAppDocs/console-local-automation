@@ -182,6 +182,17 @@ components:
                     schema:
                         $ref: '#/components/schemas/type_bxp_problem_detail'
             description: Request Entity Too Large
+        422UnprocessableEntity:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The request body is well-formed but contains semantically invalid field combinations.
+                        status: "422"
+                        title: Unprocessable entity
+                        type: https://bluexp.netapp.io/problems/1
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Unprocessable Entity
         429TooManyRequests:
             content:
                 application/vnd.netapp.bxp.problem+json:
@@ -700,6 +711,35 @@ components:
                 - permissions
                 - resources
                 - ownerOrganizationId
+            type: object
+        break_glass_activate_post_request_body:
+            additionalProperties: false
+            properties:
+                password:
+                    description: |-
+                        JSON string containing the password to set on the break-glass user.
+                        Password requirements:
+
+                        * The length must be between 12-50 characters
+                        * The password must contain at least one uppercase letter, one lowercase letter, one digit, and one special character
+                        * The password must not contain: / ()[]{}#%"?:
+                    example: Console1LocalAdminPwd
+                    format: password
+                    maxLength: 50
+                    minLength: 15
+                    type: string
+            required:
+                - password
+            type: object
+        break_glass_activate_post_response_body:
+            additionalProperties: false
+            properties:
+                auth0Id:
+                    description: JSON string containing the identity provider identifier of the activated break-glass user.
+                    example: auth0|5a09551d0d9ef535b823bd3f
+                    type: string
+            required:
+                - auth0Id
             type: object
         cache_1.0_get_response_body:
             additionalProperties: false
@@ -7956,23 +7996,41 @@ components:
             type: http
 info:
     description: |-
-        The NetApp Console local deployment identity and access management (IAM) service provides a centralized point for managing customer and partner information.
+        The NetApp Console identity and access management (IAM) service provides a centralized point for managing customer and partner information.
         IAM endpoints enable you to manage and control access to the Console resources.
-
-        **Caution**: In NetApp Console local deployment, the term "project" is replaced with "fleet". Project API endpoints are deprecated and should only be used for legacy compliance. This reference documentation maps deprecated project API endpoints to the new fleet equivalent where applicable.
 
         If you're using the Console in standard mode, you no longer have a NetApp Console account. Instead, you have an organization in the Console that you manage using IAM.
 
         IAM uses predefined roles that include sets of permissions which are required to manage and view data. You can have multiple roles within the same organization or set of resources.
-        You should verify that you have the appropriate permissions when using IAM API endpoints. With the appropriate permissions, you can manage an organization hierarchy modeled as folders (subdivisions of an organization using criteria such as department or region) and fleets (a workspace in the Console). After organizing your resources into folders and fleets, you can grant granular access to resources by providing organization members with permissions to specific folders and fleets.
+        You should verify that you have the appropriate permissions when using IAM API endpoints. With the appropriate permissions, you can manage an organization hierarchy modeled as folders (subdivisions of an organization using criteria such as department or region) and projects (a workspace in the Console). After organizing your resources into folders and projects, you can grant granular access to resources by providing organization members with permissions to specific folders and projects.
+
+        The actions available through the IAM REST API are a superset of what's available through the web UI.
 
         **Note**: Before using the API reference documentation, review the
-        [Get started](https://docs.netapp.com/us-en/console-local-automation/platform/learn-about.html) section for the Console local deployment APIs. 
+        [Get started](https://docs.netapp.com/us-en/cloud-manager-automation/platform/overview.html) section for the Console APIs. For more information about the security tokens and identifiers you'll need when using the API, review the
+        [Common workflows and tasks](https://docs.netapp.com/us-en/cloud-manager-automation/platform/get_identifiers.html) section.
 
-        
+        ---
 
+        ## REST implementation
 
-        ## Query parameters
+        ### HTTP methods
+
+        | Method | Description                                                                               |
+        |--------|-------------------------------------------------------------------------------------------|
+        | POST   | Create an object instance                                                                 |
+        | GET    | Retrieve an object instance or collection                                                 |
+        | PATCH  | Update specific fields of an existing resource instance based on the supplied input values |
+        | PUT    | Update an existing resource instance based on the supplied input values                   |
+        | DELETE | Remove an existing object                                                                 |
+
+        ### Request headers
+
+        | Request Header | Description                           |
+        |----------------|---------------------------------------|
+        | Authorization  | Required. Contains a JWT access token |
+
+        ### Query parameters
 
         You can use query parameters with endpoints in the following components:
 
@@ -7982,13 +8040,70 @@ info:
         | Permission                 | filter, skip, include, orderBy, limit, count, continue, metadata, links |
         | Resource and resourcegroup | filter, skip, include, orderBy, limit, count, continue, metadata, links |
         | Role                       | filter, skip, include, orderBy, limit, count, continue, metadata, links |
-        | User and usergroup         | filter, skip, include, orderBy, limit, count, continue, metadate, links |
+        | User and usergroup         | filter, skip, include, orderBy, limit, count, continue, metadata, links |
+
+        ### Response headers
+
+        This API uses the standard HTTP response headers common with all APIs in the Console. See
+        [REST implementation](https://docs.netapp.com/us-en/cloud-manager-automation/platform/http_details.html) for more information.
+
+        ### HTTP status codes
+
+        | HTTP Status Code | Description                                                                              |
+        |------------------|------------------------------------------------------------------------------------------|
+        | 200              | OK: Returned for successful operation completion                                         |
+        | 201              | The resource was successfully created.                                                   |
+        | 204              | The operation was completed successfully and the server did not send a response message. |
+        | 400              | Bad Request: Returned if the input is malformed and could not be parsed                  |
+        | 401              | Unauthorized: Returned if user authentication failed or the token has expired            |
+        | 403              | Forbidden: Returned for authorization errors depending on the resource and token         |
+
+        ## Error handling
+
+        The following processes are involved with error handling and processing:
+        * The error is logged for supportability
+        * The error is also returned to the caller for any specific handling
     license:
         name: NetApp Console License
     termsOfService: https://www.netapp.com/media/10784-cloud-data-services-terms.pdf
     title: (ncl) Tenancy API
     version: "1.0"
 paths:
+    /break-glass/users/activation:
+        post:
+            description: Activates the local break-glass administrator user with the supplied password and assigns it the break-glass administrator role in the root organization. The break-glass user allows an administrator to sign in locally when the external identity provider is unavailable. Only one break-glass user can be activated.
+            requestBody:
+                content:
+                    application/json:
+                        example:
+                            password: Console1LocalAdminPwd
+                        schema:
+                            $ref: '#/components/schemas/break_glass_activate_post_request_body'
+                description: Indicates the password to set on the break-glass user being activated.
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            example:
+                                auth0Id: auth0|5a09551d0d9ef535b823bd3f
+                            schema:
+                                $ref: '#/components/schemas/break_glass_activate_post_response_body'
+                    description: Returns the identity provider identifier of the activated break-glass user in the JSON response body.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "409":
+                    $ref: '#/components/responses/409Conflict'
+            summary: Activate the break-glass user
+            tags:
+                - Break Glass
+            x-permission: bxp:user-modify
+            x-persistence: false
+            x-scope: private,public,nco,ncl
     /fleets:
         get:
             description: Lists all fleets.
@@ -10853,7 +10968,7 @@ paths:
             description: |-
                 Lists all projects under the specified organization.
 
-                **Note**: In NetApp Console local deployment, the project endpoints are deprecated and should only be used for legacy compliance. A newer version of this deprecated endpoint is available [here](https://docs.netapp.com/us-en/console-local-automation/tenancyv4/get-organizations-fleets.html). 
+                **Note**: In NetApp Console local deployment, the project endpoints are deprecated and should only be used for legacy compliance. A newer version of this deprecated endpoint is available [here](https://docs.netapp.com/us-en/console-local-automation/tenancyv4/get-organizations-fleets.html).
             parameters:
                 - description: Folder ID.
                   example: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -11054,7 +11169,7 @@ paths:
             description: |-
                 Updates a project under the specified organization with partial information.
 
-                **Note**: In NetApp Console local deployment, the project endpoints are deprecated and should only be used for legacy compliance. A newer version of this deprecated endpoint is available [here](https://docs.netapp.com/us-en/console-local-automation/tenancyv4/patch-organizations-fleets-.html). 
+                **Note**: In NetApp Console local deployment, the project endpoints are deprecated and should only be used for legacy compliance. A newer version of this deprecated endpoint is available [here](https://docs.netapp.com/us-en/console-local-automation/tenancyv4/patch-organizations-fleets-.html).
             requestBody:
                 content:
                     application/vnd.netapp.bxp.resource+json:
@@ -16176,26 +16291,25 @@ tags:
 
         A resource group is a set of resources that you can manage as a group. In IAM, you can manage implicit resource groups and explicit resource groups. In an implicit resource group, resources belong to the same organization, project, or folder. In an explicit resource group, resources can belong to different elements of a resource hierarchy.
       name: Resource and Resourcegroup
-    - description: "The permission endpoints provide access to an internal collection of available permissions in NetApp Console identity and access management (IAM). Permissions are defined as a low-level string of characters that a user or service account can use to determine authorization.\n  \nA user can have permissions for the resources in the entire organization or in specific folders and fleets. Permissions prevent or allow a user to perform specific actions at a specific level of the resource hierarchy."
+    - description: "The permission endpoints provide access to an internal collection of available permissions in NetApp Console identity and access management (IAM). Permissions are defined as a low-level string of characters that a user or service account can use to determine authorization.\n  \nA user can have permissions for the resources in the entire organization or in specific folders and projects. Permissions prevent or allow a user to perform specific actions at a specific level of the resource hierarchy."
       name: Permission
     - description: "The role endpoints enable you to create and view roles, which are sets of permissions. \n\nIn NetApp Console identity and access management (IAM), you don't assign permissions directly to users in an organization. Instead, you assign each user a role. A role contains a set of permissions that enables a user to perform specific actions at a specific level of the resource hierarchy. Roles can represent actions or features, or the access level that user has for a particular service.\n\nIAM supports several predefined roles that you can assign to the users in your organization. Custom roles are not supported."
       name: Role
     - description: |-
-        The hierarchy endpoints enable you to accurately represent your organization's complete resource hierarchy using folders and fleets.
+        The hierarchy endpoints enable you to accurately represent your organization's complete resource hierarchy using folders and projects.
 
         A Hierarchy is composed of multiple elements:
         <ul>
         <li>The organization is the top of the NetApp Console IAM hierarchy. Optionally, you can also have a child organization under a parent organization. An organization represents a purchaser of goods or services from NetApp.</li>
         <li>Folders are children of the organization or of another folder. Folders are optional in NetApp Console IAM and can represent a city, department, region, deployment environment, and so on.</li>
-        <li>Fleets are children of the organization or of a folder. Fleets represent a working space in NetApp Console that organization members can access to manage resources.</li>
+        <li>Projects are children of the organization or of a folder. Projects represent a working space in NetApp Console that organization members can access to manage resources.</li>
         <li>Resources are associated with one or more folders or projects.</li>
         </ul>
-        **Caution**: In NetApp Console local deployment, the term "project" is replaced with "fleet". Project API endpoints are deprecated and should only be used for legacy compliance. This reference documentation maps deprecated project API endpoints to the new fleet equivalent where applicable
       name: Hierarchy
     - description: |-
         The user and usergroup endpoints enable you to create and manage users and user groups.
 
         In NetApp Console identity and access management (IAM), a user represents a human user, a service account, or an agent. For example, you can create a user that represents a Connector.
 
-        A user group is a set of users that you can manage as a group. In NetApp Console IAM, you can manage implicit user groups and explicit user groups. In an implicit user group, users belong to the same organization, fleet, or folder. In an explicit user group, users can belong to different elements of the resource hierarchy.
+        A user group is a set of users that you can manage as a group. In NetApp Console IAM, you can manage implicit user groups and explicit user groups. In an implicit user group, users belong to the same organization, project, or folder. In an explicit user group, users can belong to different elements of the resource hierarchy.
       name: User and Usergroup

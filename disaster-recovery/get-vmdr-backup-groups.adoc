@@ -1,0 +1,245 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-backup-groups.html'
+keywords: 'backup groups,replication plan,backup retrieval,replication management,storage groups'
+summary: 'Retrieve backup groups for a replication plan in NetApp Console local deployment'
+---
+
+= Retrieve backup groups for a replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the backup groups for the specified replication plan. Use this to examine the backup configurations associated with your disaster recovery strategy.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/{id}/backup-groups`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|Replication plan ID
+
+
+|order_by
+|string
+|query
+|False
+a|Order the results, for example, `order_by=backup_status desc,create_time asc`.
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the backup groups for the specified replication plan id.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_count
+|integer
+|False
+a|Total number of records.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned.
+
+
+|records
+|array[link:#BackupGroup[BackupGroup]]
+|False
+a|List of backup groups.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "records": [
+    {
+      "id": "fc2d2a7a-cf87-4b2f-bbc8-7817089c6653",
+      "name": "replicationplan1_1-16-2025_7.13.22.1737011602919",
+      "plan_id": "a3d84cb5-24f2-4bd4-94bb-b1985c991182",
+      "created_on": "2025-01-16 07:16:51 +0000",
+      "status": "Completed",
+      "start_time": "2025-01-16T07:13:22+00:00",
+      "end_time": "2025-01-16 07:16:51 +0000",
+      "marked_for_deletion": false
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#BackupGroup]
+[.api-collapsible-fifth-title]
+BackupGroup
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the backup group
+
+
+|name
+|string
+|False
+a|Name of the backup group
+
+
+|plan_id
+|string
+|False
+a|Unique identifier for the backup plan.
+
+
+|created_on
+|string
+|False
+a|The date and time when the backup group was created
+
+
+|status
+|string
+|False
+a|The current status of the backup group
+
+
+|start_time
+|string
+|False
+a|The start time of the backup group operation
+
+
+|end_time
+|string
+|False
+a|The end time of the backup group operation
+
+
+|marked_for_deletion
+|boolean
+|False
+a|Indicates whether the backup group is marked for deletion
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

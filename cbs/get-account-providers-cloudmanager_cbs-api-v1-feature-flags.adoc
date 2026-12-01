@@ -1,0 +1,100 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-feature-flags.html'
+keywords: 'feature flags,cloudmanager cbs,enabled features,disabled features,account features,feature list'
+summary: 'Retrieve a list of features which are enabled or disabled for the account in NetApp Console local deployment'
+---
+
+= Retrieve a list of features which are enabled or disabled for the account in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of features that are enabled or disabled for the account in a NetApp Console local deployment. Use this to assess the current feature configuration for your account.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/feature-flags`#
+
+== Usage notes
+
+Retrieves a list of features which are enabled or disabled for the account.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|flexgroup-volume-directory-restore
+|boolean
+|False
+a|Whether folder restore for FlexGroup volumes is enabled
+
+
+|volumes-dashboard-v2
+|boolean
+|False
+a|Whether the new volumes dashboard is enabled
+
+
+|allow-s3-compatible
+|boolean
+|False
+a|
+
+|smc-resync
+|boolean
+|False
+a|Whether resync is enabled
+
+
+|job-monitor
+|boolean
+|False
+a|Whether the job monitor is enabled
+
+
+|storage-protection
+|boolean
+|False
+a|Whether the storage protection service is enabled
+
+
+|restore-custom-naming
+|boolean
+|False
+a|Whether custom names for restored files and folders are enabled
+
+
+|===
+
+

@@ -1,0 +1,376 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-summary.html'
+keywords: 'netapp disaster recovery,disaster recovery summary,recovery summary,netapp recovery,summary information'
+summary: 'Retrieve Disaster Recovery summary information in NetApp Console local deployment'
+---
+
+= Retrieve Disaster Recovery summary information in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves summary information about NetApp Disaster Recovery. Use this to access key disaster recovery details within your local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/summary`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the summary
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|protected_vms
+|integer
+|False
+a|Number of virtual machines that belong to a protected resource group.
+
+
+|unprotected_vms
+|integer
+|False
+a|Number of on-prem virtual machines not currently part of any protected resource group.
+
+
+|resource_groups
+|integer
+|False
+a|Total number of resource groups visible to the tenant.
+
+
+|vcenter
+|link:#GetVmdrVcenterSummary[GetVmdrVcenterSummary]
+|False
+a|Health rollup of registered vCenters.
+
+
+|replication_plan
+|link:#GetVmdrRPSummary[GetVmdrRPSummary]
+|False
+a|Compliance rollup across replication plans.
+
+
+|replication_plan_operation
+|link:#GetVmdrRPOperationSummary[GetVmdrRPOperationSummary]
+|False
+a|Lifetime operation counters aggregated across all replication plans.
+
+
+|capacity
+|link:#GetVmdrCapacitySummary[GetVmdrCapacitySummary]
+|False
+a|VMware capacity grouped by protection state. Values are read from the persisted license usage breakdown.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "protected_vms": 12,
+  "unprotected_vms": 5,
+  "resource_groups": 3,
+  "vcenter": {
+    "healthy": 3,
+    "disconnected": 1,
+    "warning": 1
+  },
+  "replication_plan": {
+    "compliant": 2,
+    "non_compliant": 1,
+    "pending": 1,
+    "warning": 1
+  },
+  "replication_plan_operation": {
+    "failover": 4,
+    "test_failover": 7,
+    "test_teardown": 6,
+    "failback": 1,
+    "migrate": 0
+  },
+  "capacity": {
+    "protected": {
+      "used_capacity_tib": 29.0
+    }
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#GetVmdrVcenterSummary]
+[.api-collapsible-fifth-title]
+GetVmdrVcenterSummary
+
+Health rollup of registered vCenters.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|healthy
+|integer
+|False
+a|Number of vCenters reported as healthy.
+
+
+|disconnected
+|integer
+|False
+a|Number of vCenters reported as disconnected.
+
+
+|warning
+|integer
+|False
+a|Number of vCenters reported in a degraded/warning state.
+
+
+|===
+
+
+[#GetVmdrRPSummary]
+[.api-collapsible-fifth-title]
+GetVmdrRPSummary
+
+Compliance rollup across replication plans.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|compliant
+|integer
+|False
+a|Number of compliant replication plans.
+
+
+|non_compliant
+|integer
+|False
+a|Number of non-compliant replication plans.
+
+
+|pending
+|integer
+|False
+a|Number of replication plans with a compliance check pending or in-progress.
+
+
+|warning
+|integer
+|False
+a|Number of replication plans with warnings.
+
+
+|===
+
+
+[#GetVmdrRPOperationSummary]
+[.api-collapsible-fifth-title]
+GetVmdrRPOperationSummary
+
+Lifetime operation counters aggregated across all replication plans.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|failover
+|integer
+|False
+a|Number of failover operations executed across replication plans.
+
+
+|test_failover
+|integer
+|False
+a|Number of test-failover operations executed across replication plans.
+
+
+|test_teardown
+|integer
+|False
+a|Number of test-teardown operations executed across replication plans.
+
+
+|failback
+|integer
+|False
+a|Number of failback operations executed across replication plans.
+
+
+|migrate
+|integer
+|False
+a|Number of migrate operations executed across replication plans.
+
+
+|===
+
+
+[#GetVmdrCapacityMeasureSummary]
+[.api-collapsible-fifth-title]
+GetVmdrCapacityMeasureSummary
+
+Protected VMware capacity value. The field is populated from License.VMWareUsedCapacityInTiB and is not recalculated by the summary request.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|used_capacity_tib
+|number
+|False
+a|Used protected VMware capacity in TiB.
+
+
+|===
+
+
+[#GetVmdrCapacitySummary]
+[.api-collapsible-fifth-title]
+GetVmdrCapacitySummary
+
+VMware capacity grouped by protection state. Values are read from the persisted license usage breakdown.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|protected
+|link:#GetVmdrCapacityMeasureSummary[GetVmdrCapacityMeasureSummary]
+|False
+a|Protected VMware capacity value. The field is populated from License.VMWareUsedCapacityInTiB and is not recalculated by the summary request.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

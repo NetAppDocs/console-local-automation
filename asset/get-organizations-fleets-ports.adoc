@@ -189,7 +189,9 @@ a|Ports in the collection.
       },
       "organizationId": "16c07c0c-666b-4870-9363-764eef9e7160",
       "portType": "NETWORK_PORT",
+      "role": "DATA",
       "speed": 25000,
+      "status": "UP",
       "type": "application/vnd.netapp.bxp.port",
       "version": "1.0",
       "workingEnvironmentId": "OnPremWorkingEnvironment-KxESQhek"
@@ -216,10 +218,13 @@ a|Ports in the collection.
       },
       "organizationId": "16c07c0c-666b-4870-9363-764eef9e7160",
       "portType": "FC_PORT",
+      "role": "DATA",
       "speed": 32000,
+      "status": "DOWN",
       "type": "application/vnd.netapp.bxp.port",
       "version": "1.0",
-      "workingEnvironmentId": "OnPremWorkingEnvironment-KxESQhek"
+      "workingEnvironmentId": "OnPremWorkingEnvironment-KxESQhek",
+      "wwpn": "20:00:00:10:86:a5:6b:3f"
     }
   ]
 }
@@ -626,10 +631,32 @@ Defined values are:
 * "FC_PORT" - Fibre Channel port.
 
 
+|role
+|string
+|False
+a|The role of the port.
+Defined values are:
+
+* "CLUSTER" - Cluster-scoped port.
+* "DATA" - Data port.
+* "INTERCLUSTER" - Port used for cross-cluster communication.
+* "NODE_MGMT" - Node management port.
+
+
 |speed
 |integer
 |False
 a|Operational speed of the port in megabits per second (Mbps). For Ethernet ports this is the operational speed. For FC ports this is the maximum speed.
+
+
+|status
+|string
+|False
+a|The operational status of the port.
+Defined values are:
+
+* "UP" - The port is up and operational.
+* "DOWN" - The port is down and not operational.
 
 
 |type
@@ -654,6 +681,12 @@ Defined values are:
 |string
 |False
 a|Identifier for the asset's system.
+
+
+|wwpn
+|string
+|False
+a|World Wide Port Name (WWPN) of the Fibre Channel port. This is a globally unique identifier for the FC port. This field is absent for Ethernet ports.
 
 
 |===

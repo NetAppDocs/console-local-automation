@@ -1,0 +1,257 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-clusters-api-resources.html'
+keywords: 'kubernetes resources,disaster recovery,cluster resources,resource types,namespaced filter'
+summary: 'List Kubernetes API resource types in NetApp Console local deployment'
+---
+
+= List Kubernetes API resource types in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves Kubernetes API resource types for a local deployment in the NetApp Console. Use this to identify the resource types available for disaster recovery operations.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/clusters/{cluster_id}/api-resources`#
+
+== Usage notes
+
+Lists Kubernetes API resource types. Required roles: Disaster Recovery Admin, Disaster Recovery Application Admin, Disaster Recovery Failover Admin, or Disaster Recovery Viewer.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|cluster_id
+|string
+|path
+|True
+a|Trident Protect cluster UUID.
+
+* format: uuid
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+* format: int64
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+* format: int64
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|namespaced
+|boolean
+|query
+|False
+a|Indicates whether to filter API resources by namespaced scope.
+
+
+|kind
+|string
+|query
+|False
+a|Filter by Kubernetes resource kind.
+
+|===
+
+== Response
+
+```
+Status: 200, Paginated api resource type rows.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_records
+|integer
+|False
+a|Total number of records that match the request.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned in this response.
+
+
+|records
+|array[link:#records[records]]
+|False
+a|List of Kubernetes API resources.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "records": [
+    {
+      "name": "string",
+      "group": "string",
+      "version": "string",
+      "kind": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#records]
+[.api-collapsible-fifth-title]
+records
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|
+
+|group
+|string
+|False
+a|
+
+|version
+|string
+|False
+a|
+
+|kind
+|string
+|False
+a|
+
+|namespaced
+|boolean
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

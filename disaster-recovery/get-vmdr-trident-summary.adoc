@@ -1,0 +1,339 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-summary.html'
+keywords: 'trident summary,trident cluster,discovered workload,protected capacity,disaster recovery,replication plan'
+summary: 'Retrieve Trident dashboard summary in NetApp Console local deployment'
+---
+
+= Retrieve Trident dashboard summary in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the Trident dashboard summary in a local deployment, providing persisted rollups of Trident cluster, replication plan, discovered workloads, and protected capacity for the dashboard. Use this to view comprehensive summary data without recalculating reporting capacity.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/summary`#
+
+== Usage notes
+
+Returns persisted Trident cluster, replication-plan, discovered-workload, and protected-capacity rollups for the dashboard. The request does not call Trident Protect or recalculate reporting capacity. Required roles: Disaster Recovery Viewer or higher.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the trident dashboard summary.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|clusters
+|link:#GetTridentClusterSummary[GetTridentClusterSummary]
+|True
+a|Health rollup of registered Trident clusters.
+
+
+|replication_plans
+|link:#GetVmdrRPSummary[GetVmdrRPSummary]
+|True
+a|Compliance rollup across replication plans.
+
+
+|applications
+|link:#GetTridentDiscoveredApplicationSummary[GetTridentDiscoveredApplicationSummary]
+|True
+a|Protection rollup of persisted discovered Trident application/resource-group rows.
+
+
+|capacity
+|link:#CapacitySummary[CapacitySummary]
+|True
+a|Capacity grouped by protection state for the workload represented by the enclosing summary route.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "clusters": {
+    "healthy": 2,
+    "disconnected": 0,
+    "warning": 1
+  },
+  "replication_plans": {
+    "compliant": 2,
+    "non_compliant": 1,
+    "pending": 1,
+    "warning": 1
+  },
+  "applications": {
+    "protected": 8,
+    "unprotected": 11
+  },
+  "capacity": {
+    "protected": {
+      "used_capacity_tib": 8.5
+    }
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#GetTridentClusterSummary]
+[.api-collapsible-fifth-title]
+GetTridentClusterSummary
+
+Health rollup of registered Trident clusters.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|healthy
+|integer
+|True
+a|Number of healthy Trident clusters.
+
+
+|disconnected
+|integer
+|True
+a|Number of disconnected Trident clusters.
+
+
+|warning
+|integer
+|True
+a|Number of degraded Trident clusters.
+
+
+|===
+
+
+[#GetVmdrRPSummary]
+[.api-collapsible-fifth-title]
+GetVmdrRPSummary
+
+Compliance rollup across replication plans.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|compliant
+|integer
+|False
+a|Number of compliant replication plans.
+
+
+|non_compliant
+|integer
+|False
+a|Number of non-compliant replication plans.
+
+
+|pending
+|integer
+|False
+a|Number of replication plans with a compliance check pending or in-progress.
+
+
+|warning
+|integer
+|False
+a|Number of replication plans with warnings.
+
+
+|===
+
+
+[#GetTridentDiscoveredApplicationSummary]
+[.api-collapsible-fifth-title]
+GetTridentDiscoveredApplicationSummary
+
+Protection rollup of persisted discovered Trident application/resource-group rows.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|protected
+|integer
+|True
+a|Number of discovered applications referenced by an active, non-disabled replication-plan mapping.
+
+
+|unprotected
+|integer
+|True
+a|Number of discovered applications not referenced by an active replication-plan mapping.
+
+
+|===
+
+
+[#CapacityMeasureSummary]
+[.api-collapsible-fifth-title]
+CapacityMeasureSummary
+
+Protected capacity populated from the persisted license usage breakdown.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|used_capacity_tib
+|number
+|True
+a|Used protected capacity in TiB.
+
+
+|===
+
+
+[#CapacitySummary]
+[.api-collapsible-fifth-title]
+CapacitySummary
+
+Capacity grouped by protection state for the workload represented by the enclosing summary route.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|protected
+|link:#CapacityMeasureSummary[CapacityMeasureSummary]
+|True
+a|Protected capacity populated from the persisted license usage breakdown.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -188,6 +188,7 @@ a|Qtrees in the collection.
       "name": "qtree-01",
       "organizationId": "16c07c0c-666b-4870-9363-764eef9e7160",
       "path": "/volume-01/qtree-01",
+      "qtreeId": 1,
       "quotaType": "TREE",
       "space": {
         "hardLimit": 10737418240,
@@ -227,6 +228,7 @@ a|Qtrees in the collection.
       "name": "qtree-02",
       "organizationId": "16c07c0c-666b-4870-9363-764eef9e7160",
       "path": "/volume-02/qtree-02",
+      "qtreeId": 2,
       "quotaType": "USER",
       "space": {
         "hardLimit": 21474836480,
@@ -713,6 +715,12 @@ a|Identifier for an organization.
 |string
 |False
 a|Client visible path to the qtree.
+
+
+|qtreeId
+|number
+|False
+a|The identifier for the qtree, unique within the qtree's volume.
 
 
 |quotaType

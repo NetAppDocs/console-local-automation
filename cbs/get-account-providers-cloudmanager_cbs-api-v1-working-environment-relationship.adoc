@@ -1,0 +1,378 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-relationship.html'
+keywords: 'ontap relationships,system id,cloud manager,working environment,volume uuid,netapp console'
+summary: 'Retrieve a list of ONTAP relationships associated with a system in NetApp Console local deployment'
+---
+
+= Retrieve a list of ONTAP relationships associated with a system in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of ONTAP relationships associated with a system. Use this to specify parameters for filtering the records returned, such as the maximum number of records, the next volume UUID, and the relationship type.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/relationship`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+The system ID is passed as a parameter for the REST API call. You can query by passing parameters to specify the maximum number of records that should be returned, the next subsequent volume UUID to get results from, and the type of relationship.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|max-records
+|number
+|query
+|False
+a|Maximum records to return
+
+
+|cursor
+|string
+|query
+|False
+a|Next volume UUID to get results from
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|relationship
+|array[link:#relationship[relationship]]
+|False
+a|SnapMirror relationships of the system
+
+
+|cursor
+|string
+|False
+a|Value to pass as the cursor to get the next set of results
+
+
+|num-records
+|number
+|False
+a|Number of records returned
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "relationship": [
+    {
+      "uuid": "string",
+      "source": {
+        "path": "string",
+        "svm": "string"
+      },
+      "destination": {
+        "path": "string"
+      },
+      "policy": {
+        "name": "string"
+      },
+      "state": "string",
+      "healthy": "string",
+      "relationship-type": "string",
+      "transfer": {
+        "last-transfer-size": "string",
+        "last-transfer-duration": "string",
+        "lag": "string",
+        "end-time": "string",
+        "state": "string",
+        "throttle": "string"
+      },
+      "protection-status": "string",
+      "unhealthy-reason": "string",
+      "working-environment-id": "string",
+      "working-environment-name": "string"
+    }
+  ],
+  "cursor": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#source]
+[.api-collapsible-fifth-title]
+source
+
+Source of the relationship
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|path
+|string
+|False
+a|Path of the source volume
+
+
+|svm
+|string
+|False
+a|Storage VM of the source volume
+
+
+|===
+
+
+[#destination]
+[.api-collapsible-fifth-title]
+destination
+
+Destination of the relationship
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|path
+|string
+|False
+a|Path of the destination volume
+
+
+|===
+
+
+[#policy]
+[.api-collapsible-fifth-title]
+policy
+
+Policy of the relationship
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the policy
+
+
+|===
+
+
+[#transfer]
+[.api-collapsible-fifth-title]
+transfer
+
+Details of the last transfer
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|last-transfer-size
+|string
+|False
+a|Size of the last transfer
+
+
+|last-transfer-duration
+|string
+|False
+a|Duration of the last transfer
+
+
+|lag
+|string
+|False
+a|Lag time of the relationship
+
+
+|end-time
+|string
+|False
+a|End time of the last transfer
+
+
+|state
+|string
+|False
+a|State of the last transfer
+
+
+|throttle
+|string
+|False
+a|Throttle of the transfers, in kilobytes per second
+
+
+|===
+
+
+[#relationship]
+[.api-collapsible-fifth-title]
+relationship
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|UUID of the SnapMirror relationship
+
+
+|source
+|link:#source[source]
+|False
+a|Source of the relationship
+
+
+|destination
+|link:#destination[destination]
+|False
+a|Destination of the relationship
+
+
+|policy
+|link:#policy[policy]
+|False
+a|Policy of the relationship
+
+
+|state
+|string
+|False
+a|State of the SnapMirror relationship
+
+
+|healthy
+|string
+|False
+a|Whether the SnapMirror relationship is healthy
+
+
+|relationship-type
+|string
+|False
+a|Type of the relationship
+
+
+|transfer
+|link:#transfer[transfer]
+|False
+a|Details of the last transfer
+
+
+|protection-status
+|string
+|False
+a|Protection status of the SnapMirror relationship
+
+
+|unhealthy-reason
+|string
+|False
+a|Reason the SnapMirror relationship is unhealthy
+
+
+|working-environment-id
+|string
+|False
+a|ID of the system
+
+
+|working-environment-name
+|string
+|False
+a|Name of the system
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

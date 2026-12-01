@@ -19,7 +19,7 @@ Discovers and registers a storage device as a system in the specified organizati
 
 == Usage notes
 
-Use stateDesired to control the behavior:
+Use the `stateDesired` parameter to control the behavior:
 
 * VALIDATED: Only validates the storage device without registration. Returns 204 with no content.
 * REGISTERED: Validates and registers the storage device. Returns 201 with system details.
@@ -78,6 +78,12 @@ a|Optional Fleet ID to associate with the discovered storage device.
 a|Storage device IP from user input.
 
 
+|labels
+|array[link:#label_1_0_request_item[label_1.0_request_item]]
+|False
+a|Labels to assign to the system. Supported only in NCL deployments.
+
+
 |password
 |string
 |True
@@ -111,6 +117,14 @@ a|Storage device username.
 [source,json,subs=+macros]
 {
   "ip": "10.193.96.173",
+  "labels": [
+    {
+      "key": "Site",
+      "type": "application/vnd.netapp.bxp.label",
+      "value": "RTP",
+      "version": "1.0"
+    }
+  ],
   "password": "password123",
   "stateDesired": "REGISTERED",
   "type": "ON_PREM",
@@ -121,7 +135,7 @@ a|Storage device username.
 == Response
 
 ```
-Status: 201, System discovered and registered successfully (when stateDesired is REGISTERED).
+Status: 201, System discovered and registered successfully (when `stateDesired` is REGISTERED).
 ```
 
 
@@ -135,13 +149,19 @@ Status: 201, System discovered and registered successfully (when stateDesired is
 |aff
 |boolean
 |True
-a|Indicates whether the system is AFF (All Flash FAS).
+a|Indicates whether the system is All Flash FAS (AFF).
 
 
 |id
 |string
 |False
 a|Unique identifier for the system.
+
+
+|metadata
+|link:#metadata[metadata]
+|False
+a|Metadata associated with the system.
 
 
 |name
@@ -159,7 +179,7 @@ a|Location type of the cluster.
 |workingEnvironmentId
 |string
 |True
-a|Unique identifier for the discovered system, which might differ from the internal ID used by the system. This is the ID that will be used in API calls to reference this system.
+a|Unique identifier of the discovered system, which might differ from the internal ID used by the system. This is the ID that is used in API calls to reference this system.
 
 
 |===
@@ -181,7 +201,7 @@ a|Unique identifier for the discovered system, which might differ from the inter
 == Response
 
 ```
-Status: 204, Cluster validated successfully. no content returned (when statedesired is validated).
+Status: 204, Cluster validated successfully. no content returned (when `statedesired` is validated).
 ```
 
 == Response
@@ -238,3 +258,61 @@ Status: 400, Bad request
 }
 ====
 
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#label_1_0_request_item]
+[.api-collapsible-fifth-title]
+label_1.0_request_item
+
+Label assignment for an inventory object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|key
+|string
+|True
+a|Catalog key of the label.
+
+
+|type
+|string
+|True
+a|Media type of the label resource.
+
+
+|value
+|string
+|True
+a|Value of the label.
+
+
+|version
+|string
+|True
+a|Version of the label resource schema.
+
+
+|===
+
+
+[#metadata]
+[.api-collapsible-fifth-title]
+metadata
+
+Metadata associated with the system.
+
+
+
+//end collapsible .Definitions block
+====

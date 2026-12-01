@@ -1,0 +1,143 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/delete-vmdr-vcenters-network-mappings-.html'
+keywords: 'vcenter network,network mapping,delete network,remove mapping,delete vcenter,network resource'
+summary: 'Delete a network mapping in NetApp Console local deployment'
+---
+
+= Delete a network mapping in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes a network mapping in a local NetApp Console deployment. Use this to remove the entire persisted mapping document generated for network mapping resources.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/vmdr/vcenters/{id}/network-mappings/{network_mapping_id}`#
+
+== Usage notes
+
+Deletes the generated network-mapping resource and removes the whole persisted mapping document.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|ID of the source vCenter.
+
+* format: uuid
+
+
+|network_mapping_id
+|string
+|path
+|True
+a|Generated ID of the network mapping resource.
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 204, On success, the generated network-mapping resource is deleted and no response body is returned.
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

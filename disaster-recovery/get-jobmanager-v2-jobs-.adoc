@@ -1,0 +1,520 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-jobmanager-v2-jobs-.html'
+keywords: 'job details,retrieve job,job id,job fields,job types,include sub-jobs'
+summary: 'Retrieve a job in NetApp Console local deployment'
+---
+
+= Retrieve a job in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the details of a specific job in a NetApp Console local deployment. Use this to access comprehensive information about job status and parameters based on the job ID.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/jobmanager/v2/jobs/{jobId}`#
+
+== Usage notes
+
+Retrieves the job details by job ID. Omit `fields` or pass `+fields=**+` to receive the full legacy job record. Pass a comma-separated list of top-level job fields to return only those fields.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|jobId
+|string
+|path
+|True
+a|Unique identifier of the job
+
+* format: uuid
+
+
+|jobTypes
+|string
+|query
+|False
+a|Comma-separated list of job types to filter. Supported values: Backup, Compliance, Discovery, DRFailover, DRMigrate, DRFailback, DRTestFailover, DRTestTeardown, DRReplicationPlan, TenantOnboarding, DRCleanupSecondaryBackups, DRBackupRetention, Reconciliation, Reporting, DeleteApplicationMetadata, DRProtect
+
+
+|includeSubJobsAndTasks
+|boolean
+|query
+|False
+a|Flag to include sub-jobs and tasks in the response.
+
+* Default value:
+
+
+|fields
+|string
+|query
+|False
+a|Optional comma-separated top-level job response projection. Omit the parameter or use `+fields=**+` for the full legacy record. Computed `policyName` is not selectable. Computed `rerunPermissions` is returned only when requested. Selecting `subJobs` or `jobTasks` includes the requested collection even when `includeSubJobsAndTasks` is false.
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the full job details or, with an explicit `fields` projection, a response containing only the selected properties.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the job.
+
+
+|externalJobId
+|string
+|False
+a|External job identifier.
+
+
+|correlationId
+|string
+|False
+a|Correlation ID for tracking the job.
+
+
+|tenantId
+|string
+|False
+a|Tenant ID associated with the job.
+
+
+|accountId
+|string
+|False
+a|Account ID associated with the job.
+
+
+|workflowName
+|string
+|False
+a|Name of the workflow.
+
+
+|name
+|string
+|False
+a|Display name of the job.
+
+
+|createdTime
+|string
+|False
+a|Timestamp when the job was created.
+
+
+|modifiedTime
+|string
+|False
+a|Timestamp when the job was last modified.
+
+
+|userId
+|integer
+|False
+a|User ID who initiated the job.
+
+
+|createdBy
+|string
+|False
+a|Display name of the user who created the job, or Service Account for a job the system started or one created without a user. Older such jobs show SYSTEM or system.
+
+
+|startTime
+|string
+|False
+a|Timestamp when the job started.
+
+
+|jobStatus
+|string
+|False
+a|Current status of the job.
+
+
+|jobData
+|string
+|False
+a|JSON string containing additional job data.
+
+
+|jobType
+|string
+|False
+a|Type of the job.
+
+
+|pluginCode
+|string
+|False
+a|Plugin code for the job.
+
+
+|jobTimeoutMins
+|integer
+|False
+a|Job timeout in minutes.
+
+
+|subJobs
+|array[link:#JobDetailsResponse[JobDetailsResponse]]
+|False
+a|List of sub-jobs.
+
+
+|jobTasks
+|array[link:#JobTask[JobTask]]
+|False
+a|List of job tasks.
+
+
+|resourceType
+|string
+|False
+a|Type of resource.
+
+
+|maxJobsInQueue
+|integer
+|False
+a|Maximum number of jobs in queue.
+
+
+|tags
+|array[string]
+|False
+a|Tags associated with the job.
+
+
+|waitForJobIds
+|array[string]
+|False
+a|List of job IDs to wait for.
+
+
+|queueTimeoutMins
+|integer
+|False
+a|Queue timeout in minutes.
+
+
+|retryCount
+|integer
+|False
+a|Current retry count.
+
+
+|maxRetry
+|integer
+|False
+a|Maximum number of retries.
+
+
+|metadata
+|string
+|False
+a|Additional metadata for the job.
+
+
+|isSystemTriggered
+|boolean
+|False
+a|Indicates if the job was triggered by the system.
+
+
+|rerunPermissions
+|array[string]
+|False
+a|Computed and returned only when requested with `fields`. The permissions that start the job's workflow; any user with one of these permissions can rerun the job, regardless of who started it. Null when no user action starts the workflow, such as license or subscription usage reporting, which does not support rerun.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "4f1a1675-6c39-49fb-83d8-934e305b6c5e",
+  "externalJobId": "",
+  "correlationId": "e81b7e9a-c9de-42e8-a10b-86547c084de6",
+  "tenantId": "0b521798-7759-11f0-9123-2e629007cbd7",
+  "accountId": "1e3a4018-dbd6-4fb8-a611-3b6faf6e1c46",
+  "workflowName": "DR_License_Usage_Reporting_Compliance_Check",
+  "name": "Initiating DR license compliance check",
+  "createdTime": "2026-01-05T05:34:07.178Z",
+  "modifiedTime": "2026-01-05T05:34:07.178Z",
+  "userId": 0,
+  "createdBy": "Jane Doe",
+  "startTime": "2026-01-05T05:34:07.178Z",
+  "jobStatus": "Running",
+  "jobData": "{\"schedule_id\":\"ff771318-7f11-458d-8521-731fff7dcf7b\"}",
+  "jobType": "Compliance",
+  "pluginCode": "Virtualization",
+  "jobTimeoutMins": 30,
+  "subJobs": [
+    null
+  ],
+  "jobTasks": [
+    {
+      "correlationId": "e81b7e9a-c9de-42e8-a10b-86547c084de6",
+      "externalTaskId": "1582488d-0037-46a9-8ce5-a1693d881938",
+      "name": "Identify, summarize and report usage",
+      "status": "New",
+      "jobId": "4f1a1675-6c39-49fb-83d8-934e305b6c5e",
+      "parentJobTaskId": "",
+      "percentageComplete": 0,
+      "startTime": "2026-01-05T05:34:07.201Z",
+      "error": "",
+      "errorCode": "",
+      "resolution": "",
+      "visible": true,
+      "subTasks": [
+        null
+      ],
+      "parentJobType": "Backup"
+    }
+  ],
+  "resourceType": "None",
+  "maxJobsInQueue": 0,
+  "tags": [
+    "string"
+  ],
+  "waitForJobIds": [
+    "string"
+  ],
+  "queueTimeoutMins": 0,
+  "retryCount": 0,
+  "maxRetry": 0,
+  "metadata": "",
+  "isSystemTriggered": true,
+  "rerunPermissions": [
+    "dr:rp-create",
+    "dr:rp-update"
+  ]
+}
+====
+
+== Response
+
+```
+Status: 404, Job not found
+```
+
+== Response
+
+```
+Status: 500, Server error
+```
+
+== Error
+
+```
+Status: 400, Invalid fields query parameter.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#JobTask]
+[.api-collapsible-fifth-title]
+JobTask
+
+Job task details.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Correlation ID for tracking the task.
+
+
+|externalTaskId
+|string
+|False
+a|External task identifier.
+
+
+|name
+|string
+|False
+a|Name of the task.
+
+
+|status
+|string
+|False
+a|Current status of the task.
+
+
+|jobId
+|string
+|False
+a|Parent job ID.
+
+
+|parentJobTaskId
+|string
+|False
+a|Parent job task ID.
+
+
+|percentageComplete
+|integer
+|False
+a|Percentage of task completion.
+
+
+|startTime
+|string
+|False
+a|Timestamp when the task started.
+
+
+|error
+|string
+|False
+a|Error message if any.
+
+
+|errorCode
+|string
+|False
+a|Error code if any.
+
+
+|resolution
+|string
+|False
+a|Resolution for the error.
+
+
+|visible
+|boolean
+|False
+a|Indicates if the task is visible.
+
+
+|subTasks
+|array[link:#JobTask[JobTask]]
+|False
+a|List of sub-tasks.
+
+
+|parentJobType
+|string
+|False
+a|Parent job type.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

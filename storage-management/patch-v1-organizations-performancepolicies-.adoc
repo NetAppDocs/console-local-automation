@@ -116,7 +116,7 @@ Defined values are:
     "expectedLatency": 400,
     "peakIopsPerTb": 1800
   },
-  "description": "Updated configuration for performance workloads",
+  "description": "Updated configuration for performance workloads.",
   "name": "Updated Performance Policy",
   "tags": [
     {

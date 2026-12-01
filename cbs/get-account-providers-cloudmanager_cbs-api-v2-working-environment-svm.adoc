@@ -1,0 +1,214 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v2-working-environment-svm.html'
+summary: 'Retrieve a list of storage VMs in NetApp Console local deployment'
+---
+
+= Retrieve a list of storage VMs in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of storage VMs and their details, including the ID, name, and associated aggregate information. Use this to access detailed configurations and statuses of storage resources in a specific system.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/working-environment/{workingEnvironmentId}/svm`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves a list of storage VMs and their details from a specific system. This API retrieves the ID, name, and a list of aggregate objects that belongs to a storage VM. It also retrieves the aggregate disk type, aggregate tiering status, aggregate total size, and aggregate available size.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|svm
+|array[link:#svm[svm]]
+|False
+a|Storage VMs of the system
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "svm": [
+    {
+      "id": "string",
+      "name": "string",
+      "aggregates": [
+        {
+          "id": "string",
+          "name": "string",
+          "disktype": "string",
+          "snaplock-type": "string"
+        }
+      ]
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#aggregates]
+[.api-collapsible-fifth-title]
+aggregates
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the aggregate
+
+
+|name
+|string
+|False
+a|Name of the aggregate
+
+
+|disktype
+|string
+|False
+a|Disk type of the aggregate
+
+
+|is-tiered
+|boolean
+|False
+a|Whether the aggregate tiers data to object storage
+
+
+|totalsize
+|number
+|False
+a|Total size of the aggregate
+
+
+|available
+|number
+|False
+a|Available space of the aggregate
+
+
+|used
+|number
+|False
+a|Used space of the aggregate
+
+
+|snaplock-type
+|string
+|False
+a|SnapLock type of the aggregate
+
+
+|===
+
+
+[#svm]
+[.api-collapsible-fifth-title]
+svm
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the storage VM
+
+
+|name
+|string
+|False
+a|Name of the storage VM
+
+
+|aggregates
+|array[link:#aggregates[aggregates]]
+|False
+a|Aggregates of the storage VM
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

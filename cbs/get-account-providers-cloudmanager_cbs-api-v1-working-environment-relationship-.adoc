@@ -1,0 +1,313 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-relationship-.html'
+keywords: 'snapmirror replication,relationship details,volume relationship,source details,destination details,policy details'
+summary: 'List the relationship details associated with a volume SnapMirror replication in NetApp Console local deployment'
+---
+
+= List the relationship details associated with a volume SnapMirror replication in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the relationship details associated with a volume SnapMirror replication relationship. Use this to access comprehensive information about the source, destination, policy, status, health, transfer type, and relationship status.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/relationship/{relationshipId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Lists the relationship details associated with a volume SnapMirror replication relationship. The API returns the source details, destination details, policy details, status, health, transfer type, and relationship status details.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|relationshipId
+|string
+|path
+|True
+a|Relationship ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|UUID of the SnapMirror relationship
+
+
+|source
+|link:#source[source]
+|False
+a|Source of the relationship
+
+
+|destination
+|link:#destination[destination]
+|False
+a|Destination of the relationship
+
+
+|policy
+|link:#policy[policy]
+|False
+a|Policy of the relationship
+
+
+|state
+|string
+|False
+a|State of the SnapMirror relationship
+
+
+|healthy
+|string
+|False
+a|Whether the SnapMirror relationship is healthy
+
+
+|transfer
+|link:#transfer[transfer]
+|False
+a|Details of the last transfer
+
+
+|protection-status
+|string
+|False
+a|Protection status of the SnapMirror relationship
+
+
+|working-environment-id
+|string
+|False
+a|ID of the system
+
+
+|working-environment-name
+|string
+|False
+a|Name of the system
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "uuid": "string",
+  "source": {
+    "path": "string"
+  },
+  "destination": {
+    "path": "string"
+  },
+  "policy": {
+    "name": "string"
+  },
+  "state": "string",
+  "healthy": "string",
+  "transfer": {
+    "last-transfer-size": "string",
+    "last-transfer-duration": "string",
+    "lag": "string",
+    "end-time": "string",
+    "state": "string",
+    "throttle": "string"
+  },
+  "protection-status": "string",
+  "working-environment-id": "string",
+  "working-environment-name": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#source]
+[.api-collapsible-fifth-title]
+source
+
+Source of the relationship
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|path
+|string
+|False
+a|Path of the source volume
+
+
+|===
+
+
+[#destination]
+[.api-collapsible-fifth-title]
+destination
+
+Destination of the relationship
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|path
+|string
+|False
+a|Path of the destination volume
+
+
+|===
+
+
+[#policy]
+[.api-collapsible-fifth-title]
+policy
+
+Policy of the relationship
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the policy
+
+
+|===
+
+
+[#transfer]
+[.api-collapsible-fifth-title]
+transfer
+
+Details of the last transfer
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|last-transfer-size
+|string
+|False
+a|Size of the last transfer
+
+
+|last-transfer-duration
+|string
+|False
+a|Duration of the last transfer
+
+
+|lag
+|string
+|False
+a|Lag time of the relationship
+
+
+|end-time
+|string
+|False
+a|End time of the last transfer
+
+
+|state
+|string
+|False
+a|State of the last transfer
+
+
+|throttle
+|string
+|False
+a|Throttle of the transfers, in kilobytes per second
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

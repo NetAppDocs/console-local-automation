@@ -1,0 +1,193 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-replicationplans-vms-status.html'
+keywords: 'replication plan,vm status,virtual machine status,replication status,vmdr,vm replication'
+summary: 'Retrieve VM status in NetApp Console local deployment'
+---
+
+= Retrieve VM status in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves VM status for the specified replication plan. Use this to monitor the status of virtual machines in a local deployment scenario.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/replicationplans/{id}/vms/status`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|Replication plan ID
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the vm status.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|vm_statuses
+|array[link:#vm_statuses[vm_statuses]]
+|False
+a|List of virtual machine statuses.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "vm_statuses": [
+    {
+      "vm_id": "string",
+      "status": "string",
+      "replication_status": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#vm_statuses]
+[.api-collapsible-fifth-title]
+vm_statuses
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|vm_id
+|string
+|False
+a|Virtual machine ID
+
+
+|status
+|string
+|False
+a|VM status
+
+
+|replication_status
+|string
+|False
+a|Replication status
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

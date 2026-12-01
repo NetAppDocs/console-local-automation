@@ -1,0 +1,134 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/delete-vmdr-trident-resource-groups-.html'
+keywords: 'trident resource,resource groups,delete resource,disaster recovery,resource group id'
+summary: 'Delete a Trident resource group in NetApp Console local deployment'
+---
+
+= Delete a Trident resource group in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes the specified Trident resource group. Use this to manage resource groups effectively in a Disaster Recovery context.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/vmdr/trident/resource-groups/{rg_id}`#
+
+== Usage notes
+
+Required roles: Disaster Recovery Admin.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|rg_id
+|string
+|path
+|True
+a|Trident resource group UUID.
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 204, Deleted
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

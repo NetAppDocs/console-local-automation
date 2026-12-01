@@ -1,0 +1,104 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-nfs-data-lifs.html'
+keywords: 'nfs data lifs,storage vm,cloudmanager cbs,working environment,storage vm addresses'
+summary: 'Retrieve storage VM NFS data LIF addresses for a system in NetApp Console local deployment'
+---
+
+= Retrieve storage VM NFS data LIF addresses for a system in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the NFS data LIF addresses of a storage VM in a system. Use this to view the network interfaces available for NFS data access within a local NetApp Console deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/nfs-data-lifs`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|svm
+|string
+|query
+|True
+a|Storage VM name
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, NFS data LIF addresses of the storage VM
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|nfsDataLifs
+|array[string]
+|False
+a|NFS data LIF IP addresses
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "nfsDataLifs": [
+    "string"
+  ]
+}
+====
+

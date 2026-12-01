@@ -4,10 +4,10 @@ api: true
 explorer: false
 permalink: 'asset/get-organizations-fleets.html'
 keywords: 'organization fleets,fleet list,fleet details,fleet inventory,fleet overview'
-summary: 'List fleets in NetApp Console local deployment'
+summary: 'List fleets in an organization in NetApp Console local deployment'
 ---
 
-= List fleets in NetApp Console local deployment
+= List fleets in an organization in NetApp Console local deployment
 :imagesdir: ../media/
 
 [.lead]
@@ -148,7 +148,31 @@ a|Fleets in the collection.
     {
       "compliantSvmCount": 35,
       "compliantSystemCount": 6,
+      "counts": {
+        "eseries": {
+          "arrays": 1,
+          "pools": 2,
+          "volumeGroups": 3,
+          "volumes": 24
+        },
+        "ontap": {
+          "aggregates": 24,
+          "luns": 120,
+          "namespaces": 40,
+          "qtrees": 200,
+          "smbshares": 80,
+          "svms": 40,
+          "systems": 6,
+          "volumes": 3000
+        },
+        "storagegrid": {
+          "buckets": 12,
+          "grids": 1,
+          "tenants": 4
+        }
+      },
       "description": "Fleet for production environment.",
+      "eSeriesSystemCount": 1,
       "id": "7f2e8d4c-9b1a-4f5e-a3d6-2c8e5f7a9b4d",
       "metadata": {
         "modificationTimestamp": "2026-01-16T14:45:12.234567Z"
@@ -162,11 +186,13 @@ a|Fleets in the collection.
         }
       },
       "name": "fleet-01",
+      "ontapSystemCount": 6,
       "organizationId": "3b8f9e2a-7c4d-4e8f-a1b2-9d6e7f8a9b0c",
       "space": {
         "available": 395136991232000,
         "size": 527765581332480
       },
+      "storageGridSystemCount": 1,
       "svmCount": 40,
       "systemCount": 8,
       "type": "application/vnd.netapp.bxp.fleet",
@@ -176,7 +202,31 @@ a|Fleets in the collection.
     {
       "compliantSvmCount": 12,
       "compliantSystemCount": 2,
+      "counts": {
+        "eseries": {
+          "arrays": 0,
+          "pools": 0,
+          "volumeGroups": 0,
+          "volumes": 0
+        },
+        "ontap": {
+          "aggregates": 8,
+          "luns": 30,
+          "namespaces": 8,
+          "qtrees": 40,
+          "smbshares": 20,
+          "svms": 15,
+          "systems": 2,
+          "volumes": 150
+        },
+        "storagegrid": {
+          "buckets": 5,
+          "grids": 1,
+          "tenants": 2
+        }
+      },
       "description": "Fleet for development environment.",
+      "eSeriesSystemCount": 0,
       "id": "4e9c2f6a-8d5b-4c1e-a7f3-9b2e6d4c8a5f",
       "metadata": {
         "modificationTimestamp": "2026-01-16T14:47:38.891234Z"
@@ -190,11 +240,13 @@ a|Fleets in the collection.
         }
       },
       "name": "fleet-02",
+      "ontapSystemCount": 2,
       "organizationId": "3b8f9e2a-7c4d-4e8f-a1b2-9d6e7f8a9b0c",
       "space": {
         "available": 158548396492800,
         "size": 263882790666240
       },
+      "storageGridSystemCount": 1,
       "svmCount": 15,
       "systemCount": 3,
       "type": "application/vnd.netapp.bxp.fleet",
@@ -407,6 +459,187 @@ a|Content-type of the object.
 [%collapsible%closed]
 //Start collapsible Definitions block
 ====                
+[#eseries]
+[.api-collapsible-fifth-title]
+eseries
+
+Object counts for E-Series systems in the fleet.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|arrays
+|integer
+|False
+a|Number of E-Series arrays in the fleet.
+
+
+|pools
+|integer
+|False
+a|Number of E-Series pools in the fleet.
+
+
+|volumeGroups
+|integer
+|False
+a|Number of E-Series volume groups in the fleet.
+
+
+|volumes
+|integer
+|False
+a|Number of E-Series volumes in the fleet.
+
+
+|===
+
+
+[#ontap]
+[.api-collapsible-fifth-title]
+ontap
+
+Object counts for ONTAP systems in the fleet.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|aggregates
+|integer
+|False
+a|Number of aggregates in the fleet.
+
+
+|luns
+|integer
+|False
+a|Number of LUNs in the fleet.
+
+
+|namespaces
+|integer
+|False
+a|Number of NVMe namespaces in the fleet.
+
+
+|qtrees
+|integer
+|False
+a|Number of qtrees in the fleet. The qtree list API merges qtree and quota data.
+
+
+|smbshares
+|integer
+|False
+a|Number of SMB shares in the fleet.
+
+
+|svms
+|integer
+|False
+a|Number of SVMs in the fleet.
+
+
+|systems
+|integer
+|False
+a|Number of ONTAP systems in the fleet.
+
+* example: 3
+* format: int64
+* Min value: 0
+
+
+|volumes
+|integer
+|False
+a|Number of FlexVol and FlexGroup volumes in the fleet.
+
+
+|===
+
+
+[#storagegrid]
+[.api-collapsible-fifth-title]
+storagegrid
+
+Object counts for StorageGRID systems in the fleet.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|buckets
+|integer
+|False
+a|Number of StorageGRID buckets in the fleet.
+
+
+|grids
+|integer
+|False
+a|Number of StorageGRID grids in the fleet.
+
+
+|tenants
+|integer
+|False
+a|Number of StorageGRID tenants in the fleet.
+
+
+|===
+
+
+[#counts]
+[.api-collapsible-fifth-title]
+counts
+
+Object counts for the fleet, grouped by system type.
+Values match the corresponding individual list APIs for the same fleet.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|eseries
+|link:#eseries[eseries]
+|False
+a|Object counts for E-Series systems in the fleet.
+
+
+|ontap
+|link:#ontap[ontap]
+|False
+a|Object counts for ONTAP systems in the fleet.
+
+
+|storagegrid
+|link:#storagegrid[storagegrid]
+|False
+a|Object counts for StorageGRID systems in the fleet.
+
+
+|===
+
+
 [#common_1_0_inventory_metadata]
 [.api-collapsible-fifth-title]
 common_1.0_inventory_metadata
@@ -470,7 +703,7 @@ Throughput metrics for the fleet.
 |total
 |number
 |False
-a|The rate of throughput observed at the storage fleet in bytes per second.
+a|The rate of throughput observed at the storage fleet, in bytes per second.
 
 
 |===
@@ -522,13 +755,13 @@ Storage capacity for the fleet.
 |available
 |integer
 |False
-a|Available capacity for the fleet in bytes.
+a|Available capacity for the fleet, in bytes.
 
 
 |size
 |integer
 |False
-a|Total capacity for the fleet in bytes.
+a|Total capacity for the fleet, in bytes.
 
 
 |===
@@ -557,10 +790,23 @@ a|Number of SVMs in the fleet that are 100% security compliant.
 a|Number of systems in the fleet that are 100% security compliant.
 
 
+|counts
+|link:#counts[counts]
+|False
+a|Object counts for the fleet, grouped by system type.
+Values match the corresponding individual list APIs for the same fleet.
+
+
 |description
 |string
 |False
 a|Description for the fleet.
+
+
+|eSeriesSystemCount
+|integer
+|False
+a|Number of E-Series systems in the fleet.
 
 
 |id
@@ -587,6 +833,15 @@ a|Performance metrics for the fleet.
 a|Fleet name.
 
 
+|ontapSystemCount
+|integer
+|False
+a|Number of ONTAP systems in the fleet.
+
+* example: 3
+* format: int64
+
+
 |organizationId
 |string
 |False
@@ -599,6 +854,12 @@ a|Identifier for an organization.
 a|Storage capacity for the fleet.
 
 
+|storageGridSystemCount
+|integer
+|False
+a|Number of StorageGRID systems in the fleet.
+
+
 |svmCount
 |number
 |False
@@ -608,7 +869,7 @@ a|Number of SVMs in the fleet.
 |systemCount
 |integer
 |False
-a|Number of systems in the fleet.
+a|Number of systems in the fleet across all system types.
 
 
 |type

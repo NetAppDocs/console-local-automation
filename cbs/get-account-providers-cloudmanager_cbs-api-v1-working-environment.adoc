@@ -1,0 +1,202 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment.html'
+keywords: 'systems details,cloud manager,working environment,ontap version,cloud provider,provider account'
+summary: 'Retrieve systems in NetApp Console local deployment'
+---
+
+= Retrieve systems in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of systems in a NetApp Console local deployment, providing details such as name, region, status, type, and more. Use this to access comprehensive system information for monitoring and management purposes.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves a list of systems and their details. This API endpoint retrieves the name, region, status, type, cloud-provider, provider-accountId, ontap-version, and total-volumes-count information.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|partial
+|boolean
+|query
+|False
+a|Returns only a partial response without volumes count for systems
+
+
+|cache
+|boolean
+|query
+|False
+a|Return systems with minimal fields using cache by default, if not found in cache triggers live call to fetch details
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment
+|array[link:#working-environment[working-environment]]
+|False
+a|Systems
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "working-environment": [
+    {
+      "id": "string",
+      "cluster-uuid": "string",
+      "name": "string",
+      "error": "string",
+      "region": "string",
+      "status": "string",
+      "ontap-version": "string",
+      "type": "string",
+      "provider": "string",
+      "total-volumes-count": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#working-environment]
+[.api-collapsible-fifth-title]
+working-environment
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the system
+
+
+|cluster-uuid
+|string
+|False
+a|UUID of the ONTAP cluster of the system
+
+
+|name
+|string
+|False
+a|Name of the system
+
+
+|error
+|string
+|False
+a|Error that occurred while the system was retrieved
+
+
+|region
+|string
+|False
+a|Region of the system
+
+
+|status
+|string
+|False
+a|Status of the system
+
+
+|ontap-version
+|string
+|False
+a|ONTAP version of the system
+
+
+|type
+|string
+|False
+a|Type of the system
+
+
+|provider
+|string
+|False
+a|Object storage provider used for the backups of the system
+
+
+|total-volumes-count
+|string
+|False
+a|Total number of volumes in the system
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

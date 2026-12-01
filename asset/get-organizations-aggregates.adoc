@@ -177,6 +177,11 @@ a|Aggregates in the collection.
       },
       "clusterPersonality": "UNIFIED_ONTAP",
       "diskCount": 12,
+      "failedDiskCount": 0,
+      "homeNode": {
+        "id": "g3f4e5d6-7890-12cd-ef03-456789012cde",
+        "name": "node-01"
+      },
       "id": "c08d213b-3c38-4c07-bde0-852ef821b815",
       "inactiveDataReporting": {
         "enabled": true
@@ -204,6 +209,7 @@ a|Aggregates in the collection.
       },
       "organizationId": "a1b2c3d4-5678-90ab-cdef-1234567890ab",
       "raidGroupCount": 2,
+      "raidStatus": "NORMAL",
       "security": {
         "driveProtectionEnabled": false,
         "isEncrypted": true,
@@ -222,6 +228,8 @@ a|Aggregates in the collection.
           "cloudTargetCount": 2,
           "used": 5755813888
         },
+        "daysToFull": 45,
+        "daysToFullStatus": "PROJECTED",
         "efficiencyWithoutSnapshots": {
           "logicalUsed": 549755813888,
           "ratio": 1
@@ -258,6 +266,11 @@ a|Aggregates in the collection.
       },
       "clusterPersonality": "UNIFIED_ONTAP",
       "diskCount": 24,
+      "failedDiskCount": 0,
+      "homeNode": {
+        "id": "h4g5f6e7-8901-23de-f014-567890123def",
+        "name": "node-02"
+      },
       "id": "d19e324c-4d4f-5d18-cef1-963fg932c926",
       "inactiveDataReporting": {
         "enabled": false
@@ -285,6 +298,7 @@ a|Aggregates in the collection.
       },
       "organizationId": "a1b2c3d4-5678-90ab-cdef-1234567890ab",
       "raidGroupCount": 3,
+      "raidStatus": "NORMAL",
       "security": {
         "driveProtectionEnabled": true,
         "isEncrypted": true,
@@ -303,6 +317,8 @@ a|Aggregates in the collection.
           "cloudTargetCount": 2,
           "used": 5755813888
         },
+        "daysToFull": 212,
+        "daysToFullStatus": "PROJECTED",
         "efficiencyWithoutSnapshots": {
           "logicalUsed": 879609302220,
           "ratio": 1.25
@@ -659,6 +675,35 @@ a|Cluster name.
 |===
 
 
+[#node_1_0_reference]
+[.api-collapsible-fifth-title]
+node_1.0_reference
+
+Reference to an ONTAP node.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Identifier of the node.
+
+
+|name
+|string
+|False
+a|Node name.
+
+
+|===
+
+
 [#inactiveDataReporting]
 [.api-collapsible-fifth-title]
 inactiveDataReporting
@@ -813,35 +858,6 @@ a|The remaining expected IOPS capacity available on the aggregate.
 |link:#throughput[throughput]
 |False
 a|Throughput metrics for the aggregate.
-
-
-|===
-
-
-[#node_1_0_reference]
-[.api-collapsible-fifth-title]
-node_1.0_reference
-
-Reference to an ONTAP node.
-
-
-[cols=4*,options=header]
-|===
-|Name
-|Type
-|Required
-|Description
-
-|id
-|string
-|False
-a|Identifier of the node.
-
-
-|name
-|string
-|False
-a|Node name.
 
 
 |===
@@ -1057,6 +1073,25 @@ a|Capacity information for the aggregate's local block storage.
 a|Capacity information for cloud storage attached to the aggregate.
 
 
+|daysToFull
+|integer
+|False
+a|Estimated number of days until the aggregate runs out of free physical space, based on how fast its used space is growing.
+Returned only when `daysToFullStatus` is "PROJECTED".
+
+
+|daysToFullStatus
+|string
+|False
+a|Indicates whether a "days to full" estimate is available for the aggregate.
+Defined values are:
+
+* "PROJECTED" - An estimate is available in `daysToFull`.
+* "STABLE" - The aggregate is not expected to fill within a year.
+* "LEARNING" - There is not enough recent data to estimate yet. A newly added aggregate needs about 10 days of data. This status can also appear after a gap in data collection.
+* "NOT_REPORTING" - Data is not being received for the aggregate.
+
+
 |efficiencyWithoutSnapshots
 |link:#efficiencyWithoutSnapshots[efficiencyWithoutSnapshots]
 |False
@@ -1133,6 +1168,20 @@ Defined values are:
 a|Number of disks in the aggregate.
 
 
+|failedDiskCount
+|integer
+|False
+a|Number of broken disks currently belonging to this aggregate.
+
+
+|homeNode
+|link:#node_1_0_reference[node_1.0_reference]
+|False
+a|Reference to an ONTAP node.
+
+* x-tag: Node
+
+
 |id
 |string
 |False
@@ -1180,6 +1229,20 @@ a|Identifier for an organization.
 |number
 |False
 a|Number of RAID groups in the aggregate.
+
+
+|raidStatus
+|string
+|False
+a|The RAID status of the aggregate.
+Defined values are:
+
+* "NORMAL"
+* "DEGRADED"
+* "RESYNCING"
+* "RECONSTRUCT"
+* "CHECKING"
+* "UNKNOWN"
 
 
 |security

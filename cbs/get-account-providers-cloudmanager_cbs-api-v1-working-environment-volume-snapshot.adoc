@@ -1,0 +1,212 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot.html'
+keywords: 'snapshot details,volume snapshot,system volume,working environment,snapshot list'
+summary: 'Retrieve a list of snapshot details for a volume in NetApp Console local deployment'
+---
+
+= Retrieve a list of snapshot details for a volume in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of snapshot details for a specified volume in a local deployment. Use this to obtain information about snapshots within a particular system for management and analysis purposes.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves a list of snapshot details pertaining to a specific volume in a particular system. The system ID, volume ID, and snapshot ID are passed as parameters for the REST API call. You can query by passing parameters to specify the maximum number of records that should be returned, the next subsequent snapshot UUID to get results from, and the next `CP-COUNT` from where the results should be fetched.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|max-records
+|number
+|query
+|False
+a|Maximum records to return
+
+
+|cursor
+|string
+|query
+|False
+a|Next snapshot UUID to get results from
+
+
+|cp-count
+|number
+|query
+|False
+a|Next CP count to get results from
+
+
+|include-indexing-status
+|boolean
+|query
+|False
+a|Include the field named indexing-status on each snapshot in the response
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|volumeId
+|string
+|path
+|True
+a|Volume ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|snapshot
+|array[link:#snapshot[snapshot]]
+|False
+a|Snapshots
+
+
+|num-records
+|number
+|False
+a|Number of records returned
+
+
+|cursor
+|string
+|False
+a|Value to pass as the cursor to get the next set of results
+
+
+|cp-count
+|number
+|False
+a|Value to pass to get the next set of snapshots
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "snapshot": [
+    {
+      "id": "string",
+      "name": "string",
+      "indexing-status": "string"
+    }
+  ],
+  "cursor": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#snapshot]
+[.api-collapsible-fifth-title]
+snapshot
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the snapshot
+
+
+|name
+|string
+|False
+a|Name of the snapshot
+
+
+|size
+|number
+|False
+a|Size of the snapshot
+
+
+|creation-time
+|number
+|False
+a|Creation time of the snapshot
+
+
+|indexing-status
+|string
+|False
+a|Indicates whether the snapshot has been indexed by the Indexed Catalog. Returned only for catalogs running version 2 indexing, and only when the name of the volume is known. A snapshot the catalog does not account for, including when the catalog cannot be reached, is reported as `NOT_INDEXED`.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

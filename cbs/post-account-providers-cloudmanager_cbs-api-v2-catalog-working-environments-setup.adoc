@@ -1,0 +1,142 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v2-catalog-working-environments-setup.html'
+keywords: 'cataloging service,storagegrid configuration,duckdb enablement,working environment,cloudmanager cbs'
+summary: 'Configure a service in NetApp Console local deployment'
+---
+
+= Configure a service in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Configures the service to include an indexed cataloging service with DuckDB for StorageGRID. Use this to manage and organize data efficiently in a local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/catalog/working-environments/{workingEnvironmentId}/setup`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+It enables the DuckDB for StorageGRID.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|workingEnvironmentId
+|string
+|False
+a|System that owns the NFS volume to mount for the catalog. It can differ from the system where indexing is enabled. Required when no catalog volume is mounted. When a catalog volume is already mounted, that volume is reused and the selection is ignored.
+
+
+|nfsDataLifToMount
+|string
+|False
+a|NFS server data LIF IP address. Required when no catalog volume is mounted.
+
+
+|volumeId
+|string
+|False
+a|ONTAP volume file-system-id of the catalog volume. Required when no catalog volume is mounted.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "workingEnvironmentId": "string",
+  "nfsDataLifToMount": "string",
+  "volumeId": "string"
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

@@ -1,0 +1,579 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'asset/get-organizations-fleets---labels-.html'
+keywords: 'label assignment,retrieve label,fleet resource,system label,resource label,system resource'
+summary: 'Retrieve a label assignment on a resource of a system in a fleet in NetApp Console local deployment'
+---
+
+= Retrieve a label assignment on a resource of a system in a fleet in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a label assignment on a resource of a system within a fleet. Use this to view the specific label configuration associated with that resource.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/organizations/{organization_id}/fleets/{fleet_id}/{system_type}/{system_id}/{resource_type}/{resource_id}/labels/{label_id}`#
+
+== Usage notes
+
+Retrieves the specified label assignment on a resource of a system that belongs to the specified fleet.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Identifier for an organization.
+
+
+|fleet_id
+|string
+|path
+|True
+a|Identifier for a fleet.
+
+
+|system_type
+|string
+|path
+|True
+a|URL segment for the system kind that owns the label assignment.
+Defined values are:
+
+* "clusters"
+* "systems"
+* "grids"
+* "eseriesarrays"
+
+
+|system_id
+|string
+|path
+|True
+a|Identifier of the system.
+
+
+|resource_type
+|string
+|path
+|True
+a|URL segment for the child resource that owns the label assignment.
+Defined values are:
+
+* "svms"
+* "volumes"
+* "luns"
+* "eseriesvolumes"
+* "systemluns"
+Allowed values depend on system_type:
+* "systems": "systemluns"
+* "clusters": "svms", "volumes", "luns"
+* "eseriesarrays": "eseriesvolumes"
+
+
+|resource_id
+|string
+|path
+|True
+a|Identifier of the child resource named by resource_type.
+
+
+|label_id
+|string
+|path
+|True
+a|Identifier for a label assignment.
+
+
+|include
+|string
+|query
+|False
+a|Specifies which fields should be returned when listing a collection.
+
+URL examples: "include=id", "include=id,name"
+
+OpenAPI examples: "id"
+
+
+|===
+
+== Response
+
+```
+Status: 200, OK
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier of this label instance.
+
+
+|inheritedFromField
+|string
+|False
+a|Dotted field name of the parent object this label was inherited from, such as
+svm.name, cluster.name, or volume.name. Present when isInherited is true.
+
+
+|isInherited
+|boolean
+|False
+a|True when this label arrived via parent-to-child cascade.
+
+
+|isOverride
+|boolean
+|False
+a|True when this object's value for the key wins over an inherited parent value.
+
+
+|key
+|string
+|False
+a|Catalog key of the label.
+
+
+|keyLower
+|string
+|False
+a|The lowercase value of the `key` field. Useful for case-insensitive filtering.
+
+
+|metadata
+|link:#label_1_0_metadata[label_1.0_metadata]
+|False
+a|Metadata associated with a label.
+
+
+|provenance
+|string
+|False
+a|Specifies how this label is assigned.
+Defined values are:
+
+* "MANUAL" - Assigned by a user on this object.
+* "RULE" - Applied by a labeling rule (including when inherited onto a child).
+
+
+|ruleId
+|string
+|False
+a|Identifier of the labeling rule that applied this label. Present when provenance is RULE.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.label"
+
+
+|value
+|string
+|False
+a|Value of the label.
+
+
+|valueLower
+|string
+|False
+a|The lowercase value of the `value` field. Useful for case-insensitive filtering.
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+  "isInherited": false,
+  "isOverride": false,
+  "key": "Site",
+  "keyLower": "site",
+  "metadata": {
+    "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+    "creationTimestamp": "2022-10-06T20:58:16.305662Z",
+    "modificationTimestamp": "2022-10-06T20:58:16.305662Z",
+    "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+  },
+  "provenance": "MANUAL",
+  "type": "application/vnd.netapp.bxp.label",
+  "value": "RTP",
+  "valueLower": "rtp",
+  "version": "1.0"
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Error
+
+```
+Status: 404, Not found
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The collection specified in the request URI wasn't found.",
+  "status": "404",
+  "title": "Collection not found",
+  "type": "https://bluexp.netapp.io/problems/2"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#label_1_0_metadata]
+[.api-collapsible-fifth-title]
+label_1.0_metadata
+
+Metadata associated with a label.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,333 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-sites.html'
+keywords: 'create site,site settings,new site,site location,vmdr site'
+summary: 'Create a site in NetApp Console local deployment'
+---
+
+= Create a site in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Creates a site with specified settings for disaster recovery configurations. Use this endpoint to establish a new site in your NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/sites`#
+
+== Usage notes
+
+This request returns a location of the newly created site object.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the site is created. Do not provide this in the request body.
+
+
+|name
+|string
+|False
+a|Name of the site.
+
+
+|type
+|string
+|False
+a|Type of the site.
+
+
+|region
+|string
+|False
+a|Region of the site.
+
+
+|vcenters
+|array[link:#VmdrSiteVcenterRef[VmdrSiteVcenterRef]]
+|False
+a|Type of the site.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "name": "prodsite",
+  "type": "onpremise",
+  "region": "us-east",
+  "vcenters": "aws"
+}
+====
+
+== Response
+
+```
+Status: 201, On success, resource path will be returned.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the Disaster Recovery resource
+
+
+|discovery_job_id
+|string
+|False
+a|Unique identifier for the discovery job.
+
+
+|discovery_status
+|string
+|False
+a|Status of the discovery that starts after registration (None, Running, Failed, or Completed).
+
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "discovery_job_id": "string",
+  "discovery_status": "string",
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#VmdrSiteVcenterRef]
+[.api-collapsible-fifth-title]
+VmdrSiteVcenterRef
+
+vCenter object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the vCenter is registered.
+
+
+|host_name
+|string
+|False
+a|vCenter IP address.
+
+
+|vm_count
+|integer
+|False
+a|Number of virtual machines in the vCenter.
+
+
+|datastore_count
+|integer
+|False
+a|Number of datatstores in the vCenter.
+
+
+|resource_groups_count
+|integer
+|False
+a|Number of resource groups.
+
+
+|===
+
+
+[#VmdrSite]
+[.api-collapsible-fifth-title]
+VmdrSite
+
+Creatable and modifiable parameters of a site can be set using this object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the site is created. Do not provide this in the request body.
+
+
+|name
+|string
+|False
+a|Name of the site.
+
+
+|type
+|string
+|False
+a|Type of the site.
+
+
+|region
+|string
+|False
+a|Region of the site.
+
+
+|vcenters
+|array[link:#VmdrSiteVcenterRef[VmdrSiteVcenterRef]]
+|False
+a|Type of the site.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -49,26 +49,68 @@ sidebar:
         url: "/agentic/get-supportedproviders-.html"
   - title: Alerts
     entries:
-    - title: Retrieve an alert
-      url: "/alerts/get-alerts-.html"
-    - title: List all alerts for an organization
-      url: "/alerts/get-organizations-alerts.html"
-    - title: Retrieve a summary of alert counts for an organization
-      url: "/alerts/get-organizations-alertsummary.html"
-    - title: Retrieve a time-series trend of alert counts for an organization
-      url: "/alerts/get-organizations-alerttrends.html"
-    - title: List all alerts for a fleet
-      url: "/alerts/get-organizations-fleets-alerts.html"
-    - title: Retrieve a summary of the alert counts for a fleet
-      url: "/alerts/get-organizations-fleets-alertsummary.html"
-    - title: Retrieve a time-series trend of alert counts for a fleet
-      url: "/alerts/get-organizations-fleets-alerttrends.html"
-    - title: List all alerts for a system
-      url: "/alerts/get-organizations-systems-alerts.html"
-    - title: Retrieve a summary of the alert counts for a system
-      url: "/alerts/get-organizations-systems-alertsummary.html"
-    - title: Retrieve a time-series trend of alert counts for a system
-      url: "/alerts/get-organizations-systems-alerttrends.html"
+    - title: List all events or return an event summary for an organization
+      url: "/alerts/get-organizations-events.html"
+    - title: List all events or return an event summary for a system
+      url: "/alerts/get-organizations-systems-events.html"
+    - title: List all events or return an event summary for a fleet
+      url: "/alerts/get-organizations-fleets-events.html"
+    - title: Create or replace events for an organization
+      url: "/alerts/patch-organizations-events.html"
+    - title: Alert
+      entries:
+      - title: Retrieve an alert
+        url: "/alerts/get-alerts-.html"
+      - title: List all alert rules for an organization
+        url: "/alerts/get-organizations-alert-rules.html"
+      - title: Update the alert rule state and thresholds for an organization
+        url: "/alerts/patch-organizations-alert-rules.html"
+      - title: List all alerts for an organization
+        url: "/alerts/get-organizations-alerts.html"
+      - title: Create or replace alerts for an organization
+        url: "/alerts/patch-organizations-alerts.html"
+      - title: Retrieve a summary of alert counts for an organization
+        url: "/alerts/get-organizations-alertsummary.html"
+      - title: Retrieve a time-series trend of alert counts for an organization
+        url: "/alerts/get-organizations-alerttrends.html"
+      - title: List all event rules for an organization
+        url: "/alerts/get-organizations-event-rules.html"
+      - title: List all alerts for a fleet
+        url: "/alerts/get-organizations-fleets-alerts.html"
+      - title: Retrieve a summary of the alert counts for a fleet
+        url: "/alerts/get-organizations-fleets-alertsummary.html"
+      - title: Retrieve a time-series trend of alert counts for a fleet
+        url: "/alerts/get-organizations-fleets-alerttrends.html"
+      - title: List all alerts for a system
+        url: "/alerts/get-organizations-systems-alerts.html"
+      - title: Retrieve a summary of the alert counts for a system
+        url: "/alerts/get-organizations-systems-alertsummary.html"
+      - title: Retrieve a time-series trend of alert counts for a system
+        url: "/alerts/get-organizations-systems-alerttrends.html"
+  - title: Autonomous Engine
+    entries:
+    - title: Catalog
+      entries:
+      - title: Retrieve the supported services and rules catalog
+        url: "/autonomous-engine/get-catalog.html"
+    - title: Health
+      entries:
+      - title: Retrieve the service health status
+        url: "/autonomous-engine/get-health.html"
+    - title: Policies
+      entries:
+      - title: Delete all rule policies for a storage class
+        url: "/autonomous-engine/delete-organizations-storage-classes-rules.html"
+      - title: List stored rule policies for a storage class
+        url: "/autonomous-engine/get-organizations-storage-classes-rules.html"
+      - title: Create a storage class rule policy
+        url: "/autonomous-engine/post-organizations-storage-classes-rules.html"
+      - title: Delete a storage class rule policy
+        url: "/autonomous-engine/delete-organizations-storage-classes-rules-.html"
+      - title: Retrieve a storage class rule policy
+        url: "/autonomous-engine/get-organizations-storage-classes-rules-.html"
+      - title: Update a storage class rule policy
+        url: "/autonomous-engine/patch-organizations-storage-classes-rules-.html"
   - title: Assets
     entries:
     - title: Aggregate
@@ -85,16 +127,70 @@ sidebar:
         url: "/asset/get-organizations-fleets-clusters.html"
       - title: List clusters in a folder
         url: "/asset/get-organizations-folders-clusters.html"
+    - title: E-series array
+      entries:
+      - title: List E-Series arrays in an organization
+        url: "/asset/get-organizations-eseriesarrays.html"
+      - title: List E-Series arrays in a fleet
+        url: "/asset/get-organizations-fleets-eseriesarrays.html"
+    - title: E-series volume
+      entries:
+      - title: List E-Series volumes in an organization
+        url: "/asset/get-organizations-eseriesvolumes.html"
+      - title: List E-Series volumes in a fleet
+        url: "/asset/get-organizations-fleets-eseriesvolumes.html"
     - title: Fleet
       entries:
-      - title: List fleets
+      - title: List fleets in an organization
         url: "/asset/get-organizations-fleets.html"
     - title: LUN
       entries:
-      - title: List LUNs
+      - title: List LUNs in a fleet
         url: "/asset/get-organizations-fleets-luns.html"
       - title: List LUNs in an organization
         url: "/asset/get-organizations-luns.html"
+    - title: Label
+      entries:
+      - title: List labels on a resource in an organization
+        url: "/asset/get-organizations---labels.html"
+      - title: Replace manual labels on a resource in an organization
+        url: "/asset/patch-organizations---labels.html"
+      - title: Create a label assignment in an organization
+        url: "/asset/post-organizations---labels.html"
+      - title: Delete a label assignment in an organization
+        url: "/asset/delete-organizations---labels-.html"
+      - title: Retrieve a label assignment in an organization
+        url: "/asset/get-organizations---labels-.html"
+      - title: List labels on a system in an organization
+        url: "/asset/get-organizations--labels.html"
+      - title: Replace manual labels on a system in an organization
+        url: "/asset/patch-organizations--labels.html"
+      - title: Create a label assignment on a system in an organization
+        url: "/asset/post-organizations--labels.html"
+      - title: Delete a label assignment on a system
+        url: "/asset/delete-organizations--labels-.html"
+      - title: Retrieve a label assignment on a system
+        url: "/asset/get-organizations--labels-.html"
+      - title: List labels on a resource of a system in a fleet
+        url: "/asset/get-organizations-fleets---labels.html"
+      - title: Replace manual labels on a resource of a system in a fleet
+        url: "/asset/patch-organizations-fleets---labels.html"
+      - title: Create a label assignment on a resource of a system in a fleet
+        url: "/asset/post-organizations-fleets---labels.html"
+      - title: Delete a label assignment on a resource of a system in a fleet
+        url: "/asset/delete-organizations-fleets---labels-.html"
+      - title: Retrieve a label assignment on a resource of a system in a fleet
+        url: "/asset/get-organizations-fleets---labels-.html"
+      - title: List labels on a system in a fleet
+        url: "/asset/get-organizations-fleets--labels.html"
+      - title: Replace manual labels on a system in a fleet
+        url: "/asset/patch-organizations-fleets--labels.html"
+      - title: Create a label assignment on a system in a fleet
+        url: "/asset/post-organizations-fleets--labels.html"
+      - title: Delete a label assignment on a system in a fleet
+        url: "/asset/delete-organizations-fleets--labels-.html"
+      - title: Retrieve a label assignment on a system in a fleet
+        url: "/asset/get-organizations-fleets--labels-.html"
     - title: Namespace
       entries:
       - title: List NVMe namespaces in a fleet
@@ -143,6 +239,42 @@ sidebar:
         url: "/asset/get-organizations-fleets-svms.html"
       - title: List SVMs in an organization
         url: "/asset/get-organizations-svms.html"
+    - title: StorageGRID
+      entries:
+      - title: List StorageGRID grids in a fleet
+        url: "/asset/get-organizations-fleets-grids.html"
+      - title: List StorageGRID grids in an organization
+        url: "/asset/get-organizations-grids.html"
+    - title: StorageGRID node
+      entries:
+      - title: List StorageGRID nodes in a fleet
+        url: "/asset/get-organizations-fleets-gridnodes.html"
+      - title: List StorageGRID nodes in an organization
+        url: "/asset/get-organizations-gridnodes.html"
+    - title: StorageGRID tenant
+      entries:
+      - title: List StorageGRID tenant accounts in a fleet
+        url: "/asset/get-organizations-fleets-gridtenants.html"
+      - title: List StorageGRID tenant accounts in an organization
+        url: "/asset/get-organizations-gridtenants.html"
+    - title: System
+      entries:
+      - title: List systems in a fleet
+        url: "/asset/get-organizations-fleets-systems.html"
+      - title: List systems in an organization
+        url: "/asset/get-organizations-systems.html"
+    - title: System LUN
+      entries:
+      - title: List LUNs in a fleet
+        url: "/asset/get-organizations-fleets-systemluns.html"
+      - title: List LUNs in an organization
+        url: "/asset/get-organizations-systemluns.html"
+    - title: System node
+      entries:
+      - title: List system nodes in a fleet
+        url: "/asset/get-organizations-fleets-systemnodes.html"
+      - title: List system nodes in an organization
+        url: "/asset/get-organizations-systemnodes.html"
     - title: Timeseries
       entries:
       - title: Run a MetricsQL query for systems in the specified fleet
@@ -159,20 +291,623 @@ sidebar:
         url: "/asset/get-organizations-fleets-volumes.html"
       - title: List volumes in an organization
         url: "/asset/get-organizations-volumes.html"
+  - title: Backup and Recovery
+    entries:
+    - title: Backup
+      entries:
+      - title: Retrieve system details
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment.html"
+      - title: Retrieve the details of all systems that are backed up
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v2-backup-working-environment.html"
+      - title: Retrieve specific system details
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-.html"
+      - title: Unregister a system and delete its backups
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-.html"
+      - title: Retrieve the backup status
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-status.html"
+      - title: Modify the backup configuration
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-.html"
+      - title: Retrieve volume information
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-.html"
+      - title: Modify a backed up volume
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-.html"
+      - title: Remove backup settings
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-.html"
+      - title: Enable backup for a volume (v3)
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v3-backup-working-environment-volume-.html"
+      - title: Retrieve volume details
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume.html"
+      - title: Modify multiple backed up volumes
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume.html"
+      - title: Retrieve specific snapshot information for a volume
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot-.html"
+      - title: Delete a snapshot
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot-.html"
+      - title: Retrieve volume snapshot information
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot.html"
+      - title: Delete all snapshots (volume)
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot.html"
+      - title: Retrieve a list of snapshots using the account ID
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-snapshot.html"
+      - title: Delete all snapshots (system)
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v2-backup-working-environment-snapshot.html"
+      - title: Retrieve volume snapshot information for a system
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-snapshot.html"
+      - title: Unregister a system and retain its backups
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-working-environment-forget-working-environment.html"
+    - title: Catalog
+      entries:
+      - title: Configure a service
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v2-catalog-working-environments-setup.html"
+      - title: Re-index the catalog for all systems in an account
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v2-catalog-re-index.html"
+      - title: Return the catalog setup status of an account
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v2-catalog-setup-status.html"
+      - title: Unmount the catalog volume
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v2-catalog-unmount.html"
+      - title: Search a specific file
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-catalog-search.html"
+      - title: Search for a specific file (on premises)
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-catalog-search-job.html"
+      - title: Retrieve snapshots
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-catalog-snapshots.html"
+      - title: Enable or disable the service
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v1-catalog-working-environments-.html"
+    - title: Configuration
+      entries:
+      - title: Modify the configuration
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v1-configurations.html"
+      - title: Retrieve the configuration value for the specified key
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-configurations-.html"
+    - title: Features
+      entries:
+      - title: Retrieve a list of features which are enabled or disabled for the account
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-feature-flags.html"
+    - title: Job
+      entries:
+      - title: Retrieve jobs
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-job.html"
+      - title: Retrieve particular job details
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-job-.html"
+    - title: License
+      entries:
+      - title: Retrieve license validity
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-license-working-environment-.html"
+      - title: Verify the valid licenses in a system
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-license-working-environment-validity.html"
+    - title: Migration
+      entries:
+      - title: Validate migration operations
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-migration-validate.html"
+      - title: Trigger backup migration
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-migration.html"
+    - title: Object storage
+      entries:
+      - title: Create a bucket for a cloud provider
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-object-storage.html"
+      - title: Modify bucket properties for a cloud provider
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v1-object-storage.html"
+      - title: Retrieve buckets for a cloud provider
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-object-storage-.html"
+      - title: Retrieve a bucket for a cloud provider
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-object-storage-provider.html"
+    - title: Panoramic protection
+      entries:
+      - title: Activate comprehensive protection in a system (v1)
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-.html"
+      - title: Modify the comprehensive protection configuration in a system (v2)
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-.html"
+      - title: Enable comprehensive panoramic protection for multiple volumes (v1)
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-volume.html"
+      - title: Modify comprehensive protection for multiple volumes (v1)
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v1-panoramic-protection-working-environment-volume.html"
+      - title: Enable comprehensive panoramic protection for multiple volumes (v2)
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-volume.html"
+      - title: Modify panoramic protection settings for multiple volumes (v2)
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v2-panoramic-protection-working-environment-volume.html"
+    - title: Ransomware scan
+      entries:
+      - title: Initiate a ransomware scan
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-ransomware-working-environment-volume-snapshot-.html"
+    - title: Replication
+      entries:
+      - title: Perform an action on a volume with SnapMirror replication
+        url: "/cbs/patch-account-providers-cloudmanager_cbs-api-v1-replication-working-environment-relationship.html"
+    - title: Report
+      entries:
+      - title: Generate an inventory report
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-report.html"
+      - title: Retrieve inventory report data
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-report-job-.html"
+      - title: Retrieve the local snapshots report
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-report-snapshot-job-.html"
+      - title: Retrieve replication report data
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-report-replication-job-.html"
+    - title: Restore
+      entries:
+      - title: Perform a volume and file-level restore (v2)
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v2-restore.html"
+      - title: Perform a volume, file, and folder-level restore operation (v3)
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v3-restore.html"
+      - title: Revert a snapshot for a volume
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-revert-working-environment-volume-.html"
+    - title: SFR
+      entries:
+      - title: Start a file and folder explore operation (v1)
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-file-explore-start.html"
+      - title: Retrieve a list of files and folders
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-snapshot-file-explore-list.html"
+      - title: Retrieve the file and folder status
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-snapshot-files-status.html"
+    - title: StorageGRID
+      entries:
+      - title: Retrieve the StorageGRID server version
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-sg-version.html"
+      - title: Discover a new StorageGRID WebScale server
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-sg.html"
+      - title: Save StorageGRID credentials
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-sg-credentials-working-environment-.html"
+      - title: Retrieve a list of StorageGRID buckets
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-sg-buckets.html"
+      - title: Retrieve details of a bucket from the StorageGRID server
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-sg-buckets-.html"
+      - title: List StorageGRID servers
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v2-sg.html"
+      - title: Register new StorageGRID credentials
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v2-sg-credentials.html"
+      - title: Update StorageGRID credentials
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v2-sg-credentials-.html"
+      - title: Delete StorageGRID credentials
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v2-sg-credentials-.html"
+    - title: System
+      entries:
+      - title: Retrieve ONTAP backup policies
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy.html"
+      - title: Create a backup policy
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy.html"
+      - title: Delete a backup policy
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy-.html"
+      - title: Update a backup policy (v2)
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v2-working-environment-backup-policy.html"
+      - title: Retrieve IP spaces
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-ip-space.html"
+      - title: Retrieve systems
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment.html"
+      - title: Retrieve system details
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-.html"
+      - title: Retrieve storage VM NFS data LIF addresses for a system
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-nfs-data-lifs.html"
+      - title: Retrieve a list of storage VMs
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v2-working-environment-svm.html"
+      - title: Retrieve volumes
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume.html"
+      - title: Configure object storage (v2)
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v2-working-environment-configure-object-store.html"
+      - title: Retrieve system volume directories
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-list.html"
+      - title: Retrieve an object store configuration status
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-object-store-config-status.html"
+      - title: List the snapshot policies associated with a system
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policies.html"
+      - title: Delete a snapshot policy using the UUID
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policies-.html"
+      - title: Retrieve a list of ONTAP replication policies
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy.html"
+      - title: Create a replication policy in a system
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy.html"
+      - title: Delete a replication policy
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy-.html"
+      - title: Modify a replication policy in a system
+        url: "/cbs/patch-account-providers-cloudmanager_cbs-api-v1-working-environment-replication-policy-.html"
+      - title: Retrieve a list of ONTAP relationships associated with a system
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-relationship.html"
+      - title: Retrieve a list of ONTAP clusters peered to a system
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-peercluster.html"
+      - title: Retrieve a list of snapshot details for a volume
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot.html"
+      - title: Create a snapshot for a volume
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot.html"
+      - title: Delete a snapshot for a volume
+        url: "/cbs/delete-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot-.html"
+      - title: List the relationship details associated with a volume SnapMirror replication
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-relationship-.html"
+      - title: Modify a snapshot policy
+        url: "/cbs/put-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-snapshot-policy.html"
+      - title: Retrieve a list of schedules in a system
+        url: "/cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-schedules.html"
+      - title: Create a new cron schedule in a system
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-working-environment-schedules.html"
+      - title: Create a snapshot policy
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policy.html"
+      - title: Modify the snapshot policy in a system
+        url: "/cbs/patch-account-providers-cloudmanager_cbs-api-v1-working-environment-snapshot-policy-.html"
+      - title: Discover all volumes with relationships for a list of systems
+        url: "/cbs/post-account-providers-cloudmanager_cbs-api-v2-working-environment-discover-volumes.html"
+  - title: Disaster recovery
+    entries:
+    - title: About
+      entries:
+      - title: Retrieve SaaS server information
+        url: "/disaster-recovery/get-cm-adapter-about.html"
+    - title: Dashboard
+      entries:
+      - title: Retrieve Disaster Recovery summary information
+        url: "/disaster-recovery/get-vmdr-summary.html"
+      - title: Retrieve Disaster Recovery feature information
+        url: "/disaster-recovery/get-vmdr-features.html"
+      - title: Retrieve the Disaster Recovery application state
+        url: "/disaster-recovery/get-vmdr-apps.html"
+      - title: Retrieve virtual machine summary information
+        url: "/disaster-recovery/get-vmdr-summary-protection.html"
+      - title: Retrieve all systems
+        url: "/disaster-recovery/get-vmdr-working-environments.html"
+      - title: Retrieve a system
+        url: "/disaster-recovery/get-vmdr-working-environments-.html"
+      - title: Retrieve Trident dashboard summary
+        url: "/disaster-recovery/get-vmdr-trident-summary.html"
+      - title: List VMware workloads for the dashboard
+        url: "/disaster-recovery/get-vmdr-summary-vcenter-workloads.html"
+      - title: List Trident applications for the dashboard
+        url: "/disaster-recovery/get-vmdr-summary-trident-workloads.html"
+    - title: Events
+      entries:
+      - title: Subscribe to real-time events
+        url: "/disaster-recovery/get-vmdr-events.html"
+    - title: Failover operations
+      entries:
+      - title: Initiate a test failover for a replication plan
+        url: "/disaster-recovery/post-vmdr-replication-plans-test-failovers.html"
+      - title: Tear down a test failover for a replication plan
+        url: "/disaster-recovery/post-vmdr-replication-plans-test-teardowns.html"
+      - title: Initiate a failover for a replication plan
+        url: "/disaster-recovery/post-vmdr-failovers.html"
+      - title: Initiate a failback for a replication plan
+        url: "/disaster-recovery/post-vmdr-failbacks.html"
+      - title: Initiate a migration for a replication plan
+        url: "/disaster-recovery/post-vmdr-migrate.html"
+    - title: Jobs
+      entries:
+      - title: Retrieve job summary by status
+        url: "/disaster-recovery/get-jobmanager-v2-jobs-summary.html"
+      - title: List jobs
+        url: "/disaster-recovery/get-jobmanager-v2-jobs.html"
+      - title: Retrieve a job
+        url: "/disaster-recovery/get-jobmanager-v2-jobs-.html"
+      - title: Update a job status
+        url: "/disaster-recovery/put-jobmanager-v2-jobs-.html"
+      - title: Rerun a job
+        url: "/disaster-recovery/post-jobmanager-v2-jobs-rerun.html"
+      - title: Retrieve the job manager status
+        url: "/disaster-recovery/get-jobmanager-v2-status.html"
+    - title: Licenses
+      entries:
+      - title: Retrieve the Disaster Recovery license
+        url: "/disaster-recovery/get-vmdr-licenses.html"
+      - title: Activate a free trial period
+        url: "/disaster-recovery/post-vmdr-licenses.html"
+      - title: Terminate a license type
+        url: "/disaster-recovery/post-vmdr-licenses-terminate.html"
+      - title: Exit the Disaster Recovery application
+        url: "/disaster-recovery/post-vmdr-apps-exit.html"
+    - title: Rbac
+      entries:
+      - title: Retrieve all action mappings
+        url: "/disaster-recovery/get-vmdr-action-mapping.html"
+      - title: Retrieve an action mapping
+        url: "/disaster-recovery/post-vmdr-action-mapping.html"
+    - title: Replication plans
+      entries:
+      - title: Retrieve all VM replication plans
+        url: "/disaster-recovery/get-vmdr-replicationplans.html"
+      - title: Create a VM replication plan
+        url: "/disaster-recovery/post-vmdr-replicationplans.html"
+      - title: Retrieve a VM replication plan
+        url: "/disaster-recovery/get-vmdr-replicationplans-.html"
+      - title: Modify a replication plan
+        url: "/disaster-recovery/put-vmdr-replicationplans-.html"
+      - title: Delete a replication plan
+        url: "/disaster-recovery/delete-vmdr-replicationplans-.html"
+      - title: Protect resources for a replication plan
+        url: "/disaster-recovery/post-vmdr-replicationplans-protect.html"
+      - title: Retrieve backups for a replication plan
+        url: "/disaster-recovery/get-vmdr-backups.html"
+      - title: Retrieve backup metadata for a replication plan
+        url: "/disaster-recovery/get-vmdr-backups-metadata.html"
+      - title: Retrieve backup groups for a replication plan
+        url: "/disaster-recovery/get-vmdr-backup-groups.html"
+      - title: Initiate a backup for a replication plan
+        url: "/disaster-recovery/post-vmdr-backups.html"
+      - title: Initiate on-demand retention for a replication plan
+        url: "/disaster-recovery/post-vmdr-replication-plans-retention.html"
+      - title: Initiate on-demand reconciliation for a replication plan
+        url: "/disaster-recovery/post-vmdr-replication-plans-reconciliation.html"
+      - title: Initiate a compliance check for a replication plan
+        url: "/disaster-recovery/post-vmdr-compliancecheck.html"
+      - title: Retrieve snapshots for a replication plan
+        url: "/disaster-recovery/get-vmdr-backups-snapshots.html"
+      - title: Re-protect a backup
+        url: "/disaster-recovery/post-vmdr-backups-protect.html"
+      - title: Retrieve datastore snapshots
+        url: "/disaster-recovery/get-vmdr-replication-plans-datastores-snapshots.html"
+      - title: Refresh a replication plan
+        url: "/disaster-recovery/post-vmdr-replicationplans-refresh.html"
+      - title: Refresh vCenters and check replication plan health
+        url: "/disaster-recovery/post-vmdr-replicationplans-resync.html"
+      - title: Retrieve compute resources
+        url: "/disaster-recovery/get-vmdr-replicationplans-compute-resources.html"
+      - title: Retrieve datastores for a replication plan
+        url: "/disaster-recovery/get-vmdr-replicationplans-datastores.html"
+      - title: Retrieve networks for a replication plan
+        url: "/disaster-recovery/get-vmdr-replicationplans-networks.html"
+      - title: Retrieve virtual machines for a replication plan
+        url: "/disaster-recovery/get-vmdr-replicationplans-virtual-machines.html"
+      - title: Retrieve VM status
+        url: "/disaster-recovery/get-vmdr-replicationplans-vms-status.html"
+    - title: Reports
+      entries:
+      - title: Create a user report
+        url: "/disaster-recovery/post-vmdr-reports.html"
+      - title: Retrieve user report metadata
+        url: "/disaster-recovery/get-vmdr-reports.html"
+      - title: Retrieve a report file buffer
+        url: "/disaster-recovery/get-vmdr-reports-download.html"
+    - title: Resource groups
+      entries:
+      - title: Retrieve all resource groups
+        url: "/disaster-recovery/get-vmdr-resourcegroups.html"
+      - title: Create a resource group
+        url: "/disaster-recovery/post-vmdr-resourcegroups.html"
+      - title: Retrieve a resource group
+        url: "/disaster-recovery/get-vmdr-resourcegroups-.html"
+      - title: Modify a resource group
+        url: "/disaster-recovery/put-vmdr-resourcegroups-.html"
+      - title: Delete a resource group
+        url: "/disaster-recovery/delete-vmdr-resourcegroups-.html"
+      - title: Retrieve resource group details for a vCenter
+        url: "/disaster-recovery/get-vmdr-resourcegroups-vcenters-.html"
+      - title: Perform bulk resource operations
+        url: "/disaster-recovery/post-vmdr-resourcegroups-resources-bulk.html"
+    - title: Sites
+      entries:
+      - title: Retrieve all sites
+        url: "/disaster-recovery/get-vmdr-sites.html"
+      - title: Create a site
+        url: "/disaster-recovery/post-vmdr-sites.html"
+      - title: Retrieve a site
+        url: "/disaster-recovery/get-vmdr-sites-.html"
+      - title: Modify a site
+        url: "/disaster-recovery/put-vmdr-sites-.html"
+      - title: Delete a site
+        url: "/disaster-recovery/delete-vmdr-sites-.html"
+    - title: Storage
+      entries:
+      - title: Retrieve NFS LIFs and exports
+        url: "/disaster-recovery/get-vmdr-storages-nfs-lifs-and-exports.html"
+      - title: Retrieve system details
+        url: "/disaster-recovery/get-vmdr-storages-.html"
+      - title: Retrieve peer SVMs
+        url: "/disaster-recovery/get-vmdr-storages-svms-.html"
+      - title: Create a SnapMirror relationship
+        url: "/disaster-recovery/post-vmdr-storages-snapmirror.html"
+      - title: Retrieve storage resources by type
+        url: "/disaster-recovery/get-vmdr-sites-storages-resources-.html"
+    - title: Tenant registration
+      entries:
+      - title: Retrieve tenant registration status
+        url: "/disaster-recovery/get-cm-adapter-registrations-tenants.html"
+      - title: Register a tenant
+        url: "/disaster-recovery/post-cm-adapter-registrations-tenants.html"
+    - title: Trident
+      entries:
+      - title: Create a Trident site
+        url: "/disaster-recovery/post-vmdr-trident-sites.html"
+      - title: List Trident sites
+        url: "/disaster-recovery/get-vmdr-trident-sites.html"
+      - title: Retrieve a Trident site
+        url: "/disaster-recovery/get-vmdr-trident-sites-.html"
+      - title: Update a Trident site
+        url: "/disaster-recovery/put-vmdr-trident-sites-.html"
+      - title: Delete a Trident site
+        url: "/disaster-recovery/delete-vmdr-trident-sites-.html"
+      - title: Register a Trident cluster
+        url: "/disaster-recovery/post-vmdr-trident-clusters.html"
+      - title: List Trident clusters
+        url: "/disaster-recovery/get-vmdr-trident-clusters.html"
+      - title: Retrieve cluster setup command steps
+        url: "/disaster-recovery/get-vmdr-trident-clusters-setup-commands.html"
+      - title: Retrieve a Trident cluster
+        url: "/disaster-recovery/get-vmdr-trident-clusters-.html"
+      - title: Update a Trident cluster
+        url: "/disaster-recovery/put-vmdr-trident-clusters-.html"
+      - title: Delete a Trident cluster registration
+        url: "/disaster-recovery/delete-vmdr-trident-clusters-.html"
+      - title: Trigger Trident cluster discovery
+        url: "/disaster-recovery/post-vmdr-trident-clusters-discover.html"
+      - title: List namespaces on a cluster
+        url: "/disaster-recovery/get-vmdr-trident-clusters-namespaces.html"
+      - title: List applications on a cluster
+        url: "/disaster-recovery/get-vmdr-trident-clusters-applications.html"
+      - title: List AppMirrors on a cluster
+        url: "/disaster-recovery/get-vmdr-trident-clusters-appmirrors.html"
+      - title: Retrieve an AppVault
+        url: "/disaster-recovery/get-vmdr-trident-clusters-appvaults-.html"
+      - title: List AppVaults on a cluster
+        url: "/disaster-recovery/get-vmdr-trident-clusters-appvaults.html"
+      - title: Create an AppVault on a cluster
+        url: "/disaster-recovery/post-vmdr-trident-clusters-appvaults.html"
+      - title: List storage classes on a cluster
+        url: "/disaster-recovery/get-vmdr-trident-clusters-storage-classes.html"
+      - title: List Kubernetes API resource types
+        url: "/disaster-recovery/get-vmdr-trident-clusters-api-resources.html"
+      - title: Create a Trident resource group
+        url: "/disaster-recovery/post-vmdr-trident-resource-groups.html"
+      - title: List Trident resource groups
+        url: "/disaster-recovery/get-vmdr-trident-resource-groups.html"
+      - title: Retrieve a Trident resource group
+        url: "/disaster-recovery/get-vmdr-trident-resource-groups-.html"
+      - title: Update a Trident resource group
+        url: "/disaster-recovery/put-vmdr-trident-resource-groups-.html"
+      - title: Delete a Trident resource group
+        url: "/disaster-recovery/delete-vmdr-trident-resource-groups-.html"
+      - title: List account AppVaults
+        url: "/disaster-recovery/get-vmdr-trident-appvaults.html"
+      - title: Retrieve an account AppVault
+        url: "/disaster-recovery/get-vmdr-trident-appvaults-.html"
+      - title: Update an account AppVault
+        url: "/disaster-recovery/put-vmdr-trident-appvaults-.html"
+      - title: Delete an account AppVault
+        url: "/disaster-recovery/delete-vmdr-trident-appvaults-.html"
+      - title: Run preflight checks for account AppVault credential rotation
+        url: "/disaster-recovery/get-vmdr-trident-appvaults-credentials-rotation-preflight.html"
+      - title: Rotate an account AppVault credential
+        url: "/disaster-recovery/post-vmdr-trident-appvaults-credentials-rotate.html"
+      - title: List account AppMirrors
+        url: "/disaster-recovery/get-vmdr-trident-appmirrors.html"
+      - title: Retrieve an account AppMirror
+        url: "/disaster-recovery/get-vmdr-trident-appmirrors-.html"
+      - title: Delete an account AppMirror
+        url: "/disaster-recovery/delete-vmdr-trident-appmirrors-.html"
+      - title: Create a Trident resource transformation template
+        url: "/disaster-recovery/post-vmdr-trident-resource-transformation-templates.html"
+      - title: List Trident resource transformation templates
+        url: "/disaster-recovery/get-vmdr-trident-resource-transformation-templates.html"
+      - title: Retrieve a Trident resource transformation template
+        url: "/disaster-recovery/get-vmdr-trident-resource-transformation-templates-.html"
+      - title: Update a Trident resource transformation template
+        url: "/disaster-recovery/put-vmdr-trident-resource-transformation-templates-.html"
+      - title: Delete a Trident resource transformation template
+        url: "/disaster-recovery/delete-vmdr-trident-resource-transformation-templates-.html"
+      - title: Create a Trident replication plan
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans.html"
+      - title: List Trident replication plans
+        url: "/disaster-recovery/get-vmdr-trident-replication-plans.html"
+      - title: Retrieve a Trident replication plan
+        url: "/disaster-recovery/get-vmdr-trident-replication-plans-.html"
+      - title: Update a Trident replication plan
+        url: "/disaster-recovery/put-vmdr-trident-replication-plans-.html"
+      - title: Delete a Trident replication plan
+        url: "/disaster-recovery/delete-vmdr-trident-replication-plans-.html"
+      - title: Enable a replication plan
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-enable.html"
+      - title: Disable a replication plan
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-disable.html"
+      - title: Protect namespaces and AppMirrors
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-protect.html"
+      - title: Run a compliance check
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-compliance.html"
+      - title: Take on-demand snapshots
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-snapshots.html"
+      - title: List application snapshots
+        url: "/disaster-recovery/get-vmdr-trident-replication-plans-applications-snapshots.html"
+      - title: Fail over a Trident replication plan
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-failover.html"
+      - title: Fail back a Trident replication plan
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-failback.html"
+      - title: Test failover for a Trident replication plan
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-test-failover.html"
+      - title: Tear down a Trident test failover
+        url: "/disaster-recovery/post-vmdr-trident-replication-plans-test-teardown.html"
+      - title: Run preflight checks for AppVault credential rotation
+        url: "/disaster-recovery/get-vmdr-trident-clusters-appvaults-credentials-rotation-preflight.html"
+      - title: Rotate an AppVault credential
+        url: "/disaster-recovery/post-vmdr-trident-clusters-appvaults-credentials-rotate.html"
+    - title: Trident credentials
+      entries:
+      - title: List ONTAP S3 credentials
+        url: "/disaster-recovery/get-vmdr-cloud-ontap-s3-credentials.html"
+      - title: Create an ONTAP S3 credential
+        url: "/disaster-recovery/post-vmdr-cloud-ontap-s3-credentials.html"
+      - title: Retrieve an ONTAP S3 credential
+        url: "/disaster-recovery/get-vmdr-cloud-ontap-s3-credentials-.html"
+      - title: Update an ONTAP S3 credential
+        url: "/disaster-recovery/put-vmdr-cloud-ontap-s3-credentials-.html"
+      - title: Delete an ONTAP S3 credential
+        url: "/disaster-recovery/delete-vmdr-cloud-ontap-s3-credentials-.html"
+      - title: List S3 buckets for an ONTAP S3 credential
+        url: "/disaster-recovery/get-vmdr-cloud-ontap-s3-credentials-buckets.html"
+      - title: List StorageGRID credentials
+        url: "/disaster-recovery/get-vmdr-cloud-storagegrid-credentials.html"
+      - title: Create a StorageGRID credential
+        url: "/disaster-recovery/post-vmdr-cloud-storagegrid-credentials.html"
+      - title: Retrieve a StorageGRID credential
+        url: "/disaster-recovery/get-vmdr-cloud-storagegrid-credentials-.html"
+      - title: Update a StorageGRID credential
+        url: "/disaster-recovery/put-vmdr-cloud-storagegrid-credentials-.html"
+      - title: Delete a StorageGRID credential
+        url: "/disaster-recovery/delete-vmdr-cloud-storagegrid-credentials-.html"
+      - title: List S3 buckets for a StorageGRID credential
+        url: "/disaster-recovery/get-vmdr-cloud-storagegrid-credentials-buckets.html"
+    - title: Vcenters
+      entries:
+      - title: Discover datastores and virtual machines on a vCenter
+        url: "/disaster-recovery/post-vmdr-discovery.html"
+      - title: Retrieve all vCenters
+        url: "/disaster-recovery/get-vmdr-vcenters.html"
+      - title: Register a vCenter
+        url: "/disaster-recovery/post-vmdr-vcenters.html"
+      - title: Retrieve virtual machines in a vCenter
+        url: "/disaster-recovery/get-vmdr-vcenters-virtual-machines.html"
+      - title: Retrieve clusters in a vCenter
+        url: "/disaster-recovery/get-vmdr-vcenters-clusters.html"
+      - title: Retrieve networks in a vCenter
+        url: "/disaster-recovery/get-vmdr-vcenters-networks.html"
+      - title: Retrieve datastores in a vCenter
+        url: "/disaster-recovery/get-vmdr-vcenters-datastores.html"
+      - title: Retrieve datacenters in a vCenter
+        url: "/disaster-recovery/get-vmdr-vcenters-datacenters.html"
+      - title: Retrieve folders in a vCenter
+        url: "/disaster-recovery/get-vmdr-vcenters-folders.html"
+      - title: Retrieve a vCenter
+        url: "/disaster-recovery/get-vmdr-vcenters-.html"
+      - title: Modify a vCenter
+        url: "/disaster-recovery/put-vmdr-vcenters-.html"
+      - title: Delete a vCenter
+        url: "/disaster-recovery/delete-vmdr-vcenters-.html"
+      - title: Retrieve network adapters in a vCenter
+        url: "/disaster-recovery/get-vmdr-vcenters-network-adapters.html"
+      - title: Update network adapter configurations for a vCenter
+        url: "/disaster-recovery/post-vmdr-vcenters-network-adapters.html"
+      - title: Retrieve network mappings for a vCenter pair
+        url: "/disaster-recovery/get-vmdr-vcenters-network-mappings.html"
+      - title: Create or update network mappings for a vCenter pair
+        url: "/disaster-recovery/put-vmdr-vcenters-network-mappings.html"
+      - title: Replace a network mapping
+        url: "/disaster-recovery/put-vmdr-vcenters-network-mappings-.html"
+      - title: Patch a network mapping
+        url: "/disaster-recovery/patch-vmdr-vcenters-network-mappings-.html"
+      - title: Delete a network mapping
+        url: "/disaster-recovery/delete-vmdr-vcenters-network-mappings-.html"
+      - title: Retrieve a VM by resource name
+        url: "/disaster-recovery/get-vmdr-vcenters-virtual-machines-.html"
+      - title: Retrieve storage clusters
+        url: "/disaster-recovery/get-vmdr-vcenters-storageclusters.html"
+      - title: Create discovery resources
+        url: "/disaster-recovery/post-vmdr-discovery-resources.html"
   - title: Federation
     entries:
-    - title: List federations
-      url: "/federation/get-organizations-federations.html"
-    - title: Create a new federation
-      url: "/federation/post-organizations-federations.html"
-    - title: Delete a federation
-      url: "/federation/delete-organizations-federations-.html"
-    - title: Retrieve a federation
-      url: "/federation/get-organizations-federations-.html"
-    - title: Update a federation
-      url: "/federation/patch-organizations-federations-.html"
+    - title: Federation
+      entries:
+      - title: List federations
+        url: "/federation/get-organizations-federations.html"
+      - title: Create a new federation
+        url: "/federation/post-organizations-federations.html"
+      - title: Delete a federation
+        url: "/federation/delete-organizations-federations-.html"
+      - title: Retrieve a federation
+        url: "/federation/get-organizations-federations-.html"
+      - title: Update a federation
+        url: "/federation/patch-organizations-federations-.html"
+    - title: Federation group
+      entries:
+      - title: Create a federated Active Directory group
+        url: "/federation/post-organizations-federations-groups.html"
+  - section: ontap-proxy
   - title: Identity and access management
     entries:
+    - title: Break-glass
+      entries:
+      - title: Activate the break-glass user
+        url: "/tenancyv4/post-break-glass-users-activation.html"
     - title: Hierarchy
       entries:
       - title: List all fleets
@@ -623,6 +1358,12 @@ sidebar:
         url: "/storage-management/patch-v1-organizations-storageclasses-.html"
     - title: Storage management
       entries:
+      - title: List all eligible storage classes for a LUN
+        url: "/storage-management/get-v1-organizations-fleets-clusters-luns-eligible-storage-classes.html"
+      - title: List all eligible storage classes for a volume
+        url: "/storage-management/get-v1-organizations-fleets-clusters-volumes-eligible-storage-classes.html"
+      - title: Update a workload with a storage class
+        url: "/storage-management/patch-v1-organizations-fleets-workloads-.html"
       - title: Retrieve system recommendations for storage placement
         url: "/storage-management/post-v1-organizations-systemrecommendations.html"
       - title: Create a new LUN
@@ -633,6 +1374,10 @@ sidebar:
       entries:
       - title: Discover and register a storage device
         url: "/storage-management/post-v1-organizations-fleets-workingenvironments.html"
+      - title: Retrieve the certificate for a host
+        url: "/storage-management/get-v1-organizations-hosts-certificates.html"
+      - title: Lists all systems in an organization
+        url: "/storage-management/get-v1-organizations-workingenvironments.html"
       - title: Delete a system
         url: "/storage-management/delete-v1-organizations-workingenvironments-.html"
       - title: Update a system

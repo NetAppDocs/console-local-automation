@@ -1,0 +1,482 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-appmirrors-.html'
+keywords: 'appmirror relationship,disaster recovery,cluster scoped,custom resource,appmirror id,disaster recovery admin'
+summary: 'Retrieve an account AppMirror in NetApp Console local deployment'
+---
+
+= Retrieve an account AppMirror in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the specified AppMirror relationship within a cluster. Use this to manage and monitor AppMirror relationships in your disaster recovery environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/appmirrors/{appmirror_id}`#
+
+== Usage notes
+
+The `cluster_id` parameter is required because AppMirror relationships are cluster-scoped custom resources (CRs). Required roles: Disaster Recovery Admin, Disaster Recovery Application Admin, Disaster Recovery Failover Admin, or Disaster Recovery Viewer.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|appmirror_id
+|string
+|path
+|True
+a|ID of the AppMirror relationship.
+
+* format: uuid
+
+
+|cluster_id
+|string
+|query
+|True
+a|Cluster that owns the AppMirrorRelationship custom resource (CR).
+
+* format: uuid
+
+
+|fields
+|string
+|query
+|False
+a|Optional comma-separated top-level response projection; omit or use `+fields=**+` for full record; `id` and `cluster_id` are always returned; unknown names are ignored. An explicitly empty value is invalid. Field names are matched exactly without trimming.
+
+|===
+
+== Response
+
+```
+Status: 200, Appmirror record. the fields query parameter projects the record.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|ID of the AppMirror relationship.
+
+
+|name
+|string
+|False
+a|Name of the AppMirror relationship.
+
+
+|namespace
+|string
+|False
+a|Namespace of the AppMirror relationship on the destination cluster.
+
+
+|cluster_id
+|string
+|True
+a|ID of the cluster that owns the AppMirror relationship.
+
+
+|cluster_name
+|string
+|False
+a|Name of the cluster that owns the AppMirror relationship.
+
+
+|site_id
+|string
+|False
+a|ID of the site that contains the cluster.
+
+
+|site_name
+|string
+|False
+a|Name of the site that contains the cluster.
+
+
+|source_app_vault_ref
+|string
+|False
+a|Name of the AppVault on the source cluster.
+
+
+|destination_app_vault_ref
+|string
+|False
+a|Name of the AppVault on the destination cluster.
+
+
+|source_application_name
+|string
+|False
+a|Name of the application being replicated.
+
+
+|namespace_mapping
+|array[link:#TridentAppMirrorNamespaceMapping[TridentAppMirrorNamespaceMapping]]
+|False
+a|Mappings of source namespaces to destination namespaces.
+
+
+|destination_storage_class_name
+|string
+|False
+a|Storage class used for volumes on the destination cluster.
+
+
+|recurrence_rule
+|string
+|False
+a|Replication schedule, as an iCalendar recurrence rule.
+
+
+|snapshot_retention
+|integer
+|False
+a|Number of snapshots to keep.
+
+
+|desired_state
+|string
+|False
+a|Requested state of the relationship, such as Established or Promoted.
+
+
+|mirror_state
+|string
+|False
+a|Current state of the relationship reported by Trident Protect.
+
+
+|error
+|string
+|False
+a|Error reported by Trident Protect for the relationship, if any.
+
+
+|resource_apply_error
+|string
+|False
+a|Error when applying the AppMirrorRelationship custom resource (CR) to the cluster, if any.
+
+
+|last_snapshot_timestamp
+|string
+|False
+a|Time the most recent snapshot was taken.
+
+
+|last_transfer_timestamp
+|string
+|False
+a|Time the most recent transfer completed.
+
+
+|last_transferred_snapshot_name
+|string
+|False
+a|Name of the most recently transferred snapshot.
+
+
+|last_transfer_size
+|integer
+|False
+a|Size of the most recent transfer, in bytes.
+
+
+|destination_application
+|string
+|False
+a|Name of the application on the destination cluster.
+
+
+|conditions
+|array[link:#TridentAppMirrorCondition[TridentAppMirrorCondition]]
+|False
+a|Status conditions reported for the relationship.
+
+
+|managed_by_dr
+|boolean
+|True
+a|Indicates whether NetApp Console Disaster Recovery created this AppMirror relationship, based on its created-by annotation.
+
+
+|usage_count
+|integer
+|True
+a|Number of distinct replication plans that reference this AppMirror.
+
+
+|replication_plans
+|array[link:#TridentAppMirrorPlanRef[TridentAppMirrorPlanRef]]
+|True
+a|Replication plans that use this AppMirror relationship.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "name": "string",
+  "namespace": "string",
+  "cluster_id": "string",
+  "cluster_name": "string",
+  "site_id": "string",
+  "site_name": "string",
+  "source_app_vault_ref": "string",
+  "destination_app_vault_ref": "string",
+  "source_application_name": "string",
+  "namespace_mapping": [
+    {
+      "source_namespace": "string",
+      "destination_namespace": "string"
+    }
+  ],
+  "destination_storage_class_name": "string",
+  "recurrence_rule": "string",
+  "desired_state": "string",
+  "mirror_state": "string",
+  "error": "string",
+  "resource_apply_error": "string",
+  "last_snapshot_timestamp": "string",
+  "last_transfer_timestamp": "string",
+  "last_transferred_snapshot_name": "string",
+  "destination_application": "string",
+  "conditions": [
+    {
+      "type": "string",
+      "status": "string",
+      "reason": "string",
+      "message": "string",
+      "last_transition_time": "string"
+    }
+  ],
+  "managed_by_dr": false,
+  "usage_count": 0,
+  "replication_plans": [
+    {
+      "id": "string",
+      "name": "string",
+      "resource_group_name": "string",
+      "direction": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#TridentAppMirrorNamespaceMapping]
+[.api-collapsible-fifth-title]
+TridentAppMirrorNamespaceMapping
+
+Source-to-destination namespace mapping used by an AppMirror relationship.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|source_namespace
+|string
+|True
+a|
+
+|destination_namespace
+|string
+|True
+a|
+
+|===
+
+
+[#TridentAppMirrorCondition]
+[.api-collapsible-fifth-title]
+TridentAppMirrorCondition
+
+One status condition reported by an AppMirrorRelationship custom resource (CR).
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|False
+a|
+
+|status
+|string
+|False
+a|
+
+|reason
+|string
+|False
+a|
+
+|message
+|string
+|False
+a|
+
+|last_transition_time
+|string
+|False
+a|
+
+|===
+
+
+[#TridentAppMirrorPlanRef]
+[.api-collapsible-fifth-title]
+TridentAppMirrorPlanRef
+
+Replication plan resource group that references an AppMirror.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|
+
+|name
+|string
+|True
+a|
+
+|resource_group_name
+|string
+|True
+a|
+
+|direction
+|string
+|True
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

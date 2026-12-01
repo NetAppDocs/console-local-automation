@@ -1,0 +1,318 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-appvaults-.html'
+keywords: 'appvault account,retrieve appvault,disaster recovery,cluster scoped,custom resource'
+summary: 'Retrieve an account AppVault in NetApp Console local deployment'
+---
+
+= Retrieve an account AppVault in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the specified AppVault account. Use this to access account details within a cluster-scoped environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/appvaults/{appvault_id}`#
+
+== Usage notes
+
+The `cluster_id` parameter is required because AppVaults are cluster-scoped custom resources (CRs). Required roles: Disaster Recovery Admin or Disaster Recovery Viewer.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|appvault_id
+|string
+|path
+|True
+a|ID of the AppVault.
+
+* format: uuid
+
+
+|cluster_id
+|string
+|query
+|True
+a|Cluster that owns the AppVault custom resource (CR).
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 200, Appvault record.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the AppVault.
+
+
+|name
+|string
+|False
+a|Name of the AppVault.
+
+
+|cluster_id
+|string
+|False
+a|ID of the cluster that owns the AppVault.
+
+
+|cluster_name
+|string
+|False
+a|Name of the cluster that owns the AppVault.
+
+
+|site_id
+|string
+|False
+a|ID of the site that contains the cluster.
+
+
+|site_name
+|string
+|False
+a|Name of the site that contains the cluster.
+
+
+|namespace
+|string
+|False
+a|Namespace of the AppVault.
+
+
+|provider_type
+|string
+|False
+a|Object storage provider of the AppVault.
+
+
+|provider_config
+|link:#TridentAppVaultProviderConfig[TridentAppVaultProviderConfig]
+|False
+a|Provider-specific AppVault configuration.
+
+
+|state
+|string
+|False
+a|Current state of the AppVault reported by Trident Protect.
+
+
+|state_error
+|string
+|False
+a|Error reported by Trident Protect for the AppVault, if any.
+
+
+|credential_id
+|string
+|False
+a|Credential V3 ID for ONTAP S3/StorageGRID when present.
+
+
+|secret_resource_id
+|string
+|False
+a|TPO Secret resource UUID for credential rotation.
+
+
+|usage_count
+|integer
+|False
+a|Number of replication plans referencing this AppVault.
+
+
+|managed_by_dr
+|boolean
+|False
+a|True when NetApp Console DR created the AppVault. AppVaults created outside DR are read-only and cannot be updated or deleted through these APIs.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "name": "string",
+  "cluster_id": "string",
+  "cluster_name": "string",
+  "site_id": "string",
+  "site_name": "string",
+  "namespace": "string",
+  "provider_type": "string",
+  "provider_config": {
+    "account_name": "string",
+    "bucket_name": "string",
+    "endpoint": "string",
+    "project_id": "string",
+    "secure": "string"
+  },
+  "state": "string",
+  "state_error": "string",
+  "credential_id": "string",
+  "secret_resource_id": "string"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#TridentAppVaultProviderConfig]
+[.api-collapsible-fifth-title]
+TridentAppVaultProviderConfig
+
+Provider-specific AppVault configuration.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|account_name
+|string
+|False
+a|
+
+|bucket_name
+|string
+|False
+a|
+
+|endpoint
+|string
+|False
+a|
+
+|project_id
+|string
+|False
+a|
+
+|secure
+|string
+|False
+a|
+
+|skip_cert_validation
+|boolean
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,911 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'asset/get-organizations-fleets-eseriesvolumes.html'
+keywords: 'e-series volumes,fleet volumes,organization volumes,list volumes,volume management,netapp ontap'
+summary: 'List E-Series volumes in a fleet in NetApp Console local deployment'
+---
+
+= List E-Series volumes in a fleet in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves E-Series volumes in a specified fleet. Use this to view the volumes available in your fleet for management or monitoring purposes.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/organizations/{organization_id}/fleets/{fleet_id}/eseriesvolumes`#
+
+== Usage notes
+
+Lists E-Series volumes in the specified fleet.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Identifier for an organization.
+
+
+|fleet_id
+|string
+|path
+|True
+a|Identifier for a fleet.
+
+
+|count
+|string
+|query
+|False
+a|Indicates if the total number of resources should be returned in the response object.
+
+URL examples: "count=true"
+
+OpenAPI examples: "true"
+
+
+|filter
+|string
+|query
+|False
+a|Specifies which fields should be matched in order to return a resource when listing a collection.
+
+Supported operators:
+
+* eq - Equality
+* lt/gt - Less than/greater than
+* lte/gte - Less than or equal to/greater than or equal to
+
+URL example: "filter=field%20eq%20%27value%27"
+
+OpenAPI examples: "field eq 'value'"
+
+
+|include
+|string
+|query
+|False
+a|Specifies which fields should be returned when listing a collection.
+
+URL examples: "include=id", "include=id,name"
+
+OpenAPI examples: "id"
+
+
+|limit
+|string
+|query
+|False
+a|Specifies the maximum number of resources to return when listing a collection.
+
+URL examples: "limit=2"
+
+OpenAPI examples: "2"
+
+
+|metadata
+|string
+|query
+|False
+a|Indicates if the metadata should be returned in the response object.
+
+URL examples: "metadata=true"
+
+OpenAPI examples: "true"
+
+
+|orderBy
+|string
+|query
+|False
+a|Indicates the sort order of resources when listing a collection.
+
+URL examples: "orderBy=name", "orderBy=name%20desc"
+
+OpenAPI examples: "name desc"
+
+
+|skip
+|string
+|query
+|False
+a|Specifies the number of resources to skip when listing a collection.
+
+URL examples: "skip=1"
+
+OpenAPI examples: "1"
+
+
+|===
+
+== Response
+
+```
+Status: 200, OK
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|integer
+|False
+a|Total number of E-Series volumes matching the query.
+
+
+|items
+|array[link:#eseriesvolume_1_0_get_response_body[eseriesvolume_1.0_get_response_body]]
+|True
+a|List of E-Series volumes.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "count": 1,
+  "items": [
+    {
+      "array": {
+        "id": "600A098000AF4C9C000000005E7B4D21",
+        "name": "eseries-array-01"
+      },
+      "id": "60080E50002F5EA000009E406300012B",
+      "labels": [
+        {
+          "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+          "isInherited": false,
+          "isOverride": false,
+          "key": "Site",
+          "keyLower": "site",
+          "metadata": {
+            "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+            "creationTimestamp": "2026-06-25T10:15:30.123456Z",
+            "modificationTimestamp": "2026-06-25T10:15:30.123456Z",
+            "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+          },
+          "provenance": "RULE",
+          "ruleId": "3f1a9c20-8e47-4b6d-a2c1-5e90d4b8f123",
+          "value": "RTP",
+          "valueLower": "rtp"
+        }
+      ],
+      "metadata": {
+        "modificationTimestamp": "2026-06-25T10:15:30.123456Z"
+      },
+      "metrics": {
+        "iops": {
+          "total": 1250.5
+        },
+        "latency": {
+          "read": 245.8,
+          "write": 312.4
+        },
+        "throughput": {
+          "total": 524288000
+        }
+      },
+      "name": "eseries-volume-01",
+      "organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
+      "space": {
+        "total": 10737418240
+      },
+      "state": "OPTIMAL",
+      "storagePool": "Disk_Pool_1",
+      "storagePoolType": "DISK_POOL",
+      "type": "application/vnd.netapp.bxp.eseriesvolume",
+      "version": "1.0",
+      "workingEnvironmentId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "wwid": "60:08:0E:50:00:29:5E:A0:00:00:9E:40:63:00:01:2B"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#eseriesarray_1_0_reference]
+[.api-collapsible-fifth-title]
+eseriesarray_1.0_reference
+
+Reference to an E-Series array.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|World Wide Name (WWN) of the E-Series array, used as its globally unique identifier.
+
+
+|name
+|string
+|False
+a|Name of the E-Series array.
+
+
+|===
+
+
+[#label_1_0_metadata]
+[.api-collapsible-fifth-title]
+label_1.0_metadata
+
+Metadata associated with a label.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#label_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+label_1.0_get_response_body
+
+A key-value pair on an inventory object, with assignment provenance and inheritance metadata.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier of this label instance.
+
+
+|inheritedFromField
+|string
+|False
+a|Dotted field name of the parent object this label was inherited from, such as
+svm.name, cluster.name, or volume.name. Present when isInherited is true.
+
+
+|isInherited
+|boolean
+|False
+a|True when this label arrived via parent-to-child cascade.
+
+
+|isOverride
+|boolean
+|False
+a|True when this object's value for the key wins over an inherited parent value.
+
+
+|key
+|string
+|False
+a|Catalog key of the label.
+
+
+|keyLower
+|string
+|False
+a|The lowercase value of the `key` field. Useful for case-insensitive filtering.
+
+
+|metadata
+|link:#label_1_0_metadata[label_1.0_metadata]
+|False
+a|Metadata associated with a label.
+
+
+|provenance
+|string
+|False
+a|Specifies how this label is assigned.
+Defined values are:
+
+* "MANUAL" - Assigned by a user on this object.
+* "RULE" - Applied by a labeling rule (including when inherited onto a child).
+
+
+|ruleId
+|string
+|False
+a|Identifier of the labeling rule that applied this label. Present when provenance is RULE.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.label"
+
+
+|value
+|string
+|False
+a|Value of the label.
+
+
+|valueLower
+|string
+|False
+a|The lowercase value of the `value` field. Useful for case-insensitive filtering.
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
+[#common_1_0_inventory_metadata]
+[.api-collapsible-fifth-title]
+common_1.0_inventory_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|===
+
+
+[#iops]
+[.api-collapsible-fifth-title]
+iops
+
+I/O operations per second metrics.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total
+|number
+|False
+a|The total rate of I/O operations observed at the storage object.
+
+
+|===
+
+
+[#latency]
+[.api-collapsible-fifth-title]
+latency
+
+Latency metrics.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|read
+|number
+|False
+a|The average read latency observed at the storage object, in microseconds.
+
+
+|write
+|number
+|False
+a|The average write latency observed at the storage object, in microseconds.
+
+
+|===
+
+
+[#throughput]
+[.api-collapsible-fifth-title]
+throughput
+
+Data throughput metrics.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total
+|number
+|False
+a|The total rate of throughput observed at the storage object, in bytes per second.
+
+
+|===
+
+
+[#eseriesvolume_1_0_metrics]
+[.api-collapsible-fifth-title]
+eseriesvolume_1.0_metrics
+
+Performance metrics for the E-Series volume.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|iops
+|link:#iops[iops]
+|False
+a|I/O operations per second metrics.
+
+
+|latency
+|link:#latency[latency]
+|False
+a|Latency metrics.
+
+
+|throughput
+|link:#throughput[throughput]
+|False
+a|Data throughput metrics.
+
+
+|===
+
+
+[#eseriesvolume_1_0_space]
+[.api-collapsible-fifth-title]
+eseriesvolume_1.0_space
+
+Capacity metrics for the E-Series volume.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total
+|integer
+|False
+a|Total capacity of the volume, in bytes.
+
+
+|===
+
+
+[#eseriesvolume_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+eseriesvolume_1.0_get_response_body
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|array
+|link:#eseriesarray_1_0_reference[eseriesarray_1.0_reference]
+|False
+a|Reference to an E-Series array.
+
+
+|id
+|string
+|False
+a|Identifier of the E-Series volume (WWN in continuous hexadecimal notation).
+
+
+|labels
+|array[link:#label_1_0_get_response_body[label_1.0_get_response_body]]
+|False
+a|List of labels on an inventory object.
+
+
+|metadata
+|link:#common_1_0_inventory_metadata[common_1.0_inventory_metadata]
+|False
+a|Metadata associated with the resource.
+
+
+|metrics
+|link:#eseriesvolume_1_0_metrics[eseriesvolume_1.0_metrics]
+|False
+a|Performance metrics for the E-Series volume.
+
+
+|name
+|string
+|False
+a|E-Series volume name.
+
+
+|organizationId
+|string
+|False
+a|Identifier for the organization.
+
+
+|space
+|link:#eseriesvolume_1_0_space[eseriesvolume_1.0_space]
+|False
+a|Capacity metrics for the E-Series volume.
+
+
+|state
+|string
+|False
+a|The operational state of the E-Series volume.
+Defined values are:
+
+* "OPTIMAL" - The volume is operating normally.
+* "DEGRADED" - The volume is in a degraded state.
+* "FAILED" - The volume has failed.
+* "IMPAIRED" - The volume is impaired.
+* "CREATING" - The volume is being created.
+* "DELETING" - The volume is being deleted.
+* "__UNDEFINED" - The volume state cannot be determined.
+
+
+|storagePool
+|string
+|False
+a|Name of the disk pool or volume group that contains the E-Series volume.
+
+
+|storagePoolType
+|string
+|False
+a|The type of storage pool that contains the E-Series volume.
+Defined values are:
+
+* "DISK_POOL" - The volume belongs to a disk pool.
+* "VOLUME_GROUP" - The volume belongs to a volume group.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+*** "application/vnd.netapp.bxp.eseriesvolume"
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|workingEnvironmentId
+|string
+|False
+a|Identifier for the asset's system.
+
+
+|wwid
+|string
+|False
+a|World Wide Identifier of the E-Series volume in colon-separated hexadecimal notation.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

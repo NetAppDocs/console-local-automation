@@ -1,0 +1,226 @@
+---
+sidebar: sidebar
+permalink: ontap-proxy/ontap-service-proxy.html
+keywords: generate, user, token, service, token, bluexp, rest, apis, netapp, console, local
+summary: The ONTAP service proxy in NetApp Console local deployment allows you to run any ONTAP REST API path against a system without directly communicating with the cluster. 
+---
+= Access ONTAP APIs through proxy access in NetApp Console local deployment
+:hardbreaks:
+:nofooter:
+:icons: font
+:linkattrs:
+:imagesdir: ../media/
+
+[.lead]
+The ONTAP service proxy in NetApp Console local deployment allows you to run any ONTAP REST API path against a system without directly communicating with the cluster. 
+
+== Benefits of using the ONTAP service proxy
+This service offers several benefits:
+
+* It uses a single NetApp Console local deployment identity instead of requiring you to embed a cluster username and password in every client. 
+* You don't need to know the cluster management IP address at the time when you perform the call because the system ID is enough. 
+* The service provides the same REST surface as ONTAP, including JSON, HAL links, fields, pagination, and jobs, without opening cluster management to the internet. 
+* It works with ONTAP clusters registered in NetApp Console local deployment. 
+* Traffic goes through NetApp Console local deployment's proxy path, so credentials stay in the credentials service or connector instead of in the caller, providing isolation. 
+
+== Requirements for using the ONTAP service proxy
+
+Before you use the ONTAP service proxy, verify that the following prerequisites are met:
+
+* The NetApp Console local deployment is installed and running.
+* You have a valid NetApp Console local deployment JWT issued by the NetApp Console local deployment authentication realm. The service rejects unauthenticated calls.
+* You have a registered system whose ID you pass as `:ontapPublicId`. The `ontap-proxy` looks up credentials using a V3 filter on `workingEnvironmentId`.
+* Credentials are stored for that system, including the cluster username, password, and management IP address or addresses. If no credentials exist, the `ontap-proxy` returns the following error:
++
+`No credentials found for workingEnvironmentId.`
+* The `ontap-proxy` can reach the cluster management LIF over HTTPS. You can optionally establish TLS trust by using a certificate registered on the system.
+* You have the account and organization context required by NetApp Console local deployment, including the account ID in the URL and the organization ID for certificate lookup.
+
+== How the service works
+The ONTAP service proxy acts as an intermediary between clients and ONTAP clusters. When a client makes a request:
+
+* The client includes the system ID (`:ontapPublicId`) in the request.
+* The `ontap-proxy` retrieves the corresponding credentials from the credentials service using the system ID.
+* The `ontap-proxy` uses these credentials to authenticate with the ONTAP cluster and forwards the client's request.
+* The response from the ONTAP cluster is returned to the client through the `ontap-proxy`.
+
+This approach ensures that cluster credentials are never exposed to the client and that all communication with the ONTAP cluster is securely proxied.
+
+== Limitations of the ONTAP service proxy
+
+* The `ontap-proxy` relies on the availability of the credentials service and the correctness of stored credentials. If the credentials service is down or credentials are incorrect, requests fail.
+* The `ontap-proxy` can only reach ONTAP clusters that are accessible over the network from the proxy. Network restrictions or firewalls might prevent access.
+* TLS trust must be established for secure communication. If the certificate is not registered or is invalid, HTTPS requests might fail.
+* The service does not support direct client authentication with the ONTAP cluster; all requests must go through the proxy.
+* Performance might be impacted by the additional network hop through the proxy, especially for high-throughput or low-latency requirements.
+
+== Understand the ONTAP service proxy tunneling
+The ONTAP service APIs enable you to manage ONTAP objects through NetApp Console local deployment. NetApp Console local deployment manages the clusters and authentication details and redirects the requests to the ONTAP REST endpoint.
+
+This tunneling mechanism allows clients to interact with ONTAP clusters without needing direct access or credentials, ensuring secure and centralized management of ONTAP resources.
+
+By using the proxy, all requests are funneled through NetApp Console local deployment, which handles authentication, authorization, and request forwarding. This approach simplifies client interactions with ONTAP clusters and provides a consistent interface for managing ONTAP resources.
+
+Additionally, this setup allows for centralized logging, monitoring, and auditing of all ONTAP API interactions, enhancing security and operational oversight.
+
+This proxy tunneling approach ensures that clients do not need to manage individual cluster credentials, reducing the risk of credential leakage and simplifying the overall management of ONTAP environments.
+
+By centralizing the management of ONTAP API requests through NetApp Console local deployment, organizations can enforce consistent security policies, streamline operational workflows, and improve the reliability of interactions with ONTAP clusters.
+
+This approach also facilitates easier troubleshooting and support, as all API interactions are logged and can be reviewed centrally, providing a clear audit trail and helping to quickly identify and resolve issues.
+
+Overall, the ONTAP service proxy tunneling mechanism enhances security, simplifies management, and improves operational efficiency for organizations managing multiple ONTAP clusters through NetApp Console local deployment.
+
+
+== Set API scope
+The API scope defines the boundaries within which the ONTAP service proxy operates. It ensures that requests are correctly routed to the appropriate ONTAP cluster and that the necessary authentication and authorization checks are applied.
+
+The scope typically includes the account ID, system ID, and the specific ONTAP REST API path being accessed. By setting the API scope, the proxy can accurately determine the target cluster and enforce the relevant security and access controls.
+
+== HTTP methods and endpoints
+
+The client authenticates to NetApp Console local deployment by using a JSON Web Token (JWT), identifies the account and system, and appends the native ONTAP path after `/proxy`. The service forwards GET, POST, PATCH, PUT, DELETE, and OPTIONS requests from the protocol proxy to the ONTAP proxy. The ONTAP proxy retrieves cluster credentials from the credentials service and calls ONTAP over HTTPS.
+
+[cols=3*,options=header]
+|===
+|HTTP verb
+|Path (URL)
+|Request
+
+|`GET`
+|`\https://<host>/ontap-service/accounts/<accountID>/ontaps/<systemID>/proxy/api/storage/volumes?fields=name,size`
+|No request body. Retrieves the list of volumes on the system. Refer to <<example_1_get,Example 1>>. 
+
+|`POST`
+|`\https://<host>/ontap-service/accounts/<accountID>/ontaps/<systemID>/proxy/api/storage/volumes/{volumeUuid}/snapshots?return_records=true`
+|Creates a snapshot on the specified volume. Refer to <<example_2_post,Example 2>>.
+
+|`PATCH`
+|`\https://<host>/ontap-service/accounts/<accountID>/ontaps/<systemID>/proxy/api/storage/volumes/{volumeUuid}/snapshots/{snapshotUuid}?return_records=true`
+|Updates an attribute of an existing snapshot. Refer to <<example_3_patch,Example 3>>.
+
+|`DELETE`
+|`\https://<host>/ontap-service/accounts/<accountID>/ontaps/<systemID>/proxy/api/storage/volumes/{volumeUuid}/snapshots/{snapshotUuid}?return_records=true`
+|No request body. Deletes the specified snapshot. Refer to <<example_4_delete,Example 4>>.
+
+|`OPTIONS`
+|`\https://<host>/ontap-service/accounts/<accountID>/ontaps/<systemID>/proxy/api/storage/volumes/{volumeUuid}/snapshots`
+|No request body. Discovers which HTTP methods ONTAP supports on the endpoint.
+|===
+
+== Example requests
+The following examples show sample requests and responses for the ONTAP service proxy, covering volume retrieval and snapshot creation, update, and deletion. Each example includes the HTTP verb, path, and the corresponding JSON response returned by the proxy.
+
+=== Example 1: GET volumes response (200 OK) 
+[[example_1_get]]
+
+The following response is abbreviated to two records. The *num_records* value reflects the full result set.
+----
+{ 
+  "records": [ 
+    { 
+      "uuid": "17f11341-b5e1-11f1-bed7-005056bdafa4", 
+      "name": "vs0_datavol_1_20260921_165027", 
+      "_links": { 
+        "self": { 
+         "href": "/api/storage/volumes/17f11341-b5e1-11f1-bed7-005056bdafa4" 
+        } 
+      } 
+    }, 
+
+    { 
+      "uuid": "e1a1594a-b5ab-11f1-9e07-005056bde233", 
+      "name": "vol1", 
+      "_links": { 
+        "self": { 
+          "href": "/api/storage/volumes/e1a1594a-b5ab-11f1-9e07-005056bde233" 
+        } 
+      } 
+    } 
+  ], 
+
+  "num_records": 25, 
+  "_links": { 
+    "self": { 
+      "href": "/api/storage/volumes" 
+    } 
+  } 
+} 
+----
+
+=== Example 2: POST snapshot response (202 Accepted) 
+[[example_2_post]]
+
+----
+{ 
+  "num_records": 1, 
+  "records": [ 
+    { 
+      "volume": { 
+        "name": "vs0_datavol_1_20260921_165027" 
+      }, 
+      "uuid": "fe8aece5-b8c5-11f1-bed7-005056bdafa4", 
+      "svm": { 
+        "uuid": "243e0f46-b4cc-11f1-bed7-005056bdafa4", 
+        "name": "vs0", 
+        "_links": { 
+          "self": { 
+            "href": "/api/svm/svms/243e0f46-b4cc-11f1-bed7-005056bdafa4" 
+          } 
+        } 
+      }, 
+
+      "name": "ontap_proxy_api_test", 
+      "comment": "Temporary API documentation snapshot", 
+      "_links": { 
+        "self": { 
+          "href": "/api/storage/volumes/17f11341-b5e1-11f1-bed7-005056bdafa4/snapshots/fe8aece5-b8c5-11f1-bed7-005056bdafa4" 
+        } 
+      } 
+    } 
+  ], 
+
+  "job": { 
+    "uuid": "fe8aede4-b8c5-11f1-bed7-005056bdafa4", 
+    "_links": { 
+      "self": { 
+        "href": "/api/cluster/jobs/fe8aede4-b8c5-11f1-bed7-005056bdafa4" 
+      } 
+    } 
+  } 
+}
+----
+
+=== Example 3: PATCH snapshot response (202 Accepted) 
+[[example_3_patch]]
+
+----
+{ 
+  "job": { 
+    "uuid": "48fb233e-b8c6-11f1-bed7-005056bdafa4", 
+    "_links": { 
+      "self": { 
+        "href": "/api/cluster/jobs/48fb233e-b8c6-11f1-bed7-005056bdafa4" 
+      } 
+    } 
+  } 
+} 
+----
+
+=== Example 4: DELETE snapshot response (202 Accepted)
+[[example_4_delete]]
+
+----
+{ 
+  "job": { 
+    "uuid": "6c6350d4-b8c6-11f1-bed7-005056bdafa4", 
+    "_links": { 
+      "self": { 
+        "href": "/api/cluster/jobs/6c6350d4-b8c6-11f1-bed7-005056bdafa4" 
+      } 
+    } 
+  } 
+} 
+----
+
+For more information about using ONTAP REST APIs, refer to link:https://docs.netapp.com/us-en/ontap-automation/index.html[ONTAP REST API Automation^].

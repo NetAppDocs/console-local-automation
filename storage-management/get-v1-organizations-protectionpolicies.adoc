@@ -172,7 +172,7 @@ a|List of protection policies.
   "count": 2,
   "items": [
     {
-      "description": "Daily snapshot policy with 7 day retention",
+      "description": "Daily snapshot policy with 7 day retention.",
       "id": "4fa85f64-5717-4562-b3fc-2c963f66afa7",
       "metadata": {
         "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
@@ -203,7 +203,7 @@ a|List of protection policies.
       "version": "1.0"
     },
     {
-      "description": "Hourly snapshot policy for critical data",
+      "description": "Hourly snapshot policy for critical data.",
       "id": "5fb96g75-6828-5673-c4gd-3d074g77bgb8",
       "metadata": {
         "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",

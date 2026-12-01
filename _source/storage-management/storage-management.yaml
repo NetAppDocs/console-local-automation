@@ -6,7 +6,7 @@ components:
             scheme: bearer
     parameters:
         accountIdPathParam:
-            description: Public ID of the account
+            description: Public ID of the account.
             in: path
             name: accountId
             required: true
@@ -14,7 +14,7 @@ components:
                 example: Account-cxcMQtB6
                 type: string
         cacheIdPathParam:
-            description: Public ID of the FlexCache volume
+            description: Public ID of the FlexCache volume.
             in: path
             name: cacheId
             required: true
@@ -193,7 +193,7 @@ components:
             schema:
                 $ref: '#/components/schemas/query_filter'
         workingEnvironmentIdPathParam:
-            description: Public ID of the system
+            description: Public ID of the system.
             in: path
             name: workingEnvironmentId
             required: true
@@ -467,15 +467,15 @@ components:
                     description: Password of the user.
                     type: string
                 recovery_authn_code:
-                    description: Recovery authentication code for MFA, required if the user has MFA enabled and grant_type is 'password' and TOTP code is not provided.
+                    description: Recovery authentication code for multifactor authentication (MFA), required if the user has MFA enabled, the `grant_type` is 'password', and a time-based one-time password (TOTP) code is not provided.
                     example: ABCDEF123456
                     type: string
                 refresh_token:
-                    description: The refresh token issued during a previous authentication. Required when grant_type is 'refresh_token'.
+                    description: The refresh token issued during a previous authentication. Required when the `grant_type` is 'refresh_token'.
                     example: dGhpcyBpcyBhIHJlZnJlc2ggdG9rZW4...
                     type: string
                 totp:
-                    description: Time-based One-Time Password for MFA, required if the user has MFA enabled and grant_type is 'password'.
+                    description: Time-based One-Time Password for MFA, required if the user has MFA enabled and the `grant_type` is 'password'.
                     example: "123456"
                     type: string
                 username:
@@ -492,11 +492,11 @@ components:
                     example: eyJhbG......
                     type: string
                 expires_in:
-                    description: Duration (in seconds) for which the access token is valid.
+                    description: Duration, in seconds, for which the access token is valid.
                     example: 300
                     type: number
                 refresh_expires_in:
-                    description: Duration (in seconds) for which the refresh token is valid.
+                    description: Duration, in seconds, for which the refresh token is valid.
                     example: 86400
                     type: integer
                 refresh_token:
@@ -697,7 +697,6 @@ components:
                     minimum: 0
                     type: integer
                 items:
-                    description: JSON array containing the resource objects returned for the current page of the collection.
                     items:
                         $ref: '#/components/schemas/capacity_policy_1.0_get_response_body'
                     type: array
@@ -882,11 +881,11 @@ components:
                     example: CA_SIGNED
                     type: string
                 commonName:
-                    description: The common name of the certificate
+                    description: The common name of the certificate.
                     example: example.com
                     type: string
                 expiryDate:
-                    description: The date and time the certificate expires
+                    description: The date and time the certificate expires.
                     example: "2022-01-01T00:00:00Z"
                     format: date-time
                     type: string
@@ -895,14 +894,14 @@ components:
                     example: 10.11.12.13
                     type: string
                 id:
-                    description: The unique identifier for the certificate
+                    description: The unique identifier for the certificate.
                     example: 123e4567-e89b-12d3-a456-426614174000
                     format: uuid
                     type: string
                 invalidReason:
                     $ref: '#/components/schemas/type_bxp_invalid_reason'
                 issuedON:
-                    description: The date nad time when the certificate is issued ON.
+                    description: The date and time when the certificate is issued.
                     example: "2020-01-01T00:00:00Z"
                     format: date-time
                     type: string
@@ -913,7 +912,7 @@ components:
                 metadata:
                     $ref: '#/components/schemas/type_bxp_metadata'
                 serialNumber:
-                    description: Unique identifier assigned to the certificate
+                    description: Unique identifier assigned to the certificate.
                     example: 05:D0:E6:62:91:FD:4X
                     type: string
                 sha1Fingerprint:
@@ -925,7 +924,7 @@ components:
                     example: 05:D0:E6:62:91:FD:4X
                     type: string
                 state:
-                    description: The state of the certificate. It can be VALID, INVALID or EXPIRED. If the defined checks are passed, the state will be set to VALID. If the defined checks are not passed, the state will be set to INVALID. If the certificate is expired, the state will be set to EXPIRED.
+                    description: The state of the certificate. It can be VALID, INVALID, or EXPIRED. If the defined checks are passed, the state is set to VALID. If the defined checks are not passed, the state is set to INVALID. If the certificate is expired, the state is set to EXPIRED.
                     enum:
                         - VALID
                         - INVALID
@@ -976,7 +975,6 @@ components:
         certificate_1.0_list_response_body:
             properties:
                 items:
-                    description: JSON array containing the resource objects returned for the current page of the collection.
                     items:
                         $ref: '#/components/schemas/certificate_1.0_get_response_body'
                     type: array
@@ -993,7 +991,7 @@ components:
                         MIIDnzCCAwegAwIBAgIJAJ7 (optional)
                     type: string
                 host:
-                    description: The IP address of the storage
+                    description: The IP address of the storage.
                     example: 10.11.12.13
                     format: ipv4
                     type: string
@@ -1002,7 +1000,7 @@ components:
                     example: backup service
                     type: string
                 stateDesired:
-                    description: The desired state of the certificate object. If this is set to VALID, the certificate will be verified and added to the vault. Certificate can also be marked as INVALID using this field.
+                    description: The desired state of the certificate object. If this is set to VALID, the certificate is verified and added to the vault. The certificate can also be marked as INVALID using this field.
                     enum:
                         - VALID
                         - INVALID
@@ -1036,22 +1034,22 @@ components:
         certificate_1.0_post_request_body:
             properties:
                 certificate:
-                    description: The string containing the base64 encoded certificate. This field needs to be provided if the stateDesired is set to VALID.
+                    description: The string containing the base64 encoded certificate. This field needs to be provided if `stateDesired` is set to VALID.
                     example: |-
                         -----BEGIN CERTIFICATE-----
                         MIIDnzCCAwegAwIBAgIJAJ7 (optional)
                     type: string
                 host:
-                    description: The IP address of the ONTAP, storage grid or other storage device.
+                    description: The IP address of ONTAP, storage grid, or other storage device.
                     example: 10.11.12.13
                     format: ipv4
                     type: string
                 requestor:
-                    description: The name of the client who is trying adding the certificate
+                    description: The name of the client who is trying to add the certificate.
                     example: backup service
                     type: string
                 stateDesired:
-                    description: The desired state of the certificate object. If this is set to VERIFIED, the certificate will be verified. If this is set to VALID, the certificate will be verified and added to the vault.
+                    description: The desired state of the certificate object. If this is set to VERIFIED, the certificate is verified. If this is set to VALID, the certificate is verified and added to the vault.
                     enum:
                         - VALID
                         - VERIFIED
@@ -1085,7 +1083,7 @@ components:
         certificate_1.0_post_response_body:
             properties:
                 certificate:
-                    description: The certficate which is added to the vault.
+                    description: The certificate which is added to the vault.
                     example: |-
                         -----BEGIN CERTIFICATE-----
                         MIIDnzCCAwegAwIBAgIJAJ7
@@ -1107,18 +1105,18 @@ components:
                     format: date-time
                     type: string
                 host:
-                    description: Host name or IP address of the ONTAP, Storage grid or other storage device.
+                    description: Host name or IP address of ONTAP, StorageGRID, or other storage device.
                     example: 10.11.12.13
                     type: string
                 id:
-                    description: The unique identifier for the certificate. This will be generated by the service only if the certificate is added successfully to the vault with the stateDesired attribute set to VALID.
+                    description: The unique identifier for the certificate. This is generated by the service only if the certificate is added successfully to the vault with the `stateDesired` attribute set to VALID.
                     example: 123e4567-e89b-12d3-a456-426614174000
                     format: uuid
                     type: string
                 invalidReason:
                     $ref: '#/components/schemas/type_bxp_invalid_reason'
                 issuedON:
-                    description: The date and time when the certificate is issued ON.
+                    description: The date and time when the certificate is issued.
                     example: "2020-01-01T00:00:00Z"
                     format: date-time
                     type: string
@@ -1129,7 +1127,7 @@ components:
                 metadata:
                     $ref: '#/components/schemas/type_bxp_metadata'
                 serialNumber:
-                    description: Unique identifier assigned to the certificate
+                    description: Unique identifier assigned to the certificate.
                     example: 05:D0:E6:62:91:FD:4X
                     type: string
                 sha1Fingerprint:
@@ -1141,7 +1139,7 @@ components:
                     example: 05:D0:E6:62:91:FD:4X
                     type: string
                 state:
-                    description: The state of the certificate. It can be VALID, INVALID or EXPIRED. If the defined checks are passed, the state will be set to VALID. If the defined checks are not passed, the state will be set to INVALID. If the certificate is expired, the state will be set to EXPIRED.
+                    description: The state of the certificate. It can be VALID, INVALID or EXPIRED. If the defined checks are passed, the state is set to VALID. If the defined checks are not passed, the state is set to INVALID. If the certificate is expired, the state is set to EXPIRED.
                     enum:
                         - VALID
                         - INVALID
@@ -1192,7 +1190,7 @@ components:
             type: string
         component_1.0_get_response_body:
             additionalProperties: false
-            description: Represents a Keycloak component (e.g., LDAP user federation provider).
+            description: Represents a Keycloak component (e.g. LDAP user federation provider).
             properties:
                 config:
                     additionalProperties:
@@ -1223,7 +1221,7 @@ components:
                     example: master
                     type: string
                 providerId:
-                    description: Provider ID of the component (e.g., ldap, kerberos).
+                    description: Provider ID of the component (e.g. ldap, kerberos).
                     example: ldap
                     type: string
                 providerType:
@@ -1296,7 +1294,7 @@ components:
                     example: master
                     type: string
                 providerId:
-                    description: Provider ID (e.g., ldap, kerberos, ad).
+                    description: Provider ID (e.g. ldap, kerberos, ad).
                     example: ldap
                     type: string
                 providerType:
@@ -1358,7 +1356,7 @@ components:
                     example: cn=admin,dc=example,dc=com
                     type: string
                 connectionTimeout:
-                    description: Connection timeout in milliseconds.
+                    description: Connection timeout, in milliseconds.
                     example: "10000"
                     type: string
                 connectionUrl:
@@ -1437,7 +1435,7 @@ components:
                 version: "1.0"
             properties:
                 endTime:
-                    description: Define config-check tool's end time
+                    description: Indicates the config-check tool's end time.
                     example: "2025-07-21T01:58:08.578Z"
                     format: date-time
                     type: string
@@ -1516,12 +1514,12 @@ components:
                         type: object
                     type: array
                 startTime:
-                    description: Define config-check tool's start time
+                    description: Indicates the config-check tool's start time.
                     example: "2025-07-21T01:54:08.578Z"
                     format: date-time
                     type: string
                 state:
-                    description: The status for the configuration run.
+                    description: Indicates the status for the configuration run.
                     enum:
                         - IN_PROGRESS
                         - SUCCESS
@@ -1616,7 +1614,6 @@ components:
         credential_1.0_get_list_response_body:
             properties:
                 items:
-                    description: JSON array containing the resource objects returned for the current page of the collection.
                     items:
                         $ref: '#/components/schemas/credential_1.0_get_response_body'
                     type: array
@@ -1629,7 +1626,7 @@ components:
             properties:
                 credential:
                     additionalProperties: true
-                    description: JSON object of key-value pairs representing the data client wants to store as credential.
+                    description: JSON object of key-value pairs representing the data client wants to store as a credential.
                     type: object
                 credentialType:
                     description: The type of credential to be stored.
@@ -1651,7 +1648,7 @@ components:
                     type: string
                 isValid:
                     description: |-
-                        Indicates whether the credential is valid or not. If the credential is valid, it would return the credential, otherwise is not valid message.
+                        Indicates whether the credential is valid or not. If the credential is valid, it returns the credential, otherwise it returns a not valid message.
                         Clients can use this flag to check the validity of the credential.
                     enum:
                         - "TRUE"
@@ -1706,7 +1703,7 @@ components:
             properties:
                 credential:
                     additionalProperties: true
-                    description: JSON object of key-value pairs representing the data client wants to store as credential.
+                    description: JSON object of key-value pairs representing the data client wants to store as a credential.
                     type: object
                 credentialType:
                     description: The type of credential to be stored.
@@ -1771,7 +1768,7 @@ components:
             properties:
                 credential:
                     additionalProperties: true
-                    description: JSON object of key-value pairs representing the data client wants to store as credential.
+                    description: JSON object of key-value pairs representing the data client wants to store as a credential.
                     type: object
                 credentialType:
                     description: The type of credential to be stored.
@@ -1870,7 +1867,7 @@ components:
                     example: certificate-service
                     type: string
                 tags:
-                    description: JSON array of tags (name/value pairs) representing metadata for this credential. Creates a new tag in meatadata if it does not exist.
+                    description: JSON array of tags (name/value pairs) representing metadata for this credential. Creates a new tag in metadata if one does not exist.
                     items:
                         $ref: '#/components/schemas/type_bxp_label'
                     type: array
@@ -1921,7 +1918,7 @@ components:
                     example: 'Helm release deleted: cluster-10-196-36-139'
                     type: string
                 metadata:
-                    description: Resource metadata
+                    description: Resource metadata.
                     properties:
                         createdBy:
                             example: b55327fd-c5e1-4f6a-9c67-315fec52df06
@@ -1948,7 +1945,7 @@ components:
                     example: cluster-10-196-36-139
                     type: string
                 state:
-                    description: State of the deletion operation
+                    description: State of the deletion operation.
                     enum:
                         - DELETED
                         - DELETING
@@ -1966,7 +1963,7 @@ components:
             properties:
                 annotations:
                     additionalProperties: true
-                    description: Annotations associated with the release
+                    description: Annotations associated with the release.
                     type: object
                 helmChart:
                     example: dynamic-service-chart
@@ -1976,7 +1973,7 @@ components:
                     format: uuid
                     type: string
                 k8sResources:
-                    description: Summary of Kubernetes objects managed by this release
+                    description: Summary of Kubernetes objects managed by this release.
                     items:
                         properties:
                             annotations:
@@ -2004,13 +2001,13 @@ components:
                     type: array
                 labels:
                     additionalProperties: true
-                    description: Labels associated with the release
+                    description: Labels associated with the release.
                     example:
                         environment: staging
                         team: adc
                     type: object
                 metadata:
-                    description: Resource metadata
+                    description: Resource metadata.
                     properties:
                         createdBy:
                             example: b55327fd-c5e1-4f6a-9c67-315fec52df06
@@ -2019,7 +2016,7 @@ components:
                             example: Application
                             type: string
                         createdByUser:
-                            description: Username of the user who created the resource
+                            description: Username of the user who created the resource.
                             example: paavan
                             type: string
                         creationTimestamp:
@@ -2037,11 +2034,11 @@ components:
                             example: Application
                             type: string
                         modifiedByUser:
-                            description: Username of the user who last modified the resource
+                            description: Username of the user who last modified the resource.
                             example: karan
                             type: string
                         usageCount:
-                            description: Number of times the resource has been accessed or used
+                            description: The number of times the resource has been accessed or used.
                             example: 12
                             type: integer
                     type: object
@@ -2052,7 +2049,7 @@ components:
                     example: dynamic
                     type: string
                 notes:
-                    description: Helm release notes, if any
+                    description: Helm release notes, if any.
                     example: Release deployed successfully.
                     type: string
                 owner:
@@ -2062,7 +2059,7 @@ components:
                     example: 2
                     type: integer
                 state:
-                    description: Current state of the Helm release
+                    description: Current state of the Helm release.
                     enum:
                         - DEPLOYED
                         - PENDING
@@ -2076,12 +2073,13 @@ components:
                     example: application/vnd.netapp.bxp.dynamicResource+json
                     type: string
                 updated:
+                    description: Timestamp of the last update to the resource.
                     example: "2024-12-11T02:50:52.386796233Z"
                     format: date-time
                     type: string
                 values:
                     additionalProperties: true
-                    description: The effective values.yaml for the release
+                    description: The effective values.yaml for the release.
                     type: object
                 version:
                     example: "1.0"
@@ -2094,21 +2092,21 @@ components:
         dynamicresource_1.0_patch_request_body:
             properties:
                 helmChart:
-                    description: Name or URL of the Helm chart to upgrade to (optional, keeps existing if not provided)
+                    description: Name or URL of the Helm chart to upgrade to (optional, remains in place if not provided).
                     example: dynamic-service-chart
                     type: string
                 type:
-                    description: Custom content type for the API
+                    description: Custom content type for the API.
                     example: application/vnd.netapp.bxp.dynamicResource+json
                     type: string
                 values:
                     additionalProperties: true
-                    description: Partial or full values.yaml to patch the release values
+                    description: Partial or full values.yaml to patch the release values.
                     example:
                         image: nginx:1.27
                     type: object
                 version:
-                    description: Version of the resource
+                    description: Version of the resource.
                     example: "1.0"
                     type: string
             required:
@@ -2120,7 +2118,7 @@ components:
             properties:
                 annotations:
                     additionalProperties: true
-                    description: Annotations associated with the release
+                    description: Annotations associated with the release.
                     type: object
                 helmChart:
                     example: dynamic-service-chart
@@ -2130,7 +2128,7 @@ components:
                     format: uuid
                     type: string
                 k8sResources:
-                    description: Summary of Kubernetes objects managed by this release
+                    description: Summary of Kubernetes objects managed by this release.
                     items:
                         properties:
                             annotations:
@@ -2158,13 +2156,13 @@ components:
                     type: array
                 labels:
                     additionalProperties: true
-                    description: Labels associated with the release
+                    description: Labels associated with the release.
                     example:
                         environment: staging
                         team: adc
                     type: object
                 metadata:
-                    description: Resource metadata
+                    description: Resource metadata.
                     properties:
                         createdBy:
                             example: b55327fd-c5e1-4f6a-9c67-315fec52df06
@@ -2173,7 +2171,7 @@ components:
                             example: Application
                             type: string
                         createdByUser:
-                            description: Username of the user who created the resource
+                            description: Username of the user who created the resource.
                             example: paavan
                             type: string
                         creationTimestamp:
@@ -2191,11 +2189,11 @@ components:
                             example: Application
                             type: string
                         modifiedByUser:
-                            description: Username of the user who last modified the resource
+                            description: Username of the user who last modified the resource.
                             example: karan
                             type: string
                         usageCount:
-                            description: Number of times the resource has been accessed or used
+                            description: Number of times the resource has been accessed or used.
                             example: 15
                             type: integer
                     type: object
@@ -2206,18 +2204,18 @@ components:
                     example: dynamic
                     type: string
                 notes:
-                    description: Helm release notes, if any
+                    description: Helm release notes, if any.
                     example: Release patched successfully.
                     type: string
                 owner:
                     example: poller
                     type: string
                 revision:
-                    description: Incremented revision number after the patch
+                    description: Incremented revision number after the patch.
                     example: 3
                     type: integer
                 state:
-                    description: Current state of the Helm release after patching
+                    description: Current state of the Helm release after patching.
                     enum:
                         - DEPLOYED
                         - PENDING
@@ -2236,7 +2234,7 @@ components:
                     type: string
                 values:
                     additionalProperties: true
-                    description: The effective values.yaml after the patch is applied
+                    description: The effective values.yaml after the patch is applied.
                     type: object
                 version:
                     example: "1.0"
@@ -2245,27 +2243,27 @@ components:
         dynamicresource_1.0_post_request_body:
             properties:
                 helmChart:
-                    description: Name of the Helm chart to use
+                    description: Name of the Helm chart to use.
                     example: dynamic-service-chart
                     type: string
                 name:
-                    description: Name of the Helm release to create
+                    description: Name of the Helm release to create.
                     example: cluster-10-196-36-139
                     type: string
                 owner:
-                    description: The owner/team of the resource
+                    description: The owner/team of the resource.
                     example: poller
                     type: string
                 type:
-                    description: Custom content type for the API
+                    description: Custom content type for the API.
                     example: application/vnd.netapp.bxp.dynamicResource+json
                     type: string
                 values:
                     additionalProperties: true
-                    description: Full values.yaml for the Helm chart
+                    description: Full values.yaml for the Helm chart.
                     type: object
                 version:
-                    description: Version of the resource
+                    description: Version of the resource.
                     example: "1.0"
                     type: string
             required:
@@ -2280,7 +2278,7 @@ components:
             properties:
                 annotations:
                     additionalProperties: true
-                    description: Annotations associated with the release
+                    description: Annotations associated with the release.
                     type: object
                 helmChart:
                     example: dynamic-service-chart
@@ -2290,7 +2288,7 @@ components:
                     format: uuid
                     type: string
                 k8sResources:
-                    description: Summary of Kubernetes objects managed by this release
+                    description: Summary of Kubernetes objects managed by this release.
                     items:
                         properties:
                             annotations:
@@ -2324,7 +2322,7 @@ components:
                         team: adc
                     type: object
                 metadata:
-                    description: Resource metadata
+                    description: Resource metadata.
                     properties:
                         createdBy:
                             example: b55327fd-c5e1-4f6a-9c67-315fec52df06
@@ -2333,7 +2331,7 @@ components:
                             example: Application
                             type: string
                         createdByUser:
-                            description: Username of the user who created the resource
+                            description: Username of the user who created the resource.
                             example: paavan
                             type: string
                         creationTimestamp:
@@ -2351,7 +2349,7 @@ components:
                             example: Application
                             type: string
                         usageCount:
-                            description: Number of times the resource has been accessed or used
+                            description: Number of times the resource has been accessed or used.
                             example: 1
                             type: integer
                     type: object
@@ -2362,7 +2360,7 @@ components:
                     example: dynamic
                     type: string
                 notes:
-                    description: Helm release notes, if any
+                    description: Helm release notes, if any.
                     example: Release deployed successfully.
                     type: string
                 owner:
@@ -2372,7 +2370,7 @@ components:
                     example: 1
                     type: integer
                 state:
-                    description: Current state of the Helm release
+                    description: Current state of the Helm release.
                     enum:
                         - DEPLOYED
                         - PENDING
@@ -2387,42 +2385,42 @@ components:
                     type: string
                 values:
                     additionalProperties: true
-                    description: The effective values.yaml for the release
+                    description: The effective values.yaml for the release.
                     type: object
                 version:
                     example: "1.0"
                     type: string
             type: object
         flexcache_1.0_flexcache_side:
-            description: Represents one side (source or destination) of a FlexCache relationship
+            description: Represents one side (source or destination) of a FlexCache relationship.
             properties:
                 clusterName:
-                    description: ONTAP cluster name
+                    description: ONTAP cluster name.
                     example: cluster-name-2
                     type: string
                 size:
-                    description: Size of the volume in bytes
+                    description: Size of the volume, in bytes.
                     example: 1073741824
                     format: int64
                     type: integer
                 svmName:
-                    description: Storage Virtual Machine name
+                    description: Storage Virtual Machine (SVM) name.
                     example: svm2
                     type: string
                 volumeId:
-                    description: Volume UUID
+                    description: Volume UUID.
                     example: 666a3f38-d4fa-5b62-a391-a69029758d32
                     type: string
                 volumeName:
-                    description: Volume name
+                    description: Volume name.
                     example: vol2
                     type: string
                 workingEnvironmentId:
-                    description: Working environment ID
+                    description: System ID.
                     example: OnPremWorkingEnvironment-RRpEXDdH
                     type: string
                 workingEnvironmentType:
-                    description: Type of working environment
+                    description: Type of system.
                     enum:
                         - VSA
                         - OnPrem
@@ -2431,18 +2429,18 @@ components:
                     type: string
             type: object
         flexcache_1.0_flexcache_volume_details:
-            description: Details of volume summary
+            description: Details of the volume summary.
             properties:
                 ipSpace:
-                    description: IP space name
+                    description: IPspace name.
                     example: Default
                     type: string
                 svmName:
-                    description: Storage Virtual Machine name
+                    description: SVM name.
                     example: svm1
                     type: string
                 workingEnvironmentId:
-                    description: ONTAP cluster name
+                    description: ONTAP cluster name.
                     example: OnPremWorkingEnvironment-RRpEXDdH
                     type: string
             required:
@@ -2451,12 +2449,12 @@ components:
                 - ipSpace
             type: object
         flexcache_1.0_get_response_body:
-            description: Complete FlexCache relationship information
+            description: Complete FlexCache relationship information.
             properties:
                 destination:
                     $ref: '#/components/schemas/flexcache_1.0_flexcache_side'
                 id:
-                    description: Flexcache uuid
+                    description: FlexCache UUID.
                     example: 666a3f38-d4fa-5b62-a391-a69029758d32
                     format: uuid
                     type: string
@@ -2470,14 +2468,14 @@ components:
             properties:
                 items:
                     items:
-                        description: Basic FlexCache relationship information
+                        description: Basic FlexCache relationship information.
                         properties:
                             destinationWorkingEnvironmentId:
-                                description: Working environment Id
+                                description: System ID.
                                 example: OnPremWorkingEnvironment-XYZ789
                                 type: string
                             sourceWorkingEnvironmentId:
-                                description: Working environment Id
+                                description: System ID.
                                 example: OnPremWorkingEnvironment-RRpEXDdH
                                 type: string
                         required:
@@ -2493,7 +2491,6 @@ components:
         flexcache_1.0_list_response_body:
             properties:
                 items:
-                    description: JSON array containing the resource objects returned for the current page of the collection.
                     items:
                         $ref: '#/components/schemas/flexcache_1.0_get_response_body'
                     type: array
@@ -2502,31 +2499,31 @@ components:
                 - items
             type: object
         flexcache_1.0_patch_request_body:
-            description: Request payload for modifying FlexCache volume properties
+            description: Request payload for modifying FlexCache volume properties.
             properties:
                 exportPolicy:
-                    description: NFS export policy to assign to the FlexCache volume
+                    description: NFS export policy to assign to the FlexCache volume.
                     example: export-policy-custom
                     type: string
                 junctionPath:
-                    description: New junction path for the FlexCache volume
+                    description: New junction path for the FlexCache volume.
                     example: /new-flexcache-name
                     type: string
                 name:
-                    description: New name for the FlexCache volume
+                    description: New name for the FlexCache volume.
                     example: new-flexcache-name
                     type: string
                 size:
-                    description: New size for the FlexCache volume in bytes
+                    description: New size for the FlexCache volume, in bytes.
                     example: 2048
                     format: int64
                     type: integer
             type: object
         flexcache_1.0_post_request_body:
-            description: Request payload for creating FlexCache volumes
+            description: Request payload for creating FlexCache volumes.
             properties:
                 cacheVolumePercentage:
-                    description: Percentage of source volume size for cache volume
+                    description: Percentage of source volume size for cache volume.
                     example: 50
                     maximum: 100
                     minimum: 1
@@ -2534,26 +2531,26 @@ components:
                 destination:
                     $ref: '#/components/schemas/flexcache_1.0_flexcache_volume_details'
                 name:
-                    description: Specific name for FlexCache when creating from single volume
+                    description: Specifies name for FlexCache when creating from a single volume.
                     example: my-flexcache-vol
                     type: string
                 namePrefix:
-                    description: Prefix for FlexCache volume names (used with multiple volumes)
+                    description: Prefix for FlexCache volume names (used with multiple volumes).
                     example: cache_
                     type: string
                 nameSuffix:
-                    description: Suffix for FlexCache volume names (used with multiple volumes)
+                    description: Suffix for FlexCache volume names (used with multiple volumes).
                     example: _replica
                     type: string
                 replicateNfsCifsShares:
                     default: false
-                    description: Whether to replicate NFS export policies and CIFS shares
+                    description: Indicates whether to replicate NFS export policies and CIFS shares.
                     example: true
                     type: boolean
                 source:
                     $ref: '#/components/schemas/flexcache_1.0_flexcache_volume_details'
                 sourceVolumes:
-                    description: Names of source volumes to create FlexCache for
+                    description: Names of source volumes to create FlexCache for.
                     example:
                         - vol1
                         - vol2
@@ -2572,22 +2569,22 @@ components:
             description: JSON containing user details.
             properties:
                 company:
-                    description: Company name to which the user belongs
+                    description: Company name to which the user belongs.
                     example: Netapp
                     type: string
                 email:
-                    description: Email id of the user
+                    description: Email ID of the user.
                     example: user1@netapp.com
                     format: email
                     pattern: ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
                     type: string
                 lastLoginTimestamp:
-                    description: Timestamp of the user's last login in ISO 8601 format
+                    description: Timestamp of the user's last login in ISO 8601 format.
                     example: "2023-10-05T14:48:00.000Z"
                     format: date-time
                     type: string
                 name:
-                    description: Name of the user
+                    description: Name of the user.
                     example: user1
                     type: string
                 type:
@@ -2600,7 +2597,7 @@ components:
                     example: application/vnd.netapp.identity.user
                     type: string
                 userId:
-                    description: Unique id to identify the user
+                    description: Unique ID to identify the user.
                     example: auth0|bjfhjwegfjuw
                     type: string
                 version:
@@ -2624,7 +2621,6 @@ components:
             description: Array of JSON containing user details.
             properties:
                 count:
-                    description: Total number of resources matching the query, independent of pagination.
                     type: int
                 users:
                     items:
@@ -2792,10 +2788,10 @@ components:
                 - keys
             type: object
         luns_1.0_igroups:
-            description: Igroup details for LUN access.
+            description: igroup details for LUN access.
             properties:
                 format:
-                    description: LUN format
+                    description: LUN format.
                     enum:
                         - WINDOWS
                         - WINDOWS_GPT
@@ -2847,9 +2843,39 @@ components:
                         type: object
                     type: array
                 name:
-                    description: Name of the igroup. To associate an existing igroup, the field is mandatory. For new igroup creation it is optional, if not provided it will default to the volume name.
+                    description: Name of the igroup. To associate an existing igroup, the field is mandatory. For new igroup creation it is optional, if not provided it defaults to the volume name.
                     example: my_igroup
                     type: string
+            type: object
+        label_1.0_request_item:
+            additionalProperties: false
+            description: Label assignment for an inventory object.
+            properties:
+                key:
+                    description: Catalog key of the label.
+                    example: Site
+                    type: string
+                type:
+                    description: Media type of the label resource.
+                    enum:
+                        - application/vnd.netapp.bxp.label
+                    example: application/vnd.netapp.bxp.label
+                    type: string
+                value:
+                    description: Value of the label.
+                    example: RTP
+                    type: string
+                version:
+                    description: Version of the label resource schema.
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - key
+                - value
+                - type
+                - version
             type: object
         luns_1.0_post_request_body:
             description: Storage provisioning request payload.
@@ -2865,6 +2891,11 @@ components:
                     type: array
                 igroups:
                     $ref: '#/components/schemas/luns_1.0_igroups'
+                labels:
+                    description: Labels to assign to each provisioned LUN. Supported only in NCL deployments.
+                    items:
+                        $ref: '#/components/schemas/label_1.0_request_item'
+                    type: array
                 name:
                     description: Name of the LUN that is to be provisioned.
                     example: my_lun
@@ -2884,7 +2915,7 @@ components:
                     format: uuid
                     type: string
                 svmId:
-                    description: Storage Virtual Machine identifier.
+                    description: SVM identifier.
                     example: 777b4f49-e5fb-6c73-b4a2-b79130869e43
                     format: uuid
                     type: string
@@ -2915,7 +2946,7 @@ components:
                 - version
             type: object
         luns_1.0_post_response_body:
-            description: Job creation response
+            description: Job creation response.
             properties:
                 jobId:
                     description: Unique identifier for the created job.
@@ -2926,20 +2957,20 @@ components:
                 - jobId
             type: object
         mfa_device_enroll_post_response:
-            description: Response for MFA device enrollment
+            description: Response for MFA device enrollment.
             properties:
                 authenticatorType:
-                    description: Type of authenticator
+                    description: Type of authenticator.
                     enum:
                         - otp
                     example: otp
                     type: string
                 barcodeUri:
-                    description: QR code URI for authenticator apps
+                    description: QR code URI for authenticator apps.
                     example: otpauth://totp/NetApp%20Console:user%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=NetApp%20Console
                     type: string
                 recoveryCodes:
-                    description: Array of recovery codes
+                    description: Array of recovery codes.
                     items:
                         example: "123456789"
                         type: string
@@ -2947,7 +2978,7 @@ components:
                     minItems: 1
                     type: array
                 secret:
-                    description: Base32-encoded secret key
+                    description: Base32-encoded secret key.
                     example: JBSWY3DPEHPK3PXP
                     type: string
             required:
@@ -2959,31 +2990,31 @@ components:
             description: JSON containing MFA device details.
             properties:
                 confirmed:
-                    description: ISO 8601 timestamp when device was confirmed
+                    description: ISO 8601 timestamp when device was confirmed.
                     example: "2024-01-15T10:30:00Z"
                     format: date-time
                     type: string
                 createdAt:
-                    description: ISO 8601 timestamp when device was created
+                    description: ISO 8601 timestamp when device was created.
                     example: "2024-01-15T10:30:00Z"
                     format: date-time
                     type: string
                 id:
-                    description: Unique identifier for the MFA device
+                    description: Unique identifier for the MFA device.
                     example: phone_123456
                     type: string
                 lastAuthAt:
-                    description: ISO 8601 timestamp of last authentication
+                    description: ISO 8601 timestamp of last authentication.
                     example: "2024-02-11T08:15:30Z"
                     format: date-time
                     type: string
                 name:
-                    description: User-defined name for the device
+                    description: User-defined name for the device.
                     example: My Authenticator App
                     maxLength: 100
                     type: string
                 type:
-                    description: Authentication method type
+                    description: Authentication method type.
                     enum:
                         - totp
                     example: totp
@@ -2996,7 +3027,6 @@ components:
             description: Array of JSON containing MFA device details.
             properties:
                 count:
-                    description: Total number of resources matching the query, independent of pagination.
                     type: integer
                 users:
                     items:
@@ -3004,10 +3034,10 @@ components:
                     type: array
                     uniqueItems: true
         mfa_device_patch_request_body:
-            description: Request body for updating MFA device
+            description: Request body for updating MFA device.
             properties:
                 name:
-                    description: New name for the MFA device
+                    description: New name for the MFA device.
                     example: My New Authenticator Name
                     maxLength: 100
                     type: string
@@ -3015,10 +3045,10 @@ components:
                 - name
             type: object
         mfa_disable_response_body:
-            description: Response for MFA disable operation
+            description: Response for MFA disable operation.
             properties:
                 disableMfa:
-                    description: ISO 8601 timestamp when disable expires
+                    description: ISO 8601 timestamp when disable expires.
                     example: "2024-02-11T16:30:00.000Z"
                     format: date-time
                     type: string
@@ -3030,15 +3060,15 @@ components:
                 - userId
             type: object
         mfa_post_request_body:
-            description: Request body for enrolling a new MFA device
+            description: Request body for enrolling a new MFA device.
             properties:
                 name:
-                    description: User-defined name for the MFA device
+                    description: User-defined name for the MFA device.
                     example: My Authenticator App
                     maxLength: 100
                     type: string
                 type:
-                    description: Type of MFA device
+                    description: Type of MFA device.
                     enum:
                         - totp
                     example: totp
@@ -3048,10 +3078,10 @@ components:
                 - name
             type: object
         mfa_recovery_code_response_body:
-            description: Response for generating recovery codes
+            description: Response for generating recovery codes.
             properties:
                 recoveryCodes:
-                    description: Array of recovery codes
+                    description: Array of recovery codes.
                     example:
                         - A1B2C3D4E5
                         - F6G7H8I9J0
@@ -3488,16 +3518,16 @@ components:
                         MIIDnzCCAwegAwIBAgIJAJ7
                     type: string
                 commonName:
-                    description: The common name of the certificate
+                    description: The common name of the certificate.
                     example: example.com
                     type: string
                 expiryDate:
-                    description: The date and time the certificate expires
+                    description: The date and time the certificate expires.
                     example: "2022-01-01T00:00:00Z"
                     format: date-time
                     type: string
                 issuedON:
-                    description: The date nad time when the certificate is issued ON.
+                    description: The date and time when the certificate is issued.
                     example: "2020-01-01T00:00:00Z"
                     format: date-time
                     type: string
@@ -3506,7 +3536,7 @@ components:
                     example: CN=Example CA, O=Example Certificate Authority, OU=Certification Services, L=San Francisco, ST=California, C=US
                     type: string
                 serialNumber:
-                    description: Unique identifier assigned to the certificate
+                    description: Unique identifier assigned to the certificate.
                     example: 05:D0:E6:62:91:FD:4X
                     type: string
                 sha1Fingerprint:
@@ -3806,22 +3836,22 @@ components:
             additionalProperties: false
             properties:
                 command:
-                    description: The commands for the service
+                    description: The commands for the service.
                     example:
                         - date
                     items:
                         type: string
                     type: array
                 created:
-                    description: The timestamp when the service is created
+                    description: The timestamp when the service is created.
                     example: "2024-12-11T02:50:52.386796233Z"
                     type: string
                 entrypoint:
-                    description: The entrypoint for the service
+                    description: The entrypoint for the service.
                     example: entrypoint.sh
                     type: string
                 environment:
-                    description: The environment variables for the service
+                    description: The environment variables for the service.
                     example:
                         - PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
                     items:
@@ -3830,11 +3860,11 @@ components:
                 hostConfig:
                     $ref: '#/components/schemas/type_host_config'
                 id:
-                    description: The unique identifier for the service
+                    description: The unique identifier for the service.
                     example: e89b12d3a456
                     type: string
                 image:
-                    description: The image tag for the service
+                    description: The image tag for the service.
                     example: cloudmanagerinfraprod.azurecr.io/adc:2.4P1
                     type: string
                 labels:
@@ -3845,27 +3875,27 @@ components:
                         $ref: '#/components/schemas/type_mount_config'
                     type: array
                 name:
-                    description: The name of the service
+                    description: The name of the service.
                     example: adc_container_1
                     type: string
                 owner:
-                    description: The owner of the service
+                    description: The owner of the service.
                     example: CBS
                     type: string
                 state:
-                    description: The state of the service like running, stopped etc.
+                    description: The state of the service, for example, running, stopped, etc.
                     example: running
                     type: string
                 status:
-                    description: The status of the service like how long it is up
+                    description: The status of the service, for example, how long it is up.
                     example: Up 54 minutes
                     type: string
                 type:
-                    description: The type of the object
+                    description: The type of the object.
                     example: application/vnd.netapp.bxp.service
                     type: string
                 version:
-                    description: The version of the object
+                    description: The version of the object.
                     example: "1.0"
                     type: string
             type: object
@@ -3873,22 +3903,22 @@ components:
             additionalProperties: false
             properties:
                 command:
-                    description: The commands for the service
+                    description: The commands for the service.
                     items:
                         example:
                             - date
                         type: string
                     type: array
                 created:
-                    description: The timestamp when the service is created
+                    description: The timestamp when the service is created.
                     example: "2024-12-11T02:50:52.386796233Z"
                     type: string
                 id:
-                    description: The unique identifier for the service
+                    description: The unique identifier for the service.
                     example: e89b12d3a456
                     type: string
                 image:
-                    description: The image tag for the service
+                    description: The image tag for the service.
                     example: cloudmanagerinfraprod.azurecr.io/adc:2.4P1
                     type: string
                 labels:
@@ -3899,27 +3929,27 @@ components:
                         $ref: '#/components/schemas/type_mount_config'
                     type: array
                 name:
-                    description: The name of the service
+                    description: The name of the service.
                     example: adc_container_1
                     type: string
                 owner:
-                    description: The owner of the service
+                    description: The owner of the service.
                     example: CBS
                     type: string
                 state:
-                    description: The state of the service like running, stopped etc.
+                    description: The state of the service, for example, running, stopped, etc.
                     example: running
                     type: string
                 status:
-                    description: The status of the service like how long it is up
+                    description: The status of the service, for example, how long it is up.
                     example: Up 54 minutes
                     type: string
                 type:
-                    description: The type of the object
+                    description: The type of the object.
                     example: application/vnd.netapp.bxp.service
                     type: string
                 version:
-                    description: The version of the object
+                    description: The version of the object.
                     example: "1.0"
                     type: string
             type: object
@@ -3930,18 +3960,18 @@ components:
         service_1.0_post_request_body:
             properties:
                 command:
-                    description: The commands for the service
+                    description: The commands for the service.
                     example:
                         - date
                     items:
                         type: string
                     type: array
                 entrypoint:
-                    description: The entrypoint for the service
+                    description: The entrypoint for the service.
                     example: entrypoint.sh
                     type: string
                 environment:
-                    description: The environment variables for the service
+                    description: The environment variables for the service.
                     example:
                         - PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
                     items:
@@ -3950,21 +3980,21 @@ components:
                 hostConfig:
                     $ref: '#/components/schemas/type_host_config'
                 image:
-                    description: The image tag for the service
+                    description: The image tag for the service.
                     example: cloudmanagerinfraprod.azurecr.io/adc:2.4P1
                     type: string
                 labels:
                     $ref: '#/components/schemas/type_labels_config'
                 name:
-                    description: The name of the service
+                    description: The name of the service.
                     example: adc_container_1
                     type: string
                 owner:
-                    description: The owner of the service
+                    description: The owner of the service.
                     example: CBS
                     type: string
                 volumes:
-                    description: The volumes for the service
+                    description: The volumes for the service.
                     example:
                         - /volumes/data:/volumes/data:rw
                     items:
@@ -3979,22 +4009,22 @@ components:
             additionalProperties: false
             properties:
                 command:
-                    description: The commands for the service
+                    description: The commands for the service.
                     example:
                         - date
                     items:
                         type: string
                     type: array
                 created:
-                    description: The timestamp when the service is created
+                    description: The timestamp when the service is created.
                     example: "2024-12-11T02:50:52.386796233Z"
                     type: string
                 entrypoint:
-                    description: The entrypoint for the service
+                    description: The entrypoint for the service.
                     example: entrypoint.sh
                     type: string
                 environment:
-                    description: The environment variables for the service
+                    description: The environment variables for the service.
                     example:
                         - PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
                     items:
@@ -4003,11 +4033,11 @@ components:
                 hostConfig:
                     $ref: '#/components/schemas/type_host_config'
                 id:
-                    description: The unique identifier for the service
+                    description: The unique identifier for the service.
                     example: e89b12d3a456
                     type: string
                 image:
-                    description: The image tag for the service
+                    description: The image tag for the service.
                     example: cloudmanagerinfraprod.azurecr.io/adc:2.4P1
                     type: string
                 labels:
@@ -4018,27 +4048,27 @@ components:
                         $ref: '#/components/schemas/type_mount_config'
                     type: array
                 name:
-                    description: The name of the service
+                    description: The name of the service.
                     example: adc_container_1
                     type: string
                 owner:
-                    description: The owner of the service
+                    description: The owner of the service.
                     example: CBS
                     type: string
                 state:
-                    description: The state of the service like running, stopped etc.
+                    description: The state of the service, for example, running, stopped etc.
                     example: running
                     type: string
                 status:
-                    description: The status of the service like how long it is up
+                    description: The status of the service, for example, how long it is up.
                     example: Up 54 minutes
                     type: string
                 type:
-                    description: The type of the object
+                    description: The type of the object.
                     example: application/vnd.netapp.bxp.service
                     type: string
                 version:
-                    description: The version of the object
+                    description: The version of the object.
                     example: "1.0"
                     type: string
             type: object
@@ -4159,7 +4189,7 @@ components:
             additionalProperties: false
             properties:
                 authentication:
-                    description: Whether SMTP authentication is enabled. Allowed values are "true" or "false".
+                    description: Indicates whether SMTP authentication is enabled. Allowed values are "true" or "false".
                     enum:
                         - "true"
                         - "false"
@@ -4207,14 +4237,14 @@ components:
                     example: NetApp Support
                     type: string
                 ssl:
-                    description: Whether to use SSL for SMTP connection. Allowed values are "true" or "false".
+                    description: Indicates whether to use SSL for SMTP connection. Allowed values are "true" or "false".
                     enum:
                         - "true"
                         - "false"
                     example: "false"
                     type: string
                 starttls:
-                    description: Whether to use StartTLS for SMTP connection. Allowed values are "true" or "false".
+                    description: Indicates whether to use StartTLS for SMTP connection. Allowed values are "true" or "false".
                     enum:
                         - "true"
                         - "false"
@@ -4229,7 +4259,7 @@ components:
             additionalProperties: false
             properties:
                 authentication:
-                    description: Whether SMTP authentication is enabled.
+                    description: Indicates whether SMTP authentication is enabled.
                     example: "true"
                     type: string
                 from:
@@ -4254,11 +4284,11 @@ components:
                     example: "587"
                     type: string
                 ssl:
-                    description: Whether SSL is enabled for SMTP connection.
+                    description: Indicates whether SSL is enabled for SMTP connection.
                     example: "false"
                     type: string
                 starttls:
-                    description: Whether StartTLS is enabled for SMTP connection.
+                    description: Indicates whether StartTLS is enabled for SMTP connection.
                     example: "true"
                     type: string
             required:
@@ -4271,7 +4301,7 @@ components:
             additionalProperties: false
             properties:
                 passed:
-                    description: 'Indicates the container health status or if a container can be upgraded.  '
+                    description: 'Indicates the container health status or if a container can be upgraded.'
                     example: "true"
                     type: boolean
                 reason:
@@ -5405,7 +5435,7 @@ components:
             description: Storage placement recommendation response.
             properties:
                 count:
-                    description: Number of recommendations provided
+                    description: Number of recommendations provided.
                     example: 2
                     type: integer
                 items:
@@ -5497,7 +5527,7 @@ components:
                             recommendation:
                                 description: |-
                                     Indicates whether the performance policy is followed or relaxed while recommending this cluster.
-                                    If any SVM under this cluster is recommended with a strict policy, the cluster recommendation will also be strict.
+                                    If any SVM under this cluster is recommended with a strict policy, the cluster recommendation is also strict.
                                     Defined values are:
                                     * "STRICT" - performance policy criteria is strictly followed while recommending this cluster.
                                     * "RELAXED" - performance policy criteria is relaxed while recommending this cluster.
@@ -5507,7 +5537,7 @@ components:
                                 example: STRICT
                                 type: string
                             svms:
-                                description: List of Storage Virtual Machines in the system.
+                                description: List of SVMs in the system.
                                 items:
                                     properties:
                                         aggregates:
@@ -5545,18 +5575,18 @@ components:
                                                 type: string
                                             type: array
                                         id:
-                                            description: Recommended Storage Virtual Machine identifier.
+                                            description: Recommended SVM identifier.
                                             example: 777b4f49-e5fb-6c73-b4a2-b79130869e43
                                             format: uuid
                                             type: string
                                         name:
-                                            description: Storage Virtual Machine name.
+                                            description: SVM name.
                                             example: svm1
                                             type: string
                                         recommendation:
                                             description: |-
-                                                Indicates whether the performance policy is followed or relaxed while recommending this Storage VM.
-                                                If any aggregate under this SVM is recommended with a strict policy, the SVM recommendation will also be strict.
+                                                Indicates whether the performance policy is followed or relaxed while recommending this SVM.
+                                                If any aggregate under this SVM is recommended with a strict policy, the SVM recommendation is also strict.
                                                 Defined values are:
                                                 * "STRICT" - performance policy criteria is strictly followed while recommending this SVM.
                                                 * "RELAXED" - performance policy criteria is relaxed while recommending this SVM.
@@ -5705,7 +5735,7 @@ components:
             type: object
             x-common: true
         type_bxp_labels:
-            description: JSON Array of Name/value pairs.
+            description: JSON Array of name/value pairs.
             example:
                 - name: secure
                   value: "true"
@@ -5718,13 +5748,12 @@ components:
             description: Link relationship
             properties:
                 hints:
-                    description: Provides details about how a link can be interacted with, such as allowed methods, required permissions, and accepted media types for create/update operations.
                     properties:
                         accept-post:
                             description: Provides details about which media types are accepted when creating a resource.
                             type: object
                         accept-put:
-                            description: Indicates details about what media types are accepted when updating a resource.
+                            description: Provides details about what media types are accepted when updating a resource.
                             type: object
                         allow:
                             description: |-
@@ -5735,8 +5764,8 @@ components:
                                 "POST" - Indicates if new resources can be created in the collection.
                                 Defined values for resources:
 
-                                "PUT" - Indicates if the resource can be modified
-                                "DELETE" - Indicates if the resource can be deleted
+                                "PUT" - Indicates if the resource can be modified.
+                                "DELETE" - Indicates if the resource can be deleted.
                             items:
                                 enum:
                                     - POST
@@ -5746,7 +5775,7 @@ components:
                                 type: string
                             type: array
                         permissions:
-                            description: List of the permissions required to use the link.
+                            description: List of permissions required to use the link.
                             items:
                                 pattern: ^([a-z]([a-zA-Z])*)(-[a-z]([a-zA-Z])*){1,2}$
                                 type: string
@@ -5787,7 +5816,7 @@ components:
                     type: object
                 title:
                     description: |-
-                        Label of a link such that it can be used as a human-readable identifier (e.g., a menu entry).
+                        Label of a link such that it can be used as a human-readable identifier (e.g. a menu entry).
 
                         Minimum length: 0
                         Maximum length: 1023
@@ -5880,7 +5909,7 @@ components:
             type: object
             x-common: true
         type_bxp_metadata_update:
-            description: Metadata associated to an updated resource.
+            description: Metadata associated with an updated resource.
             properties:
                 createdBy:
                     description: UUID of the user who created the resource.
@@ -6006,7 +6035,7 @@ components:
             uniqueItems: true
             x-common: true
         type_dns_1123:
-            description: Represents a Domain Name as defined in RFC 1123.
+            description: Represents a domain name as defined in RFC 1123.
             maxLength: 63
             minLength: 1
             pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
@@ -6018,12 +6047,12 @@ components:
                 cpus:
                     description: |
                         Maximum limit for CPUs for the service.
-                        If not specified default, maximum CPUs would be allocated in proprtion to 0.5 out of 4 CPUs.
+                        If no default is specified, maximum CPUs would be allocated in proportion to 0.5 out of 4 CPUs.
                     example: 0.5
                     type: number
                 maxMemory:
                     description: |
-                        Memory limit in bytes for the service. If not specified, default maximum memory is as per below:
+                        Memory limit for the service, in bytes. If not specified, the default maximum memory is as follows:
                           - For 16 GB RAM System: 500MB
                           - For 32 GB RAM System: 1 GB
                           - For 64 GB RAM System: 1.5 GB
@@ -6031,7 +6060,7 @@ components:
                     example: 10000000
                     type: integer
         type_json:
-            description: JSON Representation.
+            description: JSON representation.
             type: object
             x-common: true
         type_json_schema:
@@ -6080,11 +6109,11 @@ components:
                     example: /volumes/data
                     type: string
                 mode:
-                    description: The mode of thr mount.
+                    description: The mode of the mount.
                     example: ro
                     type: string
                 rw:
-                    description: Whether the mount is read/write.
+                    description: Indicates whether the mount is read/write.
                     example: rw
                     type: boolean
                 source:
@@ -6092,7 +6121,7 @@ components:
                     example: /opt/data
                     type: string
                 type:
-                    description: Type of mount like volume, bind etc.
+                    description: Type of mount, for example, volume, bind etc.
                     example: bind
                     type: string
             type: object
@@ -6253,16 +6282,18 @@ components:
         volume_1.0_cifs_share_user_permissions:
             properties:
                 permission:
-                    description: CIFS share permission type
+                    description: CIFS share permission type.
                     type: string
                 users:
-                    description: List of users with the permission
+                    description: List of users with the permission.
                     items:
                         type: string
                     properties:
                         empty:
+                            description: Indicates if the array is empty.
                             type: boolean
                         traversableAgain:
+                            description: Indicates if the array can be traversed again.
                             type: boolean
                     type: array
             required:
@@ -6286,6 +6317,7 @@ components:
                         type: string
                     properties:
                         empty:
+                            description: Indicates if the array is empty.
                             type: boolean
                         traversableAgain:
                             type: boolean
@@ -6297,7 +6329,7 @@ components:
         volume_1.0_export_policy_info:
             properties:
                 ips:
-                    description: Custom export policy list of IPs
+                    description: Custom export policy list of IPs.
                     items:
                         type: string
                     properties:
@@ -6307,7 +6339,7 @@ components:
                             type: boolean
                     type: array
                 nfsVersion:
-                    description: Export policy protocol
+                    description: Export policy protocol.
                     items:
                         type: string
                     properties:
@@ -6317,10 +6349,10 @@ components:
                             type: boolean
                     type: array
                 policyType:
-                    description: Export policy type
+                    description: Export policy type.
                     type: string
                 rules:
-                    description: Export policy rules
+                    description: Export policy rules.
                     items:
                         $ref: '#/components/schemas/volume_1.0_export_policy_rule'
                     properties:
@@ -6333,10 +6365,10 @@ components:
         volume_1.0_export_policy_rule:
             properties:
                 index:
-                    description: Export policy rule index
+                    description: Export policy rule index.
                     type: object
                 ips:
-                    description: Export policy rule list of IPs
+                    description: Export policy rule list of IPs.
                     items:
                         type: string
                     properties:
@@ -6346,7 +6378,7 @@ components:
                             type: boolean
                     type: array
                 nfsVersion:
-                    description: Export policy rule protocol
+                    description: Export policy rule protocol.
                     items:
                         type: string
                     properties:
@@ -6356,10 +6388,10 @@ components:
                             type: boolean
                     type: array
                 ruleAccessControl:
-                    description: Export policy rule access control
+                    description: Export policy rule access control.
                     type: string
                 superUser:
-                    description: Export policy rule super user access
+                    description: Export policy rule super user access.
                     type: boolean
             required:
                 - ips
@@ -6369,9 +6401,9 @@ components:
         volume_1.0_flex_group_volume_info:
             properties:
                 aggregateList:
-                    description: Names of aggregates for the flexgroup volume
+                    description: Names of aggregates for the FlexGroup volume.
                     items:
-                        description: Custom export policy list of IPs
+                        description: Custom export policy list of IPs.
                         type: string
                     properties:
                         empty:
@@ -6380,14 +6412,14 @@ components:
                             type: boolean
                     type: array
                 numberOfConstituents:
-                    description: Number of constituents for the flexgroup volume
+                    description: Number of constituents for the FlexGroup volume.
                     format: int32
                     type: integer
             type: object
         volume_1.0_get_response_body:
             properties:
                 name:
-                    description: Volume name
+                    description: Volume name.
                     example: trident_pvc_f4a7ae4e_476d_4fc9_aab3_4092c6d5533e
                     type: string
                 protection:
@@ -6415,7 +6447,7 @@ components:
                     example: 107374182400
                     type: integer
                 state:
-                    description: Volume state
+                    description: Volume state.
                     enum:
                         - mixed
                         - online
@@ -6425,7 +6457,7 @@ components:
                     example: online
                     type: string
                 storageVMName:
-                    description: Storage VM name
+                    description: SVM name
                     example: vs0
                     type: string
                 style:
@@ -6461,7 +6493,7 @@ components:
         volume_1.0_igroup_creation_request:
             properties:
                 igroupName:
-                    description: Igroup name
+                    description: igroup name
                     type: string
                 initiators:
                     description: Initiators
@@ -6490,16 +6522,16 @@ components:
         volume_1.0_post_request_body:
             properties:
                 aggregateName:
-                    description: Aggregate in which to create the volume
+                    description: Aggregate in which to create the volume.
                     type: string
                 enableCompression:
-                    description: Enable compression on the volume
+                    description: Enable compression on the volume.
                     type: boolean
                 enableDeduplication:
-                    description: Enable deduplication on the volume
+                    description: Enable deduplication on the volume.
                     type: boolean
                 enableThinProvisioning:
-                    description: Enable thin provisioning on the volume
+                    description: Enable thin provisioning on the volume.
                     type: boolean
                 exportPolicyInfo:
                     $ref: '#/components/schemas/volume_1.0_export_policy_info'
@@ -6510,20 +6542,20 @@ components:
                 iscsiInfo:
                     $ref: '#/components/schemas/volume_1.0_create_iscsi_info_request'
                 name:
-                    description: Volume name, unique within the SVM
+                    description: Volume name, unique within the SVM.
                     type: string
                 shareInfo:
                     $ref: '#/components/schemas/volume_1.0_create_cifs_share_info_request'
                 size:
                     $ref: '#/components/schemas/volume_1.0_positive_capacity'
                 snapshotPolicyName:
-                    description: Snapshot policy name
+                    description: Snapshot policy name.
                     type: string
                 svmName:
-                    description: SVM name
+                    description: SVM name.
                     type: string
                 syncToS3:
-                    description: Add a cloud sync relationship
+                    description: Add a cloud sync relationship.
                     type: boolean
                 volumeTags:
                     description: Optionally, provide key-value pairs with which to tag the ONTAP volume using the App Template service.
@@ -6536,7 +6568,7 @@ components:
                             type: boolean
                     type: array
                 workingEnvironmentId:
-                    description: Target system ID
+                    description: Target system ID.
                     type: string
             type: object
         volume_1.0_volume_tags:
@@ -6572,7 +6604,7 @@ components:
                     type: array
             type: object
         volumes_1.0_export_policy:
-            description: Export policy details
+            description: Export policy details.
             properties:
                 hosts:
                     description: List of hosts associated with the export policy.
@@ -6583,7 +6615,7 @@ components:
                         type: string
                     type: array
                 name:
-                    description: Name of the export policy. To associate an existing policy, name is mandatory. For new policy creation it is optional, if not provided it will default to the volume name.
+                    description: Name of the export policy. To associate an existing policy, name is mandatory. For new policy creation it is optional. If not provided, it defaults to the volume name.
                     example: my_export_policy
                     type: string
             type: object
@@ -6596,7 +6628,6 @@ components:
                     minimum: 0
                     type: integer
                 items:
-                    description: JSON array containing the resource objects returned for the current page of the collection.
                     items:
                         $ref: '#/components/schemas/volume_1.0_get_response_body'
                     type: array
@@ -6621,6 +6652,11 @@ components:
                     $ref: '#/components/schemas/volumes_1.0_cifs_shares'
                 exportPolicy:
                     $ref: '#/components/schemas/volumes_1.0_export_policy'
+                labels:
+                    description: Labels to assign to the volume. Supported only in NCL deployments.
+                    items:
+                        $ref: '#/components/schemas/label_1.0_request_item'
+                    type: array
                 name:
                     description: Name of the volume to be provisioned.
                     example: my_volume
@@ -6636,7 +6672,7 @@ components:
                     format: uuid
                     type: string
                 svmId:
-                    description: Storage Virtual Machine identifier.
+                    description: SVM identifier.
                     example: 777b4f49-e5fb-6c73-b4a2-b79130869e43
                     format: uuid
                     type: string
@@ -6666,7 +6702,7 @@ components:
                 - version
             type: object
         volumes_1.0_post_response_body:
-            description: Job creation response
+            description: Job creation response.
             properties:
                 jobId:
                     description: Unique identifier for the created job.
@@ -6797,11 +6833,11 @@ components:
                                 description: Metadata associated with the system.
                                 type: object
                             name:
-                                description: Name of the system
+                                description: Name of the system.
                                 example: Production Cluster 1
                                 type: string
                             ontapVersion:
-                                description: ONTAP cluster version
+                                description: ONTAP cluster version.
                                 example: 9.14.1
                                 type: string
                             organizationId:
@@ -6876,7 +6912,7 @@ components:
                                 description: Metadata associated with the system.
                                 type: object
                             name:
-                                description: Name of the system
+                                description: Name of the system.
                                 example: Production Cluster 1
                                 type: string
                             organizationId:
@@ -6915,15 +6951,15 @@ components:
         workingenvironment_1.0_patch_request_body:
             description: |
                 Fields to update for the system. Only include the fields you want to modify.
-                Any fields present in the request body will be updated; fields not included will remain unchanged.
+                Any fields present in the request body are updated; fields not included remain unchanged.
             properties:
                 password:
-                    description: ONTAP cluster password
+                    description: ONTAP cluster password.
                     example: NetApp123!
                     format: password
                     type: string
                 username:
-                    description: ONTAP cluster username
+                    description: ONTAP cluster username.
                     example: admin
                     type: string
             type: object
@@ -6938,6 +6974,11 @@ components:
                     description: Storage device IP from user input.
                     example: 10.193.96.173
                     type: string
+                labels:
+                    description: Labels to assign to the system. Supported only in NCL deployments.
+                    items:
+                        $ref: '#/components/schemas/label_1.0_request_item'
+                    type: array
                 password:
                     description: Storage device password.
                     example: password123
@@ -6970,7 +7011,7 @@ components:
         workingenvironment_1.0_post_response_body:
             properties:
                 aff:
-                    description: Indicates whether the system is AFF (All Flash FAS).
+                    description: Indicates whether the system is All Flash FAS (AFF).
                     example: false
                     type: boolean
                 id:
@@ -6978,6 +7019,10 @@ components:
                     example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
                     format: uuid
                     type: string
+                metadata:
+                    additionalProperties: true
+                    description: Metadata associated with the system.
+                    type: object
                 name:
                     description: Name of the system.
                     example: onprem-cluster-01
@@ -6989,7 +7034,7 @@ components:
                     example: ON_PREM
                     type: string
                 workingEnvironmentId:
-                    description: Unique identifier for the discovered system, which might differ from the internal ID used by the system. This is the ID that will be used in API calls to reference this system.
+                    description: Unique identifier of the discovered system, which might differ from the internal ID used by the system. This is the ID that is used in API calls to reference this system.
                     example: OnPremWorkingEnvironment-3fa85f64-5717-4562-b3fc-2c963f66afa6
                     type: string
             required:
@@ -7055,7 +7100,7 @@ components:
                     example: 05:D0:E6:62:91:FD:4X
                     type: string
                 state:
-                    description: The state of the certificate. It can be VALID, INVALID or EXPIRED. If the defined checks are passed, the state will be set to VALID. If the defined checks are not passed, the state will be set to INVALID. If the certificate is expired, the state will be set to EXPIRED.
+                    description: The state of the certificate. It can be VALID, INVALID or EXPIRED. If the defined checks are passed, the state is set to VALID. If the defined checks are not passed, the state is set to INVALID. If the certificate is expired, the state is set to EXPIRED.
                     enum:
                         - VALID
                         - INVALID
@@ -7101,6 +7146,135 @@ components:
                 - type
                 - version
             type: object
+        eligiblestorageclass_1.0_get_response_body:
+            properties:
+                isRecommended:
+                    description: Indicates whether the storage class is the recommended storage class that is best suited for associating with the workload.
+                    example: true
+                    type: boolean
+                storageClassId:
+                    description: Unique identifier of the eligible storage class.
+                    example: 123e4567-e89b-12d3-a456-426614174000
+                    format: uuid
+                    type: string
+                storageClassName:
+                    description: Name of the eligible storage class.
+                    example: High Performance Configuration
+                    type: string
+                type:
+                    description: Media type of the resource.
+                    enum:
+                        - application/vnd.netapp.bxp.eligiblestorageclass
+                    example: application/vnd.netapp.bxp.eligiblestorageclass
+                    type: string
+                unmetPolicyConstraints:
+                    description: List of properties of the storage class policy that currently are not met by the workload.
+                    items:
+                        properties:
+                            currentValue:
+                                description: Current value of the property.
+                                example: ENABLED
+                                type: any
+                            desiredValue:
+                                description: Value of the property that it should be set to, in order to associate the storage class with the workload.
+                                example:
+                                    - retentionCount: 1
+                                      schedule: WEEKLY
+                                    - retentionCount: 4
+                                      schedule: MONTHLY
+                                type: any
+                            policyType:
+                                description: Type of the policy whose property does not match with the storage class constraints.
+                                enum:
+                                    - PERFORMANCE
+                                    - CAPACITY
+                                    - SECURITY
+                                    - PROTECTION
+                                example: SECURITY
+                                type: string
+                            propertyName:
+                                description: Name of the property that does not match with the storage class constraints.
+                                example: encryptionType
+                                type: string
+                        type: object
+                    type: array
+                version:
+                    description: Version of the resource schema.
+                    enum:
+                        - "1.0"
+                    type: string
+            type: object
+        eligiblestorageclass_1.0_list_response_body:
+            properties:
+                count:
+                    description: Total number of eligible storage classes that match the query.
+                    example: 5
+                    type: integer
+                items:
+                    description: List of eligible storage classes.
+                    items:
+                        $ref: '#/components/schemas/eligiblestorageclass_1.0_get_response_body'
+                    type: array
+            type: object
+        workloadstorageclass_1.0_patch_request_body:
+            properties:
+                enforcePolicyProperties:
+                    default: false
+                    description: |
+                        Indicates whether to enforce policy properties when associating the storage class with the workload.
+                        If false, then only the storage class ID label is updated on the workload, and policy properties are not enforced.
+                        If true, then the policy properties of the associated storage class are enforced on the workload.
+                    example: true
+                    type: boolean
+                stateDesired:
+                    description: Desired state of the workload.
+                    enum:
+                        - STORAGE_CLASS_ASSOCIATED
+                        - STORAGE_CLASS_DISASSOCIATED
+                    example: STORAGE_CLASS_ASSOCIATED
+                    type: string
+                storageClassId:
+                    description: Unique identifier of the storage class to associate with the workload. Required when 'stateDesired' is 'STORAGE_CLASS_ASSOCIATED'.
+                    example: 123e4567-e89b-12d3-a456-426614174000
+                    format: uuid
+                    type: string
+                type:
+                    description: |-
+                        Media type of the resource.
+                        Defined values are:
+                        * "application/vnd.netapp.bxp.workloadstorageclass"
+                    enum:
+                        - application/vnd.netapp.bxp.workloadstorageclass
+                    example: application/vnd.netapp.bxp.workloadstorageclass
+                    type: string
+                version:
+                    description: |-
+                        Version of the resource schema.
+                        Defined values are:
+                        * "1.0"
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+                workingEnvironmentId:
+                    description: Unique identifier of the system that the workload belongs to.
+                    example: 123e4567-e89b-12d3-a456-426614174000
+                    format: uuid
+                    type: string
+                workloadType:
+                    description: Type of the workload, i.e. Volume or LUN
+                    enum:
+                        - VOLUME
+                        - LUN
+                    example: LUN
+                    type: string
+            required:
+                - type
+                - version
+                - stateDesired
+                - workloadType
+                - workingEnvironmentId
+            type: object
 info:
     title: Storage Management API
     description: |-
@@ -7111,25 +7285,51 @@ info:
 
         The following components are defined within storage management:
         <ul>
-        <li>storage classes and policies</li>
-        <li>storage management</li>
         <li>system discovery</li>
+        <li>storage management</li>
+        <li>storage classes and policies</li>
         </ul>
 
         **Note**: Before using the API reference documentation, review the
-        [Get started](https://docs.netapp.com/us-en/console-local-automation/platform/learn-about.html) section for the Console local deployment APIs.
+        [Get started](https://docs.netapp.com/us-en/bluexp-automation/platform/overview.html) section for the
+        Console APIs. For more information about the security tokens and identifiers you'll need when using the API, review the
+        [Common workflows and tasks](https://docs.netapp.com/us-en/bluexp-automation/platform/get_identifiers.html) section.
 
-        ## Query parameters
+        ---
 
-        You can use query parameters with endpoints in the following resources:
+        ## REST implementation
 
-        | Resource           | Query Parameter                                    |
-        |--------------------|----------------------------------------------------|
-        | storage classes and policies         | count, filter, include, limit, orderBy, skip |
-        | storage management            | Not applicable |
-        | system discovery            | Not applicable                  |
+        ### HTTP methods
+
+        | Method | Description                                 |
+        |--------|---------------------------------------------|
+        | POST   | Create an object instance                   |
+        | GET    | Retrieve an object instance or collection   |
+        | PATCH  | Update an existing object                   |
+        | DELETE | Remove an existing object                   |
+
+        ### Request headers
+
+        | Request Header | Description                                                                                |
+        |----------------|--------------------------------------------------------------------------------------------|
+        | Authorization  | This header contains a bearer token used to access the Console server.                     |
+        | Content-Type   | This representation header is used to indicate the original media type of the resource.    |
+        | Accept         | The server automatically returns content in JSON format if Accept header is not specified. |
+    
+
+        ### HTTP status codes
+
+        | HTTP Status Code | Description                                                                                                       |
+        |------------------|-------------------------------------------------------------------------------------------------------------------|
+        | 200              | OK: Returned for successful operation completion.                                                                 |
+        | 201              | Created: The resource was created successfully.                                                                 |
+        | 204              | No Content: The operation was completed successfully and no response body was returned.                           |
+        | 400              | Bad Request: Returned if the input is malformed and could not be parsed.                                         |
+        | 401              | Unauthorized: Returned if user authentication failed or the token has expired.                                   |
+        | 403              | Forbidden: Returned for authorization errors depending on the resource and token.                                 |
+        | 404              | Not Found: The specified resource could not be found.                                                             |
+        | 503              | Service Unavailable: The service is not ready to handle the request.                                              |
         
-       
     termsOfService: https://www.netapp.com/media/10784-cloud-data-services-terms.pdf
     license:
         name: NetApp Console License
@@ -7153,7 +7353,7 @@ paths:
                                 count: 1
                                 items:
                                     - autoGrow: GROW
-                                      description: Policy for production workloads with auto-grow and tiering
+                                      description: Policy for production workloads with auto-grow and tiering.
                                       id: 123e4567-e89b-12d3-a456-426614174000
                                       metadata:
                                         createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -7173,7 +7373,7 @@ paths:
                                       volumeType: FLEXVOL
                             schema:
                                 $ref: '#/components/schemas/capacity_policy_1.0_list_response_body'
-                    description: Successfully retrieved capacity policies list
+                    description: Successfully retrieved capacity policies list.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -7207,7 +7407,7 @@ paths:
                                 summary: Create capacity policy request with all fields
                                 value:
                                     autoGrow: GROW
-                                    description: Policy for production workloads with auto-grow and tiering enabled
+                                    description: Policy for production workloads with auto-grow and tiering enabled.
                                     name: Production Capacity Policy
                                     spaceReserved: THIN
                                     tags:
@@ -7224,7 +7424,7 @@ paths:
                                     version: "1.0"
                         schema:
                             $ref: '#/components/schemas/capacity_policy_1.0_post_request_body'
-                description: Capacity policy properties for creation
+                description: Capacity policy properties for creation.
                 required: true
             responses:
                 "201":
@@ -7252,7 +7452,7 @@ paths:
                                 volumeType: FLEXVOL
                             schema:
                                 $ref: '#/components/schemas/capacity_policy_1.0_get_response_body'
-                    description: Capacity policy created successfully
+                    description: Capacity policy created successfully.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -7281,6 +7481,7 @@ paths:
                     $ref: '#/components/responses/403Forbidden'
                 "404":
                     $ref: '#/components/responses/404NotFound'
+            summary: Delete an existing capacity policy
             tags:
                 - Storage Classes and Policies
             x-permission: bxp:policy-read
@@ -7294,7 +7495,7 @@ paths:
                         application/vnd.netapp.bxp.capacitypolicy+json:
                             example:
                                 autoGrow: GROW
-                                description: Policy for production workloads with auto-grow and tiering
+                                description: Policy for production workloads with auto-grow and tiering.
                                 id: 123e4567-e89b-12d3-a456-426614174000
                                 metadata:
                                     createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -7314,7 +7515,7 @@ paths:
                                 volumeType: FLEXVOL
                             schema:
                                 $ref: '#/components/schemas/capacity_policy_1.0_get_response_body'
-                    description: Successfully retrieved capacity policy
+                    description: Successfully retrieved capacity policy.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -7353,10 +7554,10 @@ paths:
                     application/vnd.netapp.bxp.capacitypolicy+json:
                         examples:
                             updateCapacityPolicyAllFields:
-                                description: Update all fields of the capacity policy
+                                description: Updates all fields of the capacity policy.
                                 value:
                                     autoGrow: GROW_SHRINK
-                                    description: Updated policy with new tiering configuration
+                                    description: Updated policy with new tiering configuration.
                                     name: Updated Production Policy
                                     spaceReserved: THICK
                                     tags:
@@ -7367,9 +7568,9 @@ paths:
                                     version: "1.0"
                                     volumeType: FLEXGROUP
                             updateCapacityPolicyIdealCase:
-                                description: Update capacity policy with just the fields that need to be edited
+                                description: Updates capacity policy with just the fields that need to be edited.
                                 value:
-                                    description: Updated policy with new tiering configuration
+                                    description: Updated policy with new tiering configuration.
                                     tiering: ALL
                                     type: application/vnd.netapp.bxp.capacitypolicy
                                     version: "1.0"
@@ -7379,7 +7580,7 @@ paths:
                 required: true
             responses:
                 "204":
-                    description: Capacity policy updated successfully
+                    description: Capacity policy updated successfully.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -7390,16 +7591,255 @@ paths:
                     $ref: '#/components/responses/404NotFound'
                 "409":
                     $ref: '#/components/responses/409Conflict'
+            summary: Update an existing capacity policy
             tags:
                 - Storage Classes and Policies
             x-permission: bxp:policy-read
             x-persistence: true
             x-scope: private,public,ncl
+    /v1/organizations/{organizationId}/fleets/{fleetId}/clusters/{clusterId}/luns/{lunId}/eligible-storage-classes:
+        get:
+            description: |
+                Retrieves a list of all eligible storage classes that can be associated with a LUN.
+                The response also contains information about specific policy requirements that are not met (if any) and one recommended storage class based on performance.
+            parameters:
+                - description: |
+                    Unique identifier of the organization.
+                  in: path
+                  name: organizationId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    Unique identifier of the fleet.
+                  in: path
+                  name: fleetId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    Unique identifier of the cluster.
+                  in: path
+                  name: clusterId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    Unique identifier of the LUN.
+                  in: path
+                  name: lunId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - $ref: '#/components/parameters/filter'
+                - $ref: '#/components/parameters/order_by'
+                - $ref: '#/components/parameters/skip'
+                - $ref: '#/components/parameters/limit'
+                - $ref: '#/components/parameters/count'
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.eligiblestorageclass+json:
+                            examples:
+                                storageClassesThatMatchedAllPolicyConstraints:
+                                    summary: Eligible storage classes that do not contain any unmet policy constraints
+                                    value:
+                                        count: 2
+                                        items:
+                                            - isRecommended: true
+                                              storageClassId: 0fedcba9-8765-4321-0fed-cba987654321
+                                              storageClassName: Revenue Apps
+                                              type: application/vnd.netapp.bxp.eligiblestorageclass
+                                              unmetPolicyConstraints: []
+                                              version: "1.0"
+                                            - isRecommended: false
+                                              storageClassId: 123e4567-e89b-12d3-a456-426614174000
+                                              storageClassName: High Performance Configuration
+                                              type: application/vnd.netapp.bxp.eligiblestorageclass
+                                              unmetPolicyConstraints: []
+                                              version: "1.0"
+                                storageClassesWithUnmetPolicyConstraints:
+                                    summary: Eligible storage classes that contain one or more unmet policy constraints
+                                    value:
+                                        count: 2
+                                        items:
+                                            - isRecommended: true
+                                              storageClassId: 0fedcba9-8765-4321-0fed-cba987654321
+                                              storageClassName: Revenue Apps
+                                              type: application/vnd.netapp.bxp.eligiblestorageclass
+                                              unmetPolicyConstraints:
+                                                - currentValue: ANY
+                                                  desiredValue: ENABLED
+                                                  policyType: SECURITY
+                                                  propertyName: encryptionType
+                                                - currentValue: null
+                                                  desiredValue:
+                                                    - retentionCount: 3
+                                                      schedule: MONTHLY
+                                                  policyType: PROTECTION
+                                                  propertyName: snapshotSchedule
+                                              version: "1.0"
+                                            - isRecommended: false
+                                              storageClassId: 123e4567-e89b-12d3-a456-426614174000
+                                              storageClassName: High Performance Configuration
+                                              type: application/vnd.netapp.bxp.eligiblestorageclass
+                                              unmetPolicyConstraints:
+                                                - currentValue:
+                                                    - retentionCount: 7
+                                                      schedule: DAILY
+                                                    - retentionCount: 4
+                                                      schedule: MONTHLY
+                                                  desiredValue:
+                                                    - retentionCount: 1
+                                                      schedule: WEEKLY
+                                                  policyType: PROTECTION
+                                                  propertyName: snapshotSchedule
+                                              version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/eligiblestorageclass_1.0_list_response_body'
+                    description: |
+                        Eligible storage classes (that can be associated with the LUN) retrieved successfully.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+            summary: "Lists all eligible storage classes that can be associated with a LUN. \n"
+            tags:
+                - Storage Management
+            x-persistence: true
+            x-scope: private, public, ncl
+    /v1/organizations/{organizationId}/fleets/{fleetId}/clusters/{clusterId}/volumes/{volumeId}/eligible-storage-classes:
+        get:
+            description: |
+                Retrieves a list of all eligible storage classes that can be associated with a volume.
+                The response also contains information about specific policy requirements that are not met (if any) and one recommended storage class based on performance.
+            parameters:
+                - description: |
+                    Unique identifier of the organization.
+                  in: path
+                  name: organizationId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    Unique identifier of the fleet.
+                  in: path
+                  name: fleetId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    Unique identifier of the cluster.
+                  in: path
+                  name: clusterId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    Unique identifier of the volume.
+                  in: path
+                  name: volumeId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - $ref: '#/components/parameters/filter'
+                - $ref: '#/components/parameters/order_by'
+                - $ref: '#/components/parameters/skip'
+                - $ref: '#/components/parameters/limit'
+                - $ref: '#/components/parameters/count'
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.eligiblestorageclass+json:
+                            examples:
+                                storageClassesThatMatchedAllPolicyConstraints:
+                                    summary: Eligible storage classes that do not contain any unmet policy constraints
+                                    value:
+                                        count: 2
+                                        items:
+                                            - isRecommended: true
+                                              storageClassId: 0fedcba9-8765-4321-0fed-cba987654321
+                                              storageClassName: Revenue Apps
+                                              type: application/vnd.netapp.bxp.eligiblestorageclass
+                                              unmetPolicyConstraints: []
+                                              version: "1.0"
+                                            - isRecommended: false
+                                              storageClassId: 123e4567-e89b-12d3-a456-426614174000
+                                              storageClassName: High Performance Configuration
+                                              type: application/vnd.netapp.bxp.eligiblestorageclass
+                                              unmetPolicyConstraints: []
+                                              version: "1.0"
+                                storageClassesWithUnmetPolicyConstraints:
+                                    summary: Eligible storage classes that contain one or more unmet policy constraints
+                                    value:
+                                        count: 2
+                                        items:
+                                            - isRecommended: true
+                                              storageClassId: 0fedcba9-8765-4321-0fed-cba987654321
+                                              storageClassName: Revenue Apps
+                                              type: application/vnd.netapp.bxp.eligiblestorageclass
+                                              unmetPolicyConstraints:
+                                                - currentValue: ANY
+                                                  desiredValue: ENABLED
+                                                  policyType: SECURITY
+                                                  propertyName: encryptionType
+                                                - currentValue: null
+                                                  desiredValue:
+                                                    - retentionCount: 3
+                                                      schedule: MONTHLY
+                                                  policyType: PROTECTION
+                                                  propertyName: snapshotSchedule
+                                              version: "1.0"
+                                            - isRecommended: false
+                                              storageClassId: 123e4567-e89b-12d3-a456-426614174000
+                                              storageClassName: High Performance Configuration
+                                              type: application/vnd.netapp.bxp.eligiblestorageclass
+                                              unmetPolicyConstraints:
+                                                - currentValue:
+                                                    - retentionCount: 7
+                                                      schedule: DAILY
+                                                    - retentionCount: 4
+                                                      schedule: MONTHLY
+                                                  desiredValue:
+                                                    - retentionCount: 1
+                                                      schedule: WEEKLY
+                                                  policyType: PROTECTION
+                                                  propertyName: snapshotSchedule
+                                              version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/eligiblestorageclass_1.0_list_response_body'
+                    description: |
+                        Eligible storage classes (that can be associated with the volume) retrieved successfully.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+            summary: "Lists all eligible storage classes that can be associated with a volume. \n"
+            tags:
+                - Storage Management
+            x-persistence: true
+            x-scope: private, public, ncl
     /v1/organizations/{organizationId}/fleets/{fleetId}/workingenvironments:
         post:
             description: |
                 Discovers and registers a storage device as a system in the specified organization and fleet.
-                Use stateDesired to control the behavior:
+                Use the `stateDesired` parameter to control the behavior:
                 - VALIDATED: Only validates the storage device without registration. Returns 204 with no content.
                 - REGISTERED: Validates and registers the storage device. Returns 201 with system details.
             parameters:
@@ -7427,6 +7867,11 @@ paths:
                                 summary: Register a new ONTAP storage device
                                 value:
                                     ip: 10.193.96.173
+                                    labels:
+                                        - key: Site
+                                          type: application/vnd.netapp.bxp.label
+                                          value: RTP
+                                          version: "1.0"
                                     password: password123
                                     stateDesired: REGISTERED
                                     type: ON_PREM
@@ -7454,9 +7899,9 @@ paths:
                                 workingEnvironmentId: OnPremWorkingEnvironment-3fa85f64-5717-4562-b3fc-2c963f66afa6
                             schema:
                                 $ref: '#/components/schemas/workingenvironment_1.0_post_response_body'
-                    description: System discovered and registered successfully (when stateDesired is REGISTERED).
+                    description: System discovered and registered successfully (when `stateDesired` is REGISTERED).
                 "204":
-                    description: Cluster validated successfully. No content returned (when stateDesired is VALIDATED).
+                    description: Cluster validated successfully. No content returned (when `stateDesired` is VALIDATED).
                 "400":
                     content:
                         application/vnd.netapp.bxp.problem+json:
@@ -7526,6 +7971,166 @@ paths:
             tags:
                 - System Discovery
             x-scope: private,public,ncl
+    /v1/organizations/{organizationId}/fleets/{fleetId}/workloads/{workloadId}:
+        patch:
+            description: Updates a workload (for example, a volume or LUN).
+            parameters:
+                - description: |
+                    Unique identifier of the organization.
+                  in: path
+                  name: organizationId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    Unique identifier of the fleet.
+                  in: path
+                  name: fleetId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    Unique identifier of the volume or LUN to update.
+                  in: path
+                  name: workloadId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+            requestBody:
+                content:
+                    application/vnd.netapp.bxp.workloadstorageclass+json:
+                        description: |-
+                            Expected to contain the details needed to update a workload with a storage class.
+                            Note:
+                            - 'storageClassId' is required when 'stateDesired' is 'STORAGE_CLASS_ASSOCIATED' and is ignored for 'STORAGE_CLASS_DISASSOCIATED' state.
+                            - 'enforcePolicyProperties' is false by default, which updates just the storage class ID label on workload and ignores applying any policy properties.
+                            - Set 'enforcePolicyProperties' to true to apply the properties of associated policies of the storage class to the workload.
+                            
+                        examples:
+                            associateStorageClassRequestAllFields:
+                                summary: Associate a storage class with the workload (all fields).
+                                value:
+                                    enforcePolicyProperties: true
+                                    stateDesired: STORAGE_CLASS_ASSOCIATED
+                                    storageClassId: 123e4567-e89b-12d3-a456-426614174000
+                                    type: application/vnd.netapp.bxp.workloadstorageclass
+                                    version: "1.0"
+                                    workingEnvironmentId: 123e4567-e89b-12d3-a456-426614174000
+                                    workloadType: VOLUME
+                            associateStorageClassRequestMandatoryFields:
+                                summary: Associate a storage class with the workload (mandatory fields).
+                                value:
+                                    stateDesired: STORAGE_CLASS_ASSOCIATED
+                                    storageClassId: 123e4567-e89b-12d3-a456-426614174000
+                                    type: application/vnd.netapp.bxp.workloadstorageclass
+                                    version: "1.0"
+                                    workingEnvironmentId: 123e4567-e89b-12d3-a456-426614174000
+                                    workloadType: VOLUME
+                            disassociateStorageClassRequestAllFields:
+                                summary: Disassociate a storage class from the workload (all fields).
+                                value:
+                                    enforcePolicyProperties: false
+                                    stateDesired: STORAGE_CLASS_DISASSOCIATED
+                                    storageClassId: 123e4567-e89b-12d3-a456-426614174000
+                                    type: application/vnd.netapp.bxp.workloadstorageclass
+                                    version: "1.0"
+                                    workingEnvironmentId: 123e4567-e89b-12d3-a456-426614174000
+                                    workloadType: LUN
+                            disassociateStorageClassRequestMandatoryFields:
+                                summary: Disassociate a storage class from the workload (mandatory fields).
+                                value:
+                                    stateDesired: STORAGE_CLASS_DISASSOCIATED
+                                    type: application/vnd.netapp.bxp.workloadstorageclass
+                                    version: "1.0"
+                                    workingEnvironmentId: 123e4567-e89b-12d3-a456-426614174000
+                                    workloadType: LUN
+                        schema:
+                            $ref: '#/components/schemas/workloadstorageclass_1.0_patch_request_body'
+                description: Expected to contain the details needed to update a workload.
+                required: true
+            responses:
+                "204":
+                    description: Workload updated with storage class successfully.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+                "409":
+                    $ref: '#/components/responses/409Conflict'
+            summary: Updates a workload with a storage class
+            tags:
+                - Storage Management
+            x-persistence: false
+            x-scope: private, public, ncl
+    /v1/organizations/{organizationId}/hosts/{hostname}/certificates:
+        get:
+            description: Retrieves the certificate for the specified host.
+            parameters:
+                - description: Organization ID
+                  example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                  in: path
+                  name: organizationId
+                  required: true
+                  schema:
+                    format: uuid
+                    type: string
+                - description: |
+                    The IP address or hostname of the host for which to fetch the certificate.
+                  example: 10.193.96.173
+                  in: path
+                  name: hostname
+                  required: true
+                  schema:
+                    format: ipv4|hostname|fqdn|ipv6
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.certificate+json:
+                            examples:
+                                certificate:
+                                    summary: Certificate fetched successfully.
+                                    value:
+                                        certificate: |-
+                                            -----BEGIN CERTIFICATE-----
+                                            MIIDXTCCAkWgAwIBAgIJALa...
+                                        certificateType: SELF_SIGNED
+                                        commonName: example.com
+                                        expiryDate: "2022-10-06T20:58:16.305662Z"
+                                        host: 10.193.96.173
+                                        issuedON: "2022-10-06T20:58:16.305662Z"
+                                        issuerDN: CN=Example CA, O=Example Certificate Authority, OU=Certification Services, L=San Francisco, ST=California, C=US
+                                        serialNumber: 05:D0:E6:62:91:FD:4X
+                                        sha1Fingerprint: 05:D0:E6:62:91:FD:4X
+                                        sha256Fingerprint: 05:D0:E6:62:91:FD:4X
+                                        state: VALID
+                                        subjectDN: CN=www.example.com, O=Example Corporation, OU=IT Department, L=Mountain View, ST=California, C=US
+                                        type: application/vnd.netapp.bxp.certificate
+                                        version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/workingenvironment_certificate_1.0_get_response_body'
+                    description: Certificate fetched successfully.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+            summary: Get certificate for the given host
+            tags:
+                - System Discovery
+            x-permission: bxp:certificate-read
+            x-persistence: true
+            x-scope: private, public
     /v1/organizations/{organizationId}/performancepolicies:
         get:
             description: |
@@ -7559,7 +8164,7 @@ paths:
                                                 expectedIopsPerTb: 1000
                                                 expectedLatency: 500
                                                 peakIopsPerTb: 1500
-                                              description: Configuration for high performance workloads
+                                              description: Configuration for high performance workloads.
                                               id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
                                               metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -7615,7 +8220,7 @@ paths:
                                         expectedIopsPerTb: 2000
                                         expectedLatency: 200
                                         peakIopsPerTb: 3000
-                                    description: Configuration for extreme performance on workloads
+                                    description: Configuration for extreme performance on workloads.
                                     name: Extreme Performance
                                     tags:
                                         - internal:bxp:metric:associatedWorkloadCnt: "3"
@@ -7648,7 +8253,7 @@ paths:
                                             expectedIopsPerTb: 1000
                                             expectedLatency: 500
                                             peakIopsPerTb: 1500
-                                        description: Configuration for high performance workloads
+                                        description: Configuration for high performance workloads.
                                         id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
                                         metadata:
                                             createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -7665,7 +8270,7 @@ paths:
                                         version: "1.0"
                             schema:
                                 $ref: '#/components/schemas/performance_policy_1.0_get_response_body'
-                    description: Performance policy created successfully
+                    description: Performance policy created successfully.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -7756,7 +8361,7 @@ paths:
                                             expectedIopsPerTb: 1000
                                             expectedLatency: 500
                                             peakIopsPerTb: 1500
-                                        description: Configuration for high performance workloads
+                                        description: Configuration for high performance workloads.
                                         id: 3fa85f64-5717-4562-b3fc-2c963f66afa6
                                         metadata:
                                             createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -7820,7 +8425,7 @@ paths:
                                         expectedIopsPerTb: 1200
                                         expectedLatency: 400
                                         peakIopsPerTb: 1800
-                                    description: Updated configuration for performance workloads
+                                    description: Updated configuration for performance workloads.
                                     name: Updated Performance Policy
                                     tags:
                                         - internal:bxp:metric:associatedWorkloadCnt: "5"
@@ -7832,7 +8437,7 @@ paths:
                                     adaptive:
                                         expectedIopsPerTb: 1100
                                         expectedLatency: 450
-                                    description: Configuration for extreme performance on workloads
+                                    description: Configuration for extreme performance on workloads.
                                     type: application/vnd.netapp.bxp.performancepolicy
                                     version: "1.0"
                         schema:
@@ -7874,7 +8479,7 @@ paths:
                             example:
                                 count: 2
                                 items:
-                                    - description: Daily snapshot policy with 7 day retention
+                                    - description: Daily snapshot policy with 7 day retention.
                                       id: 4fa85f64-5717-4562-b3fc-2c963f66afa7
                                       metadata:
                                         createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -7894,7 +8499,7 @@ paths:
                                         - internal:bxp:metric:associatedWorkloadCnt: "5"
                                       type: application/vnd.netapp.bxp.protectionpolicy
                                       version: "1.0"
-                                    - description: Hourly snapshot policy for critical data
+                                    - description: Hourly snapshot policy for critical data.
                                       id: 5fb96g75-6828-5673-c4gd-3d074g77bgb8
                                       metadata:
                                         createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -7940,7 +8545,7 @@ paths:
                             createProtectionPolicyAllFields:
                                 summary: Create protection policy with all fields
                                 value:
-                                    description: Daily snapshot policy with 7 day retention
+                                    description: Daily snapshot policy with 7 day retention.
                                     name: Daily Backup Policy
                                     snapshotSchedules:
                                         - retentionCount: 7
@@ -7968,7 +8573,7 @@ paths:
                     content:
                         application/json:
                             example:
-                                description: Daily snapshot policy with 7 day retention
+                                description: Daily snapshot policy with 7 day retention.
                                 id: 4fa85f64-5717-4562-b3fc-2c963f66afa7
                                 metadata:
                                     createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8013,7 +8618,7 @@ paths:
                 The protection policy can only be deleted if there is no workload associated with it and it is not system-defined.
             parameters:
                 - $ref: '#/components/parameters/organizationIdPathParam'
-                - description: Protection Policy ID
+                - description: Protection Policy ID.
                   example: 4fa85f64-5717-4562-b3fc-2c963f66afa7
                   in: path
                   name: protectionPolicyId
@@ -8055,7 +8660,7 @@ paths:
                     content:
                         application/json:
                             example:
-                                description: Daily snapshot policy with 7 day retention
+                                description: Daily snapshot policy with 7 day retention.
                                 id: 4fa85f64-5717-4562-b3fc-2c963f66afa7
                                 metadata:
                                     createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8122,7 +8727,7 @@ paths:
                             updateProtectionPolicyAllFields:
                                 summary: Update all fields of protection policy
                                 value:
-                                    description: Updated daily snapshot policy with 14 day retention
+                                    description: Updated daily snapshot policy with 14 day retention.
                                     name: Updated Daily Backup Policy
                                     snapshotSchedules:
                                         - retentionCount: 14
@@ -8172,7 +8777,7 @@ paths:
                             example:
                                 count: 2
                                 items:
-                                    - description: Security policy for production workloads with encryption and ransomware protection
+                                    - description: Security policy for production workloads with encryption and ransomware protection.
                                       encryptionType: ENABLED
                                       fips: "ON"
                                       id: 5fa85f64-5717-4562-b3fc-2c963f66afa8
@@ -8190,7 +8795,7 @@ paths:
                                         - internal:bxp:metric:associatedWorkloadCnt: "2"
                                       type: application/vnd.netapp.bxp.securitypolicy
                                       version: "1.0"
-                                    - description: Standard security policy for non-production workloads
+                                    - description: Standard security policy for non-production workloads.
                                       encryptionType: ANY
                                       fips: "OFF"
                                       id: 6fb96g75-6828-5673-c4gd-3d074g77bgb9
@@ -8236,7 +8841,7 @@ paths:
                             createSecurityPolicyAllFields:
                                 summary: Create security policy with all fields
                                 value:
-                                    description: Security policy for production workloads with encryption and ransomware protection
+                                    description: Security policy for production workloads with encryption and ransomware protection.
                                     encryptionType: ENABLED
                                     fips: "ON"
                                     name: High Security Policy
@@ -8259,7 +8864,7 @@ paths:
                     content:
                         application/json:
                             example:
-                                description: Security policy for production workloads with encryption and ransomware protection
+                                description: Security policy for production workloads with encryption and ransomware protection.
                                 encryptionType: ENABLED
                                 fips: "ON"
                                 id: 5fa85f64-5717-4562-b3fc-2c963f66afa8
@@ -8344,7 +8949,7 @@ paths:
                     content:
                         application/json:
                             example:
-                                description: Security policy for production workloads with encryption and ransomware protection
+                                description: Security policy for production workloads with encryption and ransomware protection.
                                 encryptionType: ENABLED
                                 fips: "ON"
                                 id: 5fa85f64-5717-4562-b3fc-2c963f66afa8
@@ -8400,7 +9005,7 @@ paths:
                             updateSecurityPolicyAllFields:
                                 summary: Update all fields of security policy
                                 value:
-                                    description: Updated security policy for production workloads
+                                    description: Updated security policy for production workloads.
                                     encryptionType: ENABLED
                                     fips: "OFF"
                                     name: Updated High Security Policy
@@ -8412,7 +9017,7 @@ paths:
                             updateSecurityPolicyIdealCase:
                                 summary: Update security policy with just the fields that need to be edited
                                 value:
-                                    description: Updated security policy for production workloads
+                                    description: Updated security policy for production workloads.
                                     encryptionType: ENABLED
                                     type: application/vnd.netapp.bxp.securitypolicy
                                     version: "1.0"
@@ -8469,7 +9074,7 @@ paths:
                                             - capacityPolicy:
                                                 id: b336b8c1-b388-43e4-8f85-4ca84121ebda
                                                 name: General Purpose Capacity Policy
-                                              description: Configuration for high performance workloads
+                                              description: Configuration for high performance workloads.
                                               id: 0fedcba9-8765-4321-0fed-cba987654321
                                               metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8505,7 +9110,7 @@ paths:
                                         items:
                                             - capacityPolicy:
                                                 autoGrow: GROW
-                                                description: Policy for general purpose workloads
+                                                description: Policy for general purpose workloads.
                                                 id: b336b8c1-b388-43e4-8f85-4ca84121ebda
                                                 metadata:
                                                     createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8523,7 +9128,7 @@ paths:
                                                 type: application/vnd.netapp.bxp.capacitypolicy
                                                 version: "1.0"
                                                 volumeType: FLEXVOL
-                                              description: Configuration for high performance workloads
+                                              description: Configuration for high performance workloads.
                                               id: 0fedcba9-8765-4321-0fed-cba987654321
                                               metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8539,7 +9144,7 @@ paths:
                                                     expectedIopsPerTb: "1000"
                                                     expectedLatency: "500"
                                                     peakIopsPerTb: "2000"
-                                                description: Policy for high performance workloads
+                                                description: Policy for high performance workloads.
                                                 id: 494a3e48-812a-4204-8450-32aa6aaf1c5f
                                                 metadata:
                                                     createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8555,7 +9160,7 @@ paths:
                                                 type: application/vnd.netapp.bxp.performancepolicy
                                                 version: "1.0"
                                               protectionPolicies:
-                                                - description: Policy enforcing snapshot protection
+                                                - description: Policy enforcing snapshot protection.
                                                   id: 92a8fc02-3bd2-4e1f-b034-521ca42ddabf
                                                   metadata:
                                                     createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8575,7 +9180,7 @@ paths:
                                                   type: application/vnd.netapp.bxp.protectionpolicy
                                                   version: "1.0"
                                               securityPolicy:
-                                                description: Policy enforcing encryption at rest
+                                                description: Policy enforcing encryption at rest.
                                                 encryptionType: SOFTWARE
                                                 fips: "ON"
                                                 id: 188714a5-6687-4410-83c3-7214f2943b2d
@@ -8606,11 +9211,11 @@ paths:
 
                         * By default and when the Accept header is `application/vnd.netapp.bxp.storageclass+json`:
 
-                          The response returned for each storage class will contain only `id` and `name` of the policies associated with it. For example, Default Storage Class List Response.
+                          The response returned for each storage class contains only `id` and `name` of the policies associated with it. For example, Default Storage Class List Response.
 
                         * When the Accept header is `application/vnd.netapp.bxp.storageclass.extended+json`:
 
-                          The response returned for each storage class will contain complete details of the policies associated with it. For example, Extended Storage Class List Response.
+                          The response returned for each storage class contains complete details of the policies associated with it. For example, Extended Storage Class List Response.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -8645,7 +9250,7 @@ paths:
                                 summary: Create storage class request with all fields
                                 value:
                                     capacityPolicy: b336b8c1-b388-43e4-8f85-4ca84121ebda
-                                    description: Configuration for high performance workloads
+                                    description: Configuration for high performance workloads.
                                     name: High Performance Configuration
                                     performancePolicy: 494a3e48-812a-4204-8450-32aa6aaf1c5f
                                     protectionPolicies:
@@ -8676,7 +9281,7 @@ paths:
                                         capacityPolicy:
                                             id: b336b8c1-b388-43e4-8f85-4ca84121ebda
                                             name: General Purpose Capacity Policy
-                                        description: Configuration for high performance workloads
+                                        description: Configuration for high performance workloads.
                                         id: 0fedcba9-8765-4321-0fed-cba987654321
                                         metadata:
                                             createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8710,7 +9315,7 @@ paths:
                                     value:
                                         capacityPolicy:
                                             autoGrow: GROW
-                                            description: Policy for general purpose workloads
+                                            description: Policy for general purpose workloads.
                                             id: b336b8c1-b388-43e4-8f85-4ca84121ebda
                                             metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8728,7 +9333,7 @@ paths:
                                             type: application/vnd.netapp.bxp.capacitypolicy
                                             version: "1.0"
                                             volumeType: FLEXVOL
-                                        description: Configuration for high performance workloads
+                                        description: Configuration for high performance workloads.
                                         id: 0fedcba9-8765-4321-0fed-cba987654321
                                         metadata:
                                             createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8744,7 +9349,7 @@ paths:
                                                 expectedIopsPerTb: "1000"
                                                 expectedLatency: "500"
                                                 peakIopsPerTb: "2000"
-                                            description: Policy for high performance workloads
+                                            description: Policy for high performance workloads.
                                             id: 494a3e48-812a-4204-8450-32aa6aaf1c5f
                                             metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8760,7 +9365,7 @@ paths:
                                             type: application/vnd.netapp.bxp.performancepolicy
                                             version: "1.0"
                                         protectionPolicies:
-                                            - description: Policy enforcing snapshot protection
+                                            - description: Policy enforcing snapshot protection.
                                               id: 92a8fc02-3bd2-4e1f-b034-521ca42ddabf
                                               metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8780,7 +9385,7 @@ paths:
                                               type: application/vnd.netapp.bxp.protectionpolicy
                                               version: "1.0"
                                         securityPolicy:
-                                            description: Policy enforcing encryption at rest
+                                            description: Policy enforcing encryption at rest.
                                             encryptionType: SOFTWARE
                                             fips: "ON"
                                             id: 188714a5-6687-4410-83c3-7214f2943b2d
@@ -8895,7 +9500,7 @@ paths:
                                         capacityPolicy:
                                             id: b336b8c1-b388-43e4-8f85-4ca84121ebda
                                             name: General Purpose Capacity Policy
-                                        description: Configuration for high performance workloads
+                                        description: Configuration for high performance workloads.
                                         id: 0fedcba9-8765-4321-0fed-cba987654321
                                         metadata:
                                             createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8929,7 +9534,7 @@ paths:
                                     value:
                                         capacityPolicy:
                                             autoGrow: GROW
-                                            description: Policy for general purpose workloads
+                                            description: Policy for general purpose workloads.
                                             id: b336b8c1-b388-43e4-8f85-4ca84121ebda
                                             metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8947,7 +9552,7 @@ paths:
                                             type: application/vnd.netapp.bxp.capacitypolicy
                                             version: "1.0"
                                             volumeType: FLEXVOL
-                                        description: Configuration for high performance workloads
+                                        description: Configuration for high performance workloads.
                                         id: 0fedcba9-8765-4321-0fed-cba987654321
                                         metadata:
                                             createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8963,7 +9568,7 @@ paths:
                                                 expectedIopsPerTb: "1000"
                                                 expectedLatency: "500"
                                                 peakIopsPerTb: "2000"
-                                            description: Policy for high performance workloads
+                                            description: Policy for high performance workloads.
                                             id: 494a3e48-812a-4204-8450-32aa6aaf1c5f
                                             metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8979,7 +9584,7 @@ paths:
                                             type: application/vnd.netapp.bxp.performancepolicy
                                             version: "1.0"
                                         protectionPolicies:
-                                            - description: Policy enforcing snapshot protection
+                                            - description: Policy enforcing snapshot protection.
                                               id: 92a8fc02-3bd2-4e1f-b034-521ca42ddabf
                                               metadata:
                                                 createdBy: 666a3f38-d4fa-5b62-a391-a69029758d32
@@ -8999,7 +9604,7 @@ paths:
                                               type: application/vnd.netapp.bxp.protectionpolicy
                                               version: "1.0"
                                         securityPolicy:
-                                            description: Policy enforcing encryption at rest
+                                            description: Policy enforcing encryption at rest.
                                             encryptionType: SOFTWARE
                                             fips: "ON"
                                             id: 188714a5-6687-4410-83c3-7214f2943b2d
@@ -9030,11 +9635,11 @@ paths:
 
                         * By default and when the Accept header is `application/vnd.netapp.bxp.storageclass+json`:
 
-                          The response returned will contain only `id` and `name` of the policies associated with it. For example, Default Storage Class Response.
+                          The response returned contains only `id` and `name` of the policies associated with it. For example, Default Storage Class Response.
 
                         * When Accept header is `application/vnd.netapp.bxp.storageclass.extended+json`:
 
-                          The response returned will contain complete details of the policies associated with it. For example, Extended Storage Class Response.
+                          The response returned contains complete details of the policies associated with it. For example, Extended Storage Class Response.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -9081,7 +9686,7 @@ paths:
                                 summary: Update storage class request with all fields
                                 value:
                                     capacityPolicy: b336b8c1-b388-43e4-8f85-4ca84121ebda
-                                    description: Configuration for extreme performance on workloads
+                                    description: Configuration for extreme performance on workloads.
                                     name: Extreme Performance
                                     performancePolicy: 494a3e48-812a-4204-8450-32aa6aaf1c5f
                                     protectionPolicies:
@@ -9094,7 +9699,7 @@ paths:
                             updateStorageClassUsualCase:
                                 summary: Update storage class request with just the fields that need to be edited
                                 value:
-                                    description: Updated description for extreme performance on workloads
+                                    description: Updated description for extreme performance on workloads.
                                     performancePolicy: 188714a5-6687-4410-83c3-7214f2943b2d
                                     type: application/vnd.netapp.bxp.storageclass
                                     version: "1.0"
@@ -9143,7 +9748,7 @@ paths:
                             version: 1
                         schema:
                             $ref: '#/components/schemas/systemrecommendations_1.0_post_request_body'
-                description: System recommendations request payload
+                description: System recommendations request payload.
                 required: true
             responses:
                 "200":
@@ -9187,7 +9792,7 @@ paths:
                                       workingEnvironmentId: OnPremWorkingEnvironment-abc123xyz
                             schema:
                                 $ref: '#/components/schemas/systemrecommendations_1.0_post_response_body'
-                    description: Successful response with system recommendations
+                    description: Successful response with system recommendations.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -9201,6 +9806,100 @@ paths:
                 - Storage Management
             x-scope: private,public,ncl
     
+    /v1/organizations/{organizationId}/workingenvironments:
+        get:
+            description: Lists all systems in the specified organization.
+            parameters:
+                - $ref: '#/components/parameters/organizationIdPathParam'
+                - description: |-
+                    Field based filter.
+                    Supported operators are:
+                    * eq - Equality
+                    * and - Logical AND
+                    * or - Logical OR
+                    * not - Logical NOT
+
+                    Supported filter fields:
+                    * name - Cluster name
+                    * ip - Cluster IP address
+                    * agentId - Agent identifier
+                    * organizationId - Organization identifier
+                    * type - System type
+                    * id - Storage device ID
+                    * workingEnvironmentId - System ID
+
+                    URL example: "filter=name%20eq%20%27Production%20Cluster%201%27"
+
+                    OpenAPI examples:
+                    * Single field: name eq 'Production Cluster 1'
+                    * Multiple conditions: name eq 'Production Cluster 1' and ip eq '10.10.10.100'
+                    * OR condition: name eq 'Production Cluster 1' or name eq 'DR Cluster'
+                    * NOT condition: not name eq 'Test Cluster'
+                  example: name eq 'Production Cluster 1'
+                  in: query
+                  name: filter
+                  required: false
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            example:
+                                count: 3
+                                items:
+                                    - agentId: agent-12345678
+                                      credentialId: credential-abc123
+                                      id: 5fb96g75-6828-5673-c4gd-3d074g77bgb7
+                                      ip: 10.10.10.100
+                                      name: Production Cluster 1
+                                      organizationId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                                      type: ON_PREM
+                                      version: 9.14.1
+                                      workingEnvironmentId: OnPremWorkingEnvironment-3fa85f64-5717-4562-b3fc-2c963f66afa6
+                                    - agentId: agent-87654321
+                                      credentialId: credential-xyz789
+                                      id: 5fb96g75-6828-5673-c4gd-3d074g77bgb7
+                                      ip: 10.10.10.101
+                                      name: DR Cluster
+                                      organizationId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                                      type: ON_PREM
+                                      version: 9.14.1
+                                      workingEnvironmentId: OnPremWorkingEnvironment-4fb96g75-6828-5673-c4gd-3d074g77bgb7
+                                    - agentId: agent-87654321
+                                      certificateId: 123e4567-e89b-12d3-a456-426614174000
+                                      credentialId: credential-xyz789
+                                      id: 5fb96g75-6828-5673-c4gd-3d074g77bgb7
+                                      ip: 10.10.10.101
+                                      name: mystoragegrid
+                                      organizationId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                                      type: SG
+                                      version: 7.1.4
+                                      workingEnvironmentId: 4fb96g75-6828-5673-c4gd-3d074g77bgb7
+                                    - agentId: agent-87654321
+                                      credentialId: credential-xyz789
+                                      id: 5fb96g75-6828-5673-c4gd-3d074g77bgb7
+                                      ip: 10.10.10.101
+                                      name: myeseries
+                                      organizationId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+                                      type: ESERIES
+                                      version: 7.1.4
+                                      workingEnvironmentId: 4fb96g75-6828-5673-c4gd-3d074g77bgb7
+                            schema:
+                                $ref: '#/components/schemas/workingenvironment_1.0_list_response_body_summary'
+                    description: Returns the list of systems.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+            summary: List All Systems in an Organization
+            tags:
+                - System Discovery
+            x-scope: private,public,ncl
     /v1/organizations/{organizationId}/workingenvironments/{workingEnvironmentId}:
         delete:
             description: Removes the specified on-premises system from an organization.
@@ -9374,6 +10073,11 @@ paths:
                                     - comment: This is an initiator for the HR department
                                       name: iqn.1993-08.org.debian:01:efgh5678
                                 name: my_igroup
+                            labels:
+                                - key: Site
+                                  type: application/vnd.netapp.bxp.label
+                                  value: RTP
+                                  version: "1.0"
                             name: my_lun
                             numberOfLuns: 4
                             size: 107374182400
@@ -9383,7 +10087,7 @@ paths:
                             version: 1
                         schema:
                             $ref: '#/components/schemas/luns_1.0_post_request_body'
-                description: LUN properties for creation
+                description: LUN properties for creation.
                 required: true
             responses:
                 "202":
@@ -9393,7 +10097,7 @@ paths:
                                 jobId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
                             schema:
                                 $ref: '#/components/schemas/luns_1.0_post_response_body'
-                    description: LUN create request accepted and is being processed
+                    description: LUN create request accepted and is being processed.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -9425,6 +10129,11 @@ paths:
                                     - host1
                                     - host2
                                 name: custom-policy
+                            labels:
+                                - key: Site
+                                  type: application/vnd.netapp.bxp.label
+                                  value: RTP
+                                  version: "1.0"
                             name: my_volume
                             size: 107374182400
                             storageClassId: 888c5g50-f6gc-7d84-c5b3-c89241970f54
@@ -9433,7 +10142,7 @@ paths:
                             version: 1
                         schema:
                             $ref: '#/components/schemas/volumes_1.0_post_request_body'
-                description: Volume properties for creation
+                description: Volume properties for creation.
                 required: true
             responses:
                 "202":
@@ -9443,7 +10152,7 @@ paths:
                                 jobId: 3fa85f64-5717-4562-b3fc-2c963f66afa6
                             schema:
                                 $ref: '#/components/schemas/volumes_1.0_post_response_body'
-                    description: Volume create request accepted and is being processed
+                    description: Volume create request accepted and is being processed.
                 "400":
                     $ref: '#/components/responses/400BadRequest'
                 "401":
@@ -9468,8 +10177,10 @@ tags:
         You can perform the following actions using the system discovery endpoints:
         <ul>
         <li>Discover a system</li>
+        <li>List all systems in an organization</li>
         <li>Update a system</li>
         <li>Delete a system</li>
+        <li>Get the certificate for a host</li>
         </ul>
     - name: Storage Management
       description: |-
@@ -9481,6 +10192,9 @@ tags:
         <li>Create a new volume</li>
         <li>Create a new LUN</li>
         <li>Get system recommendations for storage placement</li>
+        <li>Update a workload with a storage class</li>
+        <li>List the eligible storage classes for a volume</li>
+        <li>List the eligible storage classes for a LUN</li>
         </ul>
     - name: Storage Classes and Policies
       description: |-
@@ -9489,13 +10203,29 @@ tags:
 
         You can perform the following actions using the storage classes and policies endpoints:
         <ul>
-        <li>List and retrieve capacity policies</li>
-        <li>Create, update, and delete capacity policies</li>
-        <li>List and retrieve performance policies</li>
-        <li>Create, update, and delete performance policies</li>
-        <li>List and retrieve protection policies</li>
-        <li>Create, update, and delete protection policies</li>
-        <li>List and retrieve security policies</li>
-        <li>Create, update, and delete security policies</li>
-        <li>List and retrieve storage classes</li>
+        <li>List all capacity policies</li>
+        <li>Create a capacity policy</li>
+        <li>Retrieve a capacity policy</li>
+        <li>Update a capacity policy</li>
+        <li>Delete a capacity policy</li>
+        <li>List all performance policies</li>
+        <li>Create a performance policy</li>
+        <li>Retrieve a performance policy</li>
+        <li>Update a performance policy</li>
+        <li>Delete a performance policy</li>
+        <li>List all protection policies</li>
+        <li>Create a protection policy</li>
+        <li>Retrieve a protection policy</li>
+        <li>Update a protection policy</li>
+        <li>Delete a protection policy</li>
+        <li>List all security policies</li>
+        <li>Create a security policy</li>
+        <li>Retrieve a security policy</li>
+        <li>Update a security policy</li>
+        <li>Delete a security policy</li>
+        <li>List all storage classes</li>
+        <li>Create a storage class</li>
+        <li>Retrieve a storage class</li>
+        <li>Update a storage class</li>
+        <li>Delete a storage class</li>
         </ul>

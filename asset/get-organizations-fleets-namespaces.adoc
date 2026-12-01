@@ -550,7 +550,7 @@ Latency metrics for the NVMe namespace.
 |average
 |number
 |False
-a|The average round trip latency observed at the storage object in microseconds.
+a|The average round trip latency observed at the storage object, in microseconds.
 
 
 |===
@@ -573,7 +573,7 @@ Throughput metrics for the NVMe namespace.
 |total
 |number
 |False
-a|The rate of throughput observed at the storage object in bytes per second.
+a|The rate of throughput observed at the storage object, in bytes per second.
 
 
 |===
@@ -625,19 +625,19 @@ namespace_1.0_space
 |available
 |integer
 |False
-a|The available space in bytes.
+a|The available space, in bytes.
 
 
 |size
 |integer
 |False
-a|The total provisioned size of the NVMe namespace in bytes.
+a|The total provisioned size of the NVMe namespace, in bytes.
 
 
 |used
 |integer
 |False
-a|The amount of space consumed by the NVMe namespace in bytes.
+a|The amount of space consumed by the NVMe namespace, in bytes.
 
 
 |===

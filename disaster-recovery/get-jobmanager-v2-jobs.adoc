@@ -1,0 +1,226 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-jobmanager-v2-jobs.html'
+keywords: 'tenant jobs,job status,job fields,job types,created time,job limit'
+summary: 'List jobs in NetApp Console local deployment'
+---
+
+= List jobs in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of tenant-scoped jobs. Use this to filter jobs by status or to specify which job fields are returned in the records.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/jobmanager/v2/jobs`#
+
+== Usage notes
+
+Lists tenant-scoped jobs. The `jobStatus` filter accepts one status or a comma-separated status set such as `Warning,Failed`. Omit `fields` or pass `+fields=**+` to receive the full legacy job record. Pass a comma-separated list of top-level job fields to return only those fields in each record.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|jobTypes
+|string
+|query
+|False
+a|Optional comma-separated job type filter.
+
+
+|jobStatus
+|string
+|query
+|False
+a|Optional status filter. Accepts one status or a comma-separated set such as `Warning,Failed`.
+
+
+|fields
+|string
+|query
+|False
+a|Optional comma-separated top-level persisted job response projection. Omit the parameter or use `+fields=**+` for the full legacy record. Computed `policyName` is not selectable. Computed `rerunPermissions` is returned only when requested. Example activity projection: `id,name,jobStatus,endTime,percentageComplete`.
+
+
+|createdTime
+|string
+|query
+|False
+a|Optional ISO 8601 lower time bound for job creation.
+
+* format: date-time
+
+
+|offset
+|integer
+|query
+|False
+a|Zero-based result offset.
+
+* format: int32
+* Default value: 0
+
+
+|limit
+|integer
+|query
+|False
+a|Maximum number of jobs returned.
+
+* format: int32
+* Default value: 20
+
+|===
+
+== Response
+
+```
+Status: 200, A paginated job list. with an explicit `fields` projection, each record contains only requested properties while `total_records` and `num_records` remain present.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_records
+|integer
+|False
+a|Total matching jobs before pagination.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned in this response.
+
+
+|records
+|array[link:#records[records]]
+|False
+a|Full job records by default or projected records when the fields query parameter is supplied.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "records": [
+    "object"
+  ]
+}
+====
+
+== Response
+
+```
+Status: 400, Invalid status or fields query parameter.
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#records]
+[.api-collapsible-fifth-title]
+records
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====
