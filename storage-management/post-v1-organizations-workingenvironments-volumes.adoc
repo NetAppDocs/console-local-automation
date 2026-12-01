@@ -38,14 +38,14 @@ a|Organization ID
 |string
 |path
 |True
-a|Public ID of the system
+a|Public ID of the system.
 
 
 |===
 
 == Request Body
 
-Volume properties for creation
+Volume properties for creation.
                    
 
 [cols=4*,options=header]
@@ -70,7 +70,13 @@ a|CIFS share details.
 |exportPolicy
 |link:#volumes_1_0_export_policy[volumes_1.0_export_policy]
 |False
-a|Export policy details
+a|Export policy details.
+
+
+|labels
+|array[link:#label_1_0_request_item[label_1.0_request_item]]
+|False
+a|Labels to assign to the volume. Supported only in NCL deployments.
 
 
 |name
@@ -94,7 +100,7 @@ a|Storage class identifier.
 |svmId
 |string
 |True
-a|Storage Virtual Machine identifier.
+a|SVM identifier.
 
 
 |type
@@ -134,6 +140,14 @@ Defined values are:
     ],
     "name": "custom-policy"
   },
+  "labels": [
+    {
+      "key": "Site",
+      "type": "application/vnd.netapp.bxp.label",
+      "value": "RTP",
+      "version": "1.0"
+    }
+  ],
   "name": "my_volume",
   "size": 107374182400,
   "storageClassId": "888c5g50-f6gc-7d84-c5b3-c89241970f54",
@@ -146,7 +160,7 @@ Defined values are:
 == Response
 
 ```
-Status: 202, Volume create request accepted and is being processed
+Status: 202, Volume create request accepted and is being processed.
 ```
 
 
@@ -481,7 +495,7 @@ a|List of users or groups with access to the CIFS share.
 [.api-collapsible-fifth-title]
 volumes_1.0_export_policy
 
-Export policy details
+Export policy details.
 
 
 [cols=4*,options=header]
@@ -500,7 +514,48 @@ a|List of hosts associated with the export policy.
 |name
 |string
 |False
-a|Name of the export policy. To associate an existing policy, name is mandatory. For new policy creation it is optional, if not provided it will default to the volume name.
+a|Name of the export policy. To associate an existing policy, name is mandatory. For new policy creation it is optional. If not provided, it defaults to the volume name.
+
+
+|===
+
+
+[#label_1_0_request_item]
+[.api-collapsible-fifth-title]
+label_1.0_request_item
+
+Label assignment for an inventory object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|key
+|string
+|True
+a|Catalog key of the label.
+
+
+|type
+|string
+|True
+a|Media type of the label resource.
+
+
+|value
+|string
+|True
+a|Value of the label.
+
+
+|version
+|string
+|True
+a|Version of the label resource schema.
 
 
 |===

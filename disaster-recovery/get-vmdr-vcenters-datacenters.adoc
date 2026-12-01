@@ -1,0 +1,390 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-vcenters-datacenters.html'
+keywords: 'vcenter datacenters,retrieve datacenters,datacenter attributes,datacenter objects,vcenter id'
+summary: 'Retrieve datacenters in a vCenter in NetApp Console local deployment'
+---
+
+= Retrieve datacenters in a vCenter in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves datacenters in a specified vCenter. Use this to access detailed information about each datacenter's attributes.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/vcenters/{id}/datacenters`#
+
+== Usage notes
+
+This request returns the datacenter objects with all of the attributes.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+
+|order_by
+|string
+|query
+|False
+a|Order the results, for example, `order_by=backup_status desc,create_time asc`.
+
+
+|return_records
+|boolean
+|query
+|False
+a|To return only the count or records as well as the count.
+
+
+|id
+|string
+|path
+|True
+a|ID of a vCenter
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the datacenter objects matching the id specified in the uri.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total_records
+|integer
+|False
+a|Total number of records.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned.
+
+
+|Records
+|array[link:#Records[Records]]
+|False
+a|List of datacenters.
+
+
+|_links
+|link:#_links[_links]
+|False
+a|Links to related resources.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "Records": [
+    {
+      "uuid": "string",
+      "name": "string",
+      "datacenter": "string",
+      "moref": "datacenter-123",
+      "clusters": [
+        {
+          "uuid": "string",
+          "name": "string",
+          "cluster": "string",
+          "type": "string",
+          "hosts": [
+            {
+              "uuid": "string",
+              "name": "string",
+              "host": "string",
+              "datacenter": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#hosts]
+[.api-collapsible-fifth-title]
+hosts
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique identifier for the host.
+
+
+|name
+|string
+|False
+a|Name of the host.
+
+
+|host
+|string
+|False
+a|Host identifier.
+
+
+|datacenter
+|string
+|False
+a|Datacenter identifier.
+
+
+|===
+
+
+[#clusters]
+[.api-collapsible-fifth-title]
+clusters
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique identifier for the cluster.
+
+
+|name
+|string
+|False
+a|Name of the cluster.
+
+
+|cluster
+|string
+|False
+a|Cluster identifier.
+
+
+|type
+|string
+|False
+a|Type of the cluster.
+
+
+|drs_enabled
+|boolean
+|False
+a|Indicates if DRS is enabled.
+
+
+|ha_enabled
+|boolean
+|False
+a|Indicates if HA is enabled.
+
+
+|hosts
+|array[link:#hosts[hosts]]
+|False
+a|
+
+|===
+
+
+[#Records]
+[.api-collapsible-fifth-title]
+Records
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique identifier for the datacenter.
+
+
+|name
+|string
+|False
+a|Name of the datacenter.
+
+
+|datacenter
+|string
+|False
+a|Datacenter identifier.
+
+
+|moref
+|string
+|False
+a|Managed object reference.
+
+
+|clusters
+|array[link:#clusters[clusters]]
+|False
+a|
+
+|===
+
+
+[#next]
+[.api-collapsible-fifth-title]
+next
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+Links to related resources.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#next[next]
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

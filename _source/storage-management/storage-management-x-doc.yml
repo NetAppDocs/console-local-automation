@@ -5,7 +5,8 @@ paths:
   "/v1/organizations/{organizationId}/capacitypolicies":
     get:
       x-doc:
-        title: List all capacity policies for an organization in NetApp Console local deployment
+        title: List all capacity policies for an organization in NetApp Console local
+          deployment
         category: Storage classes and policies
         filename: get-v1-organizations-capacitypolicies.html
         sidebar_title: List all capacity policies in an organization
@@ -46,7 +47,7 @@ paths:
         title: Retrieve a capacity policy in NetApp Console local deployment
         category: Storage classes and policies
         filename: get-v1-organizations-capacitypolicies-.html
-        sidebar_title: Retrieve a capacity policy 
+        sidebar_title: Retrieve a capacity policy
         subcategory: 
         explorer: false
         ai-gen:
@@ -68,7 +69,8 @@ paths:
   "/v1/organizations/{organizationId}/fleets/{fleetId}/workingenvironments":
     post:
       x-doc:
-        title: Discover and register a storage device as a system in NetApp Console local deployment
+        title: Discover and register a storage device as a system in NetApp Console
+          local deployment
         category: System discovery
         filename: post-v1-organizations-fleets-workingenvironments.html
         sidebar_title: Discover and register a storage device
@@ -188,7 +190,7 @@ paths:
         title: Retrieve protection policy details in NetApp Console local deployment
         category: Storage classes and policies
         filename: get-v1-organizations-protectionpolicies-.html
-        sidebar_title: Retrieve protection policy details 
+        sidebar_title: Retrieve protection policy details
         subcategory: 
         explorer: false
         ai-gen:
@@ -249,10 +251,10 @@ paths:
             and is not system-defined.
     get:
       x-doc:
-        title: Retrieve security policy details in NetApp Console local deployment 
+        title: Retrieve security policy details in NetApp Console local deployment
         category: Storage classes and policies
         filename: get-v1-organizations-securitypolicies-.html
-        sidebar_title: Retrieve security policy details 
+        sidebar_title: Retrieve security policy details
         subcategory: 
         explorer: false
         ai-gen:
@@ -261,7 +263,7 @@ paths:
           lead: Retrieves the details of the specified security policy.
     patch:
       x-doc:
-        title: Update a security policy in NetApp Console local deployment 
+        title: Update a security policy in NetApp Console local deployment
         category: Storage classes and policies
         filename: patch-v1-organizations-securitypolicies-.html
         sidebar_title: Update a security policy
@@ -275,7 +277,7 @@ paths:
   "/v1/organizations/{organizationId}/storageclasses":
     get:
       x-doc:
-        title: List all storage classes in NetApp Console local deployment 
+        title: List all storage classes in NetApp Console local deployment
         category: Storage classes and policies
         filename: get-v1-organizations-storageclasses.html
         sidebar_title: List all storage classes
@@ -287,7 +289,7 @@ paths:
           lead: Retrieves a list of storage classes within the specified organization.
     post:
       x-doc:
-        title: Create a new storage class in NetApp Console local deployment 
+        title: Create a new storage class in NetApp Console local deployment
         category: Storage classes and policies
         filename: post-v1-organizations-storageclasses.html
         sidebar_title: Create a new storage class
@@ -300,7 +302,7 @@ paths:
   "/v1/organizations/{organizationId}/storageclasses/{storageClassId}":
     delete:
       x-doc:
-        title: Delete an existing storage class in NetApp Console local deployment 
+        title: Delete an existing storage class in NetApp Console local deployment
         category: Storage classes and policies
         filename: delete-v1-organizations-storageclasses-.html
         sidebar_title: Delete an existing storage class
@@ -313,10 +315,10 @@ paths:
             using its unique identifier within the specified organization.
     get:
       x-doc:
-        title: Retrieve a storage class in NetApp Console local deployment 
+        title: Retrieve a storage class in NetApp Console local deployment
         category: Storage classes and policies
         filename: get-v1-organizations-storageclasses-.html
-        sidebar_title: Retrieve a storage class 
+        sidebar_title: Retrieve a storage class
         subcategory: 
         explorer: false
         ai-gen:
@@ -340,7 +342,8 @@ paths:
   "/v1/organizations/{organizationId}/systemrecommendations":
     post:
       x-doc:
-        title: Retrieve system recommendations for storage placement in NetApp Console local deployment
+        title: Retrieve system recommendations for storage placement in NetApp Console
+          local deployment
         category: Storage management
         filename: post-v1-organizations-systemrecommendations.html
         sidebar_title: Retrieve system recommendations for storage placement
@@ -361,6 +364,9 @@ paths:
         sidebar_title: Lists all systems in an organization
         subcategory: 
         explorer: false
+        ai-gen:
+          keywords: organization systems,working environment,field filter,logical operators,system list
+          lead: Retrieves all systems within a specified organization. Use this to view and manage the systems in your organization effectively.
   "/v1/organizations/{organizationId}/workingenvironments/{workingEnvironmentId}":
     delete:
       x-doc:
@@ -410,16 +416,67 @@ paths:
         subcategory: 
         explorer: false
         ai-gen:
+          keywords: create volume,volume creation,new volume,working environment,organization volume,volume system
+          lead: Creates a new volume in the specified system.
+  "/v1/organizations/{organizationId}/fleets/{fleetId}/clusters/{clusterId}/luns/{lunId}/eligible-storage-classes":
+    get:
+      x-doc:
+        title: Lists all eligible storage classes for a LUN in NetApp Console local deployment
+        category: Storage management
+        filename: get-v1-organizations-fleets-clusters-luns-eligible-storage-classes.html
+        sidebar_title: List all eligible storage classes for a LUN
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storage classes,lun storage,eligible storage,performance recommendation,policy requirements
+          lead: Retrieves a list of all eligible storage classes for a LUN, including information on unmet policy requirements and a recommended storage class based on performance. Use this to evaluate suitable storage configurations for your deployment.
+  "/v1/organizations/{organizationId}/fleets/{fleetId}/clusters/{clusterId}/volumes/{volumeId}/eligible-storage-classes":
+    get:
+      x-doc:
+        title: List all eligible storage classes for a volume in NetApp Console local deployment
+        category: Storage management
+        filename: get-v1-organizations-fleets-clusters-volumes-eligible-storage-classes.html
+        sidebar_title: List all eligible storage classes for a volume
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: eligible storage classes,storage classes list,volume storage classes,performance storage class,policy requirements
+          lead: Retrieves a list of eligible storage classes that can be associated with a volume. Use this to view specific policy requirements and recommended storage class options based on performance.
+  "/v1/organizations/{organizationId}/fleets/{fleetId}/workloads/{workloadId}":
+    patch:
+      x-doc:
+        title: Update a workload with a storage class in NetApp Console local deployment
+        category: Storage management
+        filename: patch-v1-organizations-fleets-workloads-.html
+        sidebar_title: Update a workload with a storage class
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: update workload,workload update,volume update,lun update,update volume,update lun
+          lead: Updates a workload, such as a volume or LUN, with a storage class in a NetApp Console local deployment. Use this endpoint to adjust workload configurations to meet specific storage requirements.
+  "/v1/organizations/{organizationId}/hosts/{hostname}/certificates":
+    get:
+      x-doc:
+        title: Retrieve the certificate for a host in NetApp Console local deployment
+        category: System discovery
+        filename: get-v1-organizations-hosts-certificates.html
+        sidebar_title: Retrieve the certificate for a host
+        subcategory: 
+        explorer: false
+        ai-gen:
           keywords: create volume,volume creation,new volume,working environment,organization
             volume,volume system
           lead: Creates a new volume in the specified system.
 categories:
 - id: system discovery
-  title: System discovery endpoints in the storage management REST API for NetApp Console local deployment
+  title: System discovery endpoints in the storage management REST API for NetApp
+    Console local deployment
   permalink: system_discovery_endpoints.html
 - id: storage management
-  title: Storage management endpoints in the storage management REST API for NetApp Console local deployment
+  title: Storage management endpoints in the storage management REST API for NetApp
+    Console local deployment
   permalink: storage_management_endpoints.html
 - id: storage classes and policies
-  title: Storage classes and policies endpoints in the storage management REST API for NetApp Console local deployment
+  title: Storage classes and policies endpoints in the storage management REST API
+    for NetApp Console local deployment
   permalink: storage_classes_and_policies_endpoints.html

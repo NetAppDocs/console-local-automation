@@ -142,7 +142,7 @@ Defined values are:
     "expectedLatency": 500,
     "peakIopsPerTb": 1500
   },
-  "description": "Configuration for high performance workloads",
+  "description": "Configuration for high performance workloads.",
   "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
   "metadata": {
     "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",

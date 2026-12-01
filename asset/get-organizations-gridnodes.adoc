@@ -1,0 +1,794 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'asset/get-organizations-gridnodes.html'
+keywords: 'storagegrid nodes,organization nodes,gridnodes list,organization storagegrid,storage nodes,gridnodes organization'
+summary: 'List StorageGRID nodes in an organization in NetApp Console local deployment'
+---
+
+= List StorageGRID nodes in an organization in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves all StorageGRID nodes in the specified organization. Use this to view the available nodes within your organization.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/organizations/{organization_id}/gridnodes`#
+
+== Usage notes
+
+Lists all StorageGRID nodes in the specified organization.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Identifier for an organization.
+
+
+|count
+|string
+|query
+|False
+a|Indicates if the total number of resources should be returned in the response object.
+
+URL examples: "count=true"
+
+OpenAPI examples: "true"
+
+
+|filter
+|string
+|query
+|False
+a|Specifies which fields should be matched in order to return a resource when listing a collection.
+
+Supported operators:
+
+* eq - Equality
+* lt/gt - Less than/greater than
+* lte/gte - Less than or equal to/greater than or equal to
+
+URL example: "filter=field%20eq%20%27value%27"
+
+OpenAPI examples: "field eq 'value'"
+
+
+|include
+|string
+|query
+|False
+a|Specifies which fields should be returned when listing a collection.
+
+URL examples: "include=id", "include=id,name"
+
+OpenAPI examples: "id"
+
+
+|limit
+|string
+|query
+|False
+a|Specifies the maximum number of resources to return when listing a collection.
+
+URL examples: "limit=2"
+
+OpenAPI examples: "2"
+
+
+|metadata
+|string
+|query
+|False
+a|Indicates if the metadata should be returned in the response object.
+
+URL examples: "metadata=true"
+
+OpenAPI examples: "true"
+
+
+|orderBy
+|string
+|query
+|False
+a|Indicates the sort order of resources when listing a collection.
+
+URL examples: "orderBy=name", "orderBy=name%20desc"
+
+OpenAPI examples: "name desc"
+
+
+|skip
+|string
+|query
+|False
+a|Specifies the number of resources to skip when listing a collection.
+
+URL examples: "skip=1"
+
+OpenAPI examples: "1"
+
+
+|===
+
+== Response
+
+```
+Status: 200, OK
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|integer
+|False
+a|Total number of resources in the collection that match the query.
+
+
+|items
+|array[link:#gridnode_1_0_get_response_body[gridnode_1.0_get_response_body]]
+|True
+a|StorageGRID nodes in the collection.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "count": 2,
+  "items": [
+    {
+      "grid": {
+        "id": "4cca45b6-1e5a-4c15-b3a6-e29598de9d44",
+        "name": "grid-01"
+      },
+      "gridVersion": "12.0.0-20250821.2204.150f19d",
+      "id": "60a9ffe4-7b9f-4ae9-9b4b-144014df9beb",
+      "metadata": {
+        "modificationTimestamp": "2026-07-09T18:42:11.305662Z"
+      },
+      "metrics": {
+        "cpuUtilization": 16.9,
+        "s3Requests": {
+          "latency": 12.4,
+          "total": 125
+        },
+        "throughput": {
+          "total": 18719.5
+        }
+      },
+      "name": "node-01",
+      "nodeType": "STORAGE_NODE",
+      "organizationId": "616cc6fb-feb8-4f01-bb0c-88f7fb022f6b",
+      "site": {
+        "name": "Site1"
+      },
+      "space": {
+        "available": 29017581326996,
+        "metadataAllowed": 1319413953331,
+        "metadataUsed": 2931315179,
+        "metadataUsedPercent": 0.22,
+        "size": 34008127750144,
+        "usableSize": 30973621395456,
+        "used": 1956040068460,
+        "usedPercent": 6.32
+      },
+      "state": "CONNECTED",
+      "type": "application/vnd.netapp.bxp.gridnode",
+      "version": "1.0",
+      "workingEnvironmentId": "4cca45b6-1e5a-4c15-b3a6-e29598de9d44"
+    },
+    {
+      "grid": {
+        "id": "4cca45b6-1e5a-4c15-b3a6-e29598de9d44",
+        "name": "grid-01"
+      },
+      "gridVersion": "12.0.0-20250821.2204.150f19d",
+      "id": "e597c3c2-1eec-470d-ab77-081303801bd2",
+      "metadata": {
+        "modificationTimestamp": "2026-07-09T18:41:52.897123Z"
+      },
+      "metrics": {
+        "cpuUtilization": 2.9
+      },
+      "name": "node-02",
+      "nodeType": "ADMIN_NODE",
+      "organizationId": "616cc6fb-feb8-4f01-bb0c-88f7fb022f6b",
+      "site": {
+        "name": "Site1"
+      },
+      "state": "CONNECTED",
+      "type": "application/vnd.netapp.bxp.gridnode",
+      "version": "1.0",
+      "workingEnvironmentId": "4cca45b6-1e5a-4c15-b3a6-e29598de9d44"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#grid_1_0_reference]
+[.api-collapsible-fifth-title]
+grid_1.0_reference
+
+Reference to a StorageGRID grid.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Identifier of the grid.
+
+
+|name
+|string
+|False
+a|Grid name.
+
+
+|===
+
+
+[#common_1_0_inventory_metadata]
+[.api-collapsible-fifth-title]
+common_1.0_inventory_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|===
+
+
+[#s3Requests]
+[.api-collapsible-fifth-title]
+s3Requests
+
+S3 request metrics for the node.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|latency
+|number
+|False
+a|The average latency observed for S3 API requests on the node, in microseconds.
+
+
+|total
+|number
+|False
+a|The rate of S3 API requests received by the node, in requests per second.
+
+
+|===
+
+
+[#throughput]
+[.api-collapsible-fifth-title]
+throughput
+
+Throughput metrics for the node.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total
+|number
+|False
+a|The rate of throughput observed on the node, in bytes per second.
+
+
+|===
+
+
+[#gridnode_1_0_metrics]
+[.api-collapsible-fifth-title]
+gridnode_1.0_metrics
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|cpuUtilization
+|number
+|False
+a|Percentage of available CPU time currently being used by this service. Indicates how busy the service is.
+
+
+|s3Requests
+|link:#s3Requests[s3Requests]
+|False
+a|S3 request metrics for the node.
+
+
+|throughput
+|link:#throughput[throughput]
+|False
+a|Throughput metrics for the node.
+
+
+|===
+
+
+[#site]
+[.api-collapsible-fifth-title]
+site
+
+Site information for the node.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Site name.
+
+
+|===
+
+
+[#gridnode_1_0_space]
+[.api-collapsible-fifth-title]
+gridnode_1.0_space
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|available
+|integer
+|False
+a|The total amount of object storage space remaining in bytes, calculated by adding available space across all object stores on the storage node.
+
+
+|metadataAllowed
+|integer
+|False
+a|Total space, in bytes, on volume 0 of the storage node that is allowed for object metadata. Always less than the space physically reserved, since some is required for database operations and future upgrades.
+
+
+|metadataUsed
+|integer
+|False
+a|Amount of object metadata on storage volume 0, in bytes.
+
+
+|metadataUsedPercent
+|number
+|False
+a|The percentage of the total allowed space for object metadata that has been used on the storage node, in bytes.
+
+
+|size
+|integer
+|False
+a|Total amount of storage space allocated to all object stores on the storage node, in bytes.
+
+
+|usableSize
+|integer
+|False
+a|Total usable space for object data on the storage node, in bytes, calculated as the sum of used and available space for object data.
+
+
+|used
+|integer
+|False
+a|An estimate of the total size, in bytes, of replicated and erasure-coded object data on the storage node.
+
+
+|usedPercent
+|number
+|False
+a|The percentage of the total usable space for object data that has been used on the storage node.
+
+
+|===
+
+
+[#gridnode_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+gridnode_1.0_get_response_body
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|grid
+|link:#grid_1_0_reference[grid_1.0_reference]
+|False
+a|Reference to a StorageGRID grid.
+
+
+|gridVersion
+|string
+|False
+a|StorageGRID software version running on the node.
+
+
+|id
+|string
+|False
+a|Identifier of the node.
+
+
+|metadata
+|link:#common_1_0_inventory_metadata[common_1.0_inventory_metadata]
+|False
+a|Metadata associated with the resource.
+
+
+|metrics
+|link:#gridnode_1_0_metrics[gridnode_1.0_metrics]
+|False
+a|
+
+|name
+|string
+|False
+a|Node name.
+
+
+|nodeType
+|string
+|False
+a|Type of StorageGRID node.
+Defined values are:
+
+* "ADMIN_NODE" - Provides management services such as system configuration, monitoring, and logging.
+* "STORAGE_NODE" - Stores object data and metadata.
+* "API_GATEWAY_NODE" - Provides a load-balancing interface that client applications can use to connect to StorageGRID.
+
+
+|organizationId
+|string
+|False
+a|Identifier for an organization.
+
+
+|site
+|link:#site[site]
+|False
+a|Site information for the node.
+
+
+|space
+|link:#gridnode_1_0_space[gridnode_1.0_space]
+|False
+a|
+
+|state
+|string
+|False
+a|Connection state of the node.
+Defined values are:
+
+* "CONNECTED" - The node is connected to the grid.
+* "UNKNOWN" - The node cannot be contacted.
+* "ADMINISTRATIVELY_DOWN" - The node is administratively down.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+*** "application/vnd.netapp.bxp.gridnode"
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|workingEnvironmentId
+|string
+|False
+a|Identifier for the asset's system.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

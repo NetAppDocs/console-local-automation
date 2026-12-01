@@ -46,7 +46,7 @@ a|Organization ID
 
 == Request Body
 
-System recommendations request payload
+System recommendations request payload.
                    
 
 [cols=4*,options=header]
@@ -143,7 +143,7 @@ Defined values are:
 == Response
 
 ```
-Status: 200, Successful response with system recommendations
+Status: 200, Successful response with system recommendations.
 ```
 
 
@@ -157,7 +157,7 @@ Status: 200, Successful response with system recommendations
 |count
 |integer
 |False
-a|Number of recommendations provided
+a|Number of recommendations provided.
 
 
 |items
@@ -561,20 +561,20 @@ a|List of enabled protocols on the SVM.
 |id
 |string
 |True
-a|Recommended Storage Virtual Machine identifier.
+a|Recommended SVM identifier.
 
 
 |name
 |string
 |True
-a|Storage Virtual Machine name.
+a|SVM name.
 
 
 |recommendation
 |string
 |False
-a|Indicates whether the performance policy is followed or relaxed while recommending this Storage VM.
-If any aggregate under this SVM is recommended with a strict policy, the SVM recommendation will also be strict.
+a|Indicates whether the performance policy is followed or relaxed while recommending this SVM.
+If any aggregate under this SVM is recommended with a strict policy, the SVM recommendation is also strict.
 Defined values are:
 
 * "STRICT" - performance policy criteria is strictly followed while recommending this SVM.
@@ -632,7 +632,7 @@ Defined values are:
 |string
 |False
 a|Indicates whether the performance policy is followed or relaxed while recommending this cluster.
-If any SVM under this cluster is recommended with a strict policy, the cluster recommendation will also be strict.
+If any SVM under this cluster is recommended with a strict policy, the cluster recommendation is also strict.
 Defined values are:
 
 * "STRICT" - performance policy criteria is strictly followed while recommending this cluster.
@@ -642,7 +642,7 @@ Defined values are:
 |svms
 |array[link:#svms[svms]]
 |True
-a|List of Storage Virtual Machines in the system.
+a|List of SVMs in the system.
 
 
 |totalCapacity

@@ -1,0 +1,746 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-vcenters-datastores.html'
+keywords: 'vcenter datastores,datastore attributes,datastore objects,vcenter id,datastore retrieval'
+summary: 'Retrieve datastores in a vCenter in NetApp Console local deployment'
+---
+
+= Retrieve datastores in a vCenter in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves datastores in a specified vCenter, providing the datastore objects with all of their attributes. Use this to view available storage resources in your NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/vcenters/{id}/datastores`#
+
+== Usage notes
+
+This request returns the datastore objects with all of the attributes.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+
+|order_by
+|string
+|query
+|False
+a|Order the results, for example, `order_by=backup_status desc,create_time asc`.
+
+
+|return_records
+|boolean
+|query
+|False
+a|To return only the count or records as well as the count.
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|id
+|string
+|path
+|True
+a|ID of a vCenter
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the datastore objects matching the id specified in the uri.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#PaginatedLinks[PaginatedLinks]
+|False
+a|PaginatedLinks represents the Links for a paginated response.
+
+
+|total_records
+|integer
+|False
+a|Number of records available in the vcenter with specified filter.
+
+
+|num_records
+|integer
+|False
+a|Number of records available in the response.
+
+
+|records
+|array[link:#VmdrDatastoreRef[VmdrDatastoreRef]]
+|False
+a|List of datastores.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "_links": {
+    "next": {
+      "href": "/api/resourcelink"
+    }
+  },
+  "total_records": 1,
+  "num_records": 1,
+  "records": [
+    {
+      "uuid": "ZHMtPmFmY2E0NGM1LWZiZTAtNGQ4MS05NjExLTRmNTNlY2NlM2JiZS0+T3JhY2xlX3ZtZnNfZHNuZXc=",
+      "datastore": "",
+      "name": "Oracle_vmfs_dsnew",
+      "type": "VMFS",
+      "storage": {
+        "remote_host": "192.168.10.20",
+        "remote_path": "/NFSmountTest01",
+        "extent": [
+          {
+            "disk_name": "naa.600a098038303734385d5748582f5456",
+            "partition": 1
+          }
+        ],
+        "storage_id": "0afcd979-7971-11ef-9c87-00a0989cae0b",
+        "volume_info": {
+          "storage_id": "0afcd979-7971-11ef-9c87-00a0989cae0b",
+          "volume_id": "0afcd979-7971-11ef-9c87-00a0989cae0b",
+          "volume": "autotesting_vol1",
+          "lun_serial_no": "80748]WHX/TV",
+          "lun_name": "autotesting_vol1",
+          "svm_name": "OnPrem2SVM1",
+          "svmuuid": "dad88851-221c-11ee-8109-00a0989b004a",
+          "consistency_group": {
+            "uuid": "",
+            "name": ""
+          },
+          "working_environment": {
+            "working_environment_id": "OnPremWorkingEnvironment-c0L1xuPX",
+            "name": "DRAASFAS2650-03-04",
+            "provider": "OnPrem",
+            "type": "ON_PREM",
+            "version": ""
+          },
+          "snapmirror_relationships": [
+            {
+              "path": "OnPrem1SVM1:autotesting_vol1_dest",
+              "svm": "OnPrem1SVM1",
+              "svm_uuid": "2222ab2a-2221-11ee-aacf-00a098a5d3a0",
+              "volume_uuid": "260190d1-77b2-11ef-835d-00a098a5d3a0",
+              "working_environment_id": "OnPremWorkingEnvironment-EfPOjW7K",
+              "working_environment_name": "DRAASFAS2650-01-02",
+              "working_environment_type": "ON_PREM",
+              "relationship_uuid": "0deb03b3-7971-11ef-9c87-00a0989cae0b",
+              "reverse_relationship_uuid": "",
+              "snapshot_name": "",
+              "job_id": "",
+              "source_working_environment_id": "",
+              "transfer_schedule": "hourly",
+              "transfer_type": "async"
+            }
+          ]
+        }
+      },
+      "capacitybytes": 117843165184,
+      "freespacebytes": 39109787648,
+      "provider_parameters": {
+        "id": "datastore-28",
+        "type": "datastore-28"
+      },
+      "storageidentity": "netapp_storage_compatible"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#PaginatedLinks]
+[.api-collapsible-fifth-title]
+PaginatedLinks
+
+PaginatedLinks represents the Links for a paginated response.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#extent]
+[.api-collapsible-fifth-title]
+extent
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|disk_name
+|string
+|False
+a|Disk name.
+
+
+|partition
+|integer
+|False
+a|Partition number.
+
+
+|===
+
+
+[#consistency_group]
+[.api-collapsible-fifth-title]
+consistency_group
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Consistency group UUID.
+
+
+|name
+|string
+|False
+a|Consistency group name.
+
+
+|===
+
+
+[#working_environment]
+[.api-collapsible-fifth-title]
+working_environment
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working_environment_id
+|string
+|False
+a|System ID.
+
+
+|name
+|string
+|False
+a|System name.
+
+
+|provider
+|string
+|False
+a|Provider name.
+
+
+|type
+|string
+|False
+a|Type of system.
+
+
+|version
+|string
+|False
+a|Version of the system.
+
+
+|===
+
+
+[#snapmirror_relationships]
+[.api-collapsible-fifth-title]
+snapmirror_relationships
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|path
+|string
+|False
+a|Path of the SnapMirror relationship.
+
+
+|svm
+|string
+|False
+a|SVM name.
+
+
+|svm_uuid
+|string
+|False
+a|SVM UUID.
+
+
+|volume_uuid
+|string
+|False
+a|Volume UUID.
+
+
+|working_environment_id
+|string
+|False
+a|System ID.
+
+
+|working_environment_name
+|string
+|False
+a|System name.
+
+
+|working_environment_type
+|string
+|False
+a|Type of system.
+
+
+|relationship_uuid
+|string
+|False
+a|Relationship UUID.
+
+
+|reverse_relationship_uuid
+|string
+|False
+a|Reverse relationship UUID.
+
+
+|snapshot_name
+|string
+|False
+a|Snapshot name.
+
+
+|job_id
+|string
+|False
+a|Job ID.
+
+
+|source_working_environment_id
+|string
+|False
+a|Source system ID.
+
+
+|transfer_schedule
+|string
+|False
+a|Transfer schedule.
+
+
+|transfer_type
+|string
+|False
+a|Transfer type.
+
+
+|===
+
+
+[#volume_info]
+[.api-collapsible-fifth-title]
+volume_info
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|storage_id
+|string
+|False
+a|Storage ID.
+
+
+|volume_id
+|string
+|False
+a|Volume ID.
+
+
+|volume
+|string
+|False
+a|Volume name.
+
+
+|lun_serial_no
+|string
+|False
+a|LUN serial number.
+
+
+|lun_name
+|string
+|False
+a|LUN name.
+
+
+|svm_name
+|string
+|False
+a|SVM name.
+
+
+|svmuuid
+|string
+|False
+a|SVM UUID.
+
+
+|consistency_group
+|link:#consistency_group[consistency_group]
+|False
+a|
+
+|working_environment
+|link:#working_environment[working_environment]
+|False
+a|
+
+|snapmirror_relationships
+|array[link:#snapmirror_relationships[snapmirror_relationships]]
+|False
+a|
+
+|===
+
+
+[#provider_params]
+[.api-collapsible-fifth-title]
+provider_params
+
+Provider parameters.
+
+
+
+[#VmdrVMStorageRef]
+[.api-collapsible-fifth-title]
+VmdrVMStorageRef
+
+Parameters of a storage.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|remote_host
+|string
+|False
+a|Remote host IP address
+
+
+|remote_path
+|string
+|False
+a|Remote path of the storage.
+
+
+|extent
+|array[link:#extent[extent]]
+|False
+a|
+
+|storage_id
+|string
+|False
+a|Storage ID.
+
+
+|volume_info
+|link:#volume_info[volume_info]
+|False
+a|
+
+|provider_params
+|link:#provider_params[provider_params]
+|False
+a|Provider parameters.
+
+
+|===
+
+
+[#VMdrDataStoreProviderParam]
+[.api-collapsible-fifth-title]
+VMdrDataStoreProviderParam
+
+Parameters of a provider.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Provider ID
+
+
+|type
+|string
+|False
+a|Provider Type
+
+
+|===
+
+
+[#VmdrDatastoreRef]
+[.api-collapsible-fifth-title]
+VmdrDatastoreRef
+
+Parameters of a datastore.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique ID to identify a datastore
+
+
+|datastore
+|string
+|False
+a|Datastore name.
+
+
+|name
+|string
+|False
+a|Name of the datastore.
+
+
+|type
+|string
+|False
+a|Type of data store.
+
+
+|storage
+|link:#VmdrVMStorageRef[VmdrVMStorageRef]
+|False
+a|Parameters of a storage.
+
+
+|capacitybytes
+|integer
+|False
+a|Capacity in bytes.
+
+
+|freespacebytes
+|integer
+|False
+a|Free space in bytes.
+
+
+|provider_parameters
+|link:#VMdrDataStoreProviderParam[VMdrDataStoreProviderParam]
+|False
+a|Parameters of a provider.
+
+
+|storageidentity
+|string
+|False
+a|Storage identity.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

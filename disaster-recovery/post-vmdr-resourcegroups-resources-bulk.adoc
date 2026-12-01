@@ -1,0 +1,275 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-resourcegroups-resources-bulk.html'
+keywords: 'bulk operations,resource group,resource management,bulk processing,vmdr resources'
+summary: 'Perform bulk resource operations in NetApp Console local deployment'
+---
+
+= Perform bulk resource operations in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Performs bulk operations on resources within a resource group. Use this to manage multiple resources simultaneously in a NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/resourcegroups/{id}/resources/bulk`#
+
+== Usage notes
+
+Performs bulk operations on resources in a resource group.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|id
+|string
+|path
+|True
+a|Resource group ID
+
+* format: uuid
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|operation
+|string
+|False
+a|Operation type
+
+
+|resources
+|array[link:#resources[resources]]
+|False
+a|
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "operation": "string",
+  "resources": [
+    {
+      "id": "string",
+      "type": "string"
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 200, On success, returns the bulk operation result.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|success_count
+|integer
+|False
+a|Number of successful operations
+
+
+|failure_count
+|integer
+|False
+a|Number of failed operations
+
+
+|errors
+|array[string]
+|False
+a|Error messages
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "errors": [
+    "string"
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#resources]
+[.api-collapsible-fifth-title]
+resources
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Resource ID
+
+
+|type
+|string
+|False
+a|Resource type
+
+
+|===
+
+
+[#BulkResourceRequest]
+[.api-collapsible-fifth-title]
+BulkResourceRequest
+
+Request for bulk resource operations.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|operation
+|string
+|False
+a|Operation type
+
+
+|resources
+|array[link:#resources[resources]]
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,206 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-clusters-setup-commands.html'
+keywords: 'trident cluster,cluster setup,setup command,disaster recovery,kubernetes cluster'
+summary: 'Retrieve cluster setup command steps in NetApp Console local deployment'
+---
+
+= Retrieve cluster setup command steps in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves Trident cluster setup command steps. Use this to guide the deployment process in a NetApp Console local environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/clusters/setup-commands`#
+
+== Usage notes
+
+Required roles: Disaster Recovery Admin.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|agent_id
+|string
+|query
+|True
+a|Console agent ID.
+
+
+|cluster_name
+|string
+|query
+|True
+a|Desired Kubernetes cluster name.
+
+|===
+
+== Response
+
+```
+Status: 200, Ordered setup steps.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|steps
+|array[link:#steps[steps]]
+|False
+a|Ordered steps with the commands to run on the cluster.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "steps": [
+    {
+      "id": "string",
+      "title": "string",
+      "description": "string",
+      "command": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#steps]
+[.api-collapsible-fifth-title]
+steps
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|
+
+|title
+|string
+|False
+a|
+
+|description
+|string
+|False
+a|
+
+|command
+|string
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

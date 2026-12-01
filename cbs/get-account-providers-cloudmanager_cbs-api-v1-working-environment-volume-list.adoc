@@ -1,0 +1,178 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume-list.html'
+keywords: 'system volume,volume directories,storage vm,directory path,file system'
+summary: 'Retrieve system volume directories in NetApp Console local deployment'
+---
+
+= Retrieve system volume directories in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of system volume directories. You can query using a target storage VM and browse the directories within the volume.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/volume/{volumeId}/list`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+You can run a query by using a target storage VM and the path of directories to browse within the volume.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|svm
+|string
+|query
+|False
+a|Target SVM
+
+
+|path
+|string
+|query
+|False
+a|Path of directories to browse within a volume
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|volumeId
+|string
+|path
+|True
+a|File system or volume ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|context
+|array[link:#context[context]]
+|False
+a|Files and folders
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "context": [
+    {
+      "name": "string",
+      "type": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#context]
+[.api-collapsible-fifth-title]
+context
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|inode
+|number
+|False
+a|Inode number of the file or folder
+
+
+|name
+|string
+|False
+a|Name of the file or folder
+
+
+|type
+|string
+|False
+a|Type of the file or folder
+
+
+|size
+|number
+|False
+a|Size of the file or folder
+
+
+|mtime
+|number
+|False
+a|Last modification time of the file or folder
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

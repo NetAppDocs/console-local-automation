@@ -1,0 +1,400 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-catalog-search.html'
+keywords: 'netapp backup,recovery service,file search,volume search,backup location,creation date'
+summary: 'Search a specific file in NetApp Console local deployment'
+---
+
+= Search a specific file in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Searches for a specific file from backups taken by the NetApp Backup and Recovery service across volumes and systems. You can narrow down your search based on file extensions, size ranges, creation date range, and backup location.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/catalog/search`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+It can also search for a specified volume. It is possible to narrow down your file search based on a particular system, file extensions, size ranges, creation date range, and also location of a backup.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|query
+|string
+|query
+|True
+a|Search string
+
+
+|jobId
+|string
+|query
+|False
+a|
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|False
+a|Type of resource file/volume
+
+
+|workingEnvironmentId
+|array[string]
+|False
+a|IDs of the systems to search in
+
+
+|fileExtension
+|array[string]
+|False
+a|File extension
+
+
+|size
+|link:#size[size]
+|False
+a|Resource size in bytes
+
+
+|creationDate
+|link:#creationDate[creationDate]
+|False
+a|Creation date in milliseconds
+
+
+|backupLocation
+|string
+|False
+a|Snapshot location local/cloud
+
+
+|volumeId
+|string
+|False
+a|Volume ID
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "type": "string",
+  "workingEnvironmentId": [
+    "string"
+  ],
+  "fileExtension": [
+    "string"
+  ],
+  "backupLocation": "string",
+  "volumeId": "string"
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|results
+|array[link:#results[results]]
+|False
+a|Search results
+
+
+|endOfResults
+|boolean
+|False
+a|Whether all results have been returned
+
+
+|status
+|string
+|False
+a|Status of the search
+
+
+|message
+|string
+|False
+a|Message about the search
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "results": [
+    {
+      "resourceName": "string",
+      "resourceType": "string",
+      "workingEnvironmentId": "string",
+      "workingEnvironmentName": "string",
+      "svmName": "string",
+      "volumeId": "string",
+      "volumeName": "string"
+    }
+  ],
+  "status": "string",
+  "message": "string"
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|status
+|string
+|False
+a|Status of the search
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string",
+  "status": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#size]
+[.api-collapsible-fifth-title]
+size
+
+Resource size in bytes
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|from
+|number
+|False
+a|Minimum file size
+
+
+|to
+|number
+|False
+a|Maximum file size
+
+
+|===
+
+
+[#creationDate]
+[.api-collapsible-fifth-title]
+creationDate
+
+Creation date in milliseconds
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|from
+|number
+|False
+a|Start of the creation date range
+
+
+|to
+|number
+|False
+a|End of the creation date range
+
+
+|===
+
+
+[#results]
+[.api-collapsible-fifth-title]
+results
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|resourceName
+|string
+|False
+a|Name of the file or folder
+
+
+|resourceType
+|string
+|False
+a|Type of the item, file or folder
+
+
+|workingEnvironmentId
+|string
+|False
+a|ID of the system
+
+
+|workingEnvironmentName
+|string
+|False
+a|Name of the system
+
+
+|svmName
+|string
+|False
+a|Name of the storage VM
+
+
+|volumeId
+|string
+|False
+a|ID of the volume
+
+
+|volumeName
+|string
+|False
+a|Name of the volume
+
+
+|resourceSize
+|number
+|False
+a|Size of the file
+
+
+|inode
+|number
+|False
+a|Inode number of the file or folder
+
+
+|mtime
+|number
+|False
+a|Last modification time of the file or folder
+
+
+|latestSnapshotCreationTime
+|number
+|False
+a|Creation time of the latest snapshot that contains the item
+
+
+|snapshotsCount
+|number
+|False
+a|Number of snapshots that contain the item
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

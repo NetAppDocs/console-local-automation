@@ -1,0 +1,926 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'asset/get-organizations-fleets-systemnodes.html'
+keywords: 'ontap nodes,storagegrid nodes,fleet nodes,system nodes,organization fleet,storage systems'
+summary: 'List system nodes in a fleet in NetApp Console local deployment'
+---
+
+= List system nodes in a fleet in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves all nodes from ONTAP and StorageGRID systems in the specified fleet. Use this to view the system nodes available in your deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/organizations/{organization_id}/fleets/{fleet_id}/systemnodes`#
+
+== Usage notes
+
+Lists all nodes from ONTAP and StorageGRID systems in the specified fleet.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Identifier for an organization.
+
+
+|fleet_id
+|string
+|path
+|True
+a|Identifier for a fleet.
+
+
+|count
+|string
+|query
+|False
+a|Indicates if the total number of resources should be returned in the response object.
+
+URL examples: "count=true"
+
+OpenAPI examples: "true"
+
+
+|filter
+|string
+|query
+|False
+a|Specifies which fields should be matched in order to return a resource when listing a collection.
+
+Supported operators:
+
+* eq - Equality
+* lt/gt - Less than/greater than
+* lte/gte - Less than or equal to/greater than or equal to
+
+URL example: "filter=field%20eq%20%27value%27"
+
+OpenAPI examples: "field eq 'value'"
+
+
+|include
+|string
+|query
+|False
+a|Specifies which fields should be returned when listing a collection.
+
+URL examples: "include=id", "include=id,name"
+
+OpenAPI examples: "id"
+
+
+|limit
+|string
+|query
+|False
+a|Specifies the maximum number of resources to return when listing a collection.
+
+URL examples: "limit=2"
+
+OpenAPI examples: "2"
+
+
+|metadata
+|string
+|query
+|False
+a|Indicates if the metadata should be returned in the response object.
+
+URL examples: "metadata=true"
+
+OpenAPI examples: "true"
+
+
+|orderBy
+|string
+|query
+|False
+a|Indicates the sort order of resources when listing a collection.
+
+URL examples: "orderBy=name", "orderBy=name%20desc"
+
+OpenAPI examples: "name desc"
+
+
+|skip
+|string
+|query
+|False
+a|Specifies the number of resources to skip when listing a collection.
+
+URL examples: "skip=1"
+
+OpenAPI examples: "1"
+
+
+|===
+
+== Response
+
+```
+Status: 200, OK
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|integer
+|False
+a|Total number of resources in the collection that match the query.
+
+
+|items
+|array[link:#systemnode_1_0_get_response_body[systemnode_1.0_get_response_body]]
+|True
+a|Nodes in the collection.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "count": 2,
+  "items": [
+    {
+      "failedDiskCount": 0,
+      "ha": {
+        "state": "NORMAL"
+      },
+      "id": "b9d7e3f2-4c8a-4e1b-9f6d-2a5c8e4b7f9d",
+      "metadata": {
+        "modificationTimestamp": "2026-01-16T15:22:14.789456Z"
+      },
+      "metrics": {
+        "cpuUtilization": 45.2,
+        "iops": {
+          "total": 8750.3
+        },
+        "latency": {
+          "average": 89.34
+        },
+        "throughput": {
+          "total": 2847592.7
+        }
+      },
+      "model": "AFF-A250",
+      "name": "node-01",
+      "nodeVersion": "9.13.0",
+      "organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
+      "portsDownCount": 0,
+      "sensorAlarmCount": 0,
+      "serialNumber": "4048820-60-9",
+      "space": {
+        "capacityAvailable": 824633720832,
+        "capacityTotal": 1374389534720,
+        "capacityUsed": 549755813888
+      },
+      "state": "UP",
+      "system": {
+        "id": "c08d213b-3c38-4c07-bde0-852ef821b815",
+        "name": "system-01",
+        "type": "ONTAP"
+      },
+      "type": "application/vnd.netapp.bxp.systemnode",
+      "version": "1.0",
+      "workingEnvironmentId": "OnPremWorkingEnvironment-KxESQhek"
+    },
+    {
+      "id": "60a9ffe4-7b9f-4ae9-9b4b-144014df9beb",
+      "metadata": {
+        "modificationTimestamp": "2026-07-09T18:42:11.305662Z"
+      },
+      "metrics": {
+        "cpuUtilization": 16.9,
+        "latency": {
+          "average": 89.34
+        },
+        "throughput": {
+          "total": 1956040068
+        }
+      },
+      "name": "node-01",
+      "nodeType": "STORAGE_NODE",
+      "nodeVersion": "12.0.0-20250821.2204.150f19d",
+      "organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
+      "site": {
+        "name": "Site1"
+      },
+      "space": {
+        "capacityAvailable": 29017581326996,
+        "capacityTotal": 30973621395456
+      },
+      "state": "CONNECTED",
+      "system": {
+        "id": "a7f9c2d1-4b6e-4c89-9d3f-1a8e7c5b9f2e",
+        "name": "system-02",
+        "type": "STORAGEGRID"
+      },
+      "type": "application/vnd.netapp.bxp.systemnode",
+      "version": "1.0",
+      "workingEnvironmentId": "499bd109-456c-4461-8a67-8fdc021f43c0"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#ha]
+[.api-collapsible-fifth-title]
+ha
+
+High-availability state for the node.
+Populated for ONTAP nodes only. Omitted for StorageGRID nodes.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|state
+|string
+|False
+a|HA state of the node.
+Defined values are:
+
+* "NOT_APPLICABLE" - HA is not applicable for this node.
+* "NORMAL" - Takeover is possible and there is no partial giveback.
+* "IN_GIVEBACK" - Giveback operation is in progress.
+* "WAITING_FOR_GIVEBACK" - The node is waiting for giveback from its partner.
+* "GIVEBACK_FAILED" - Giveback operation has failed.
+* "IN_TAKEOVER" - The node has taken over or is in the process of taking over its partner.
+* "TAKEN_OVER" - The node has been taken over by its partner.
+* "TAKEOVER_FAILED" - Takeover operation has failed.
+* "DEGRADED" - HA is enabled, but takeover is not possible.
+
+
+|===
+
+
+[#common_1_0_inventory_metadata]
+[.api-collapsible-fifth-title]
+common_1.0_inventory_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|===
+
+
+[#iops]
+[.api-collapsible-fifth-title]
+iops
+
+IOPS metrics for the node.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total
+|number
+|False
+a|The rate of I/O operations observed at the storage object.
+
+
+|===
+
+
+[#latency]
+[.api-collapsible-fifth-title]
+latency
+
+Latency metrics for the node.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|average
+|number
+|False
+a|The average round trip latency observed at the storage object, in microseconds.
+
+
+|===
+
+
+[#throughput]
+[.api-collapsible-fifth-title]
+throughput
+
+Throughput metrics for the node.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|total
+|number
+|False
+a|The rate of throughput observed at the storage object, in bytes per second.
+
+
+|===
+
+
+[#systemnode_1_0_metrics]
+[.api-collapsible-fifth-title]
+systemnode_1.0_metrics
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|cpuUtilization
+|number
+|False
+a|Average processor utilization.
+
+
+|iops
+|link:#iops[iops]
+|False
+a|IOPS metrics for the node.
+
+
+|latency
+|link:#latency[latency]
+|False
+a|Latency metrics for the node.
+
+
+|throughput
+|link:#throughput[throughput]
+|False
+a|Throughput metrics for the node.
+
+
+|===
+
+
+[#site]
+[.api-collapsible-fifth-title]
+site
+
+Site information for the node.
+Populated for StorageGRID nodes only. Omitted for ONTAP nodes.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Site name.
+
+
+|===
+
+
+[#systemnode_1_0_space]
+[.api-collapsible-fifth-title]
+systemnode_1.0_space
+
+Capacity information for the node.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|capacityAvailable
+|integer
+|False
+a|Total capacity available, in bytes.
+
+
+|capacityTotal
+|integer
+|False
+a|Total capacity, in bytes.
+
+
+|capacityUsed
+|integer
+|False
+a|Total capacity used, in bytes.
+
+
+|===
+
+
+[#system_1_0_reference]
+[.api-collapsible-fifth-title]
+system_1.0_reference
+
+Reference to a system.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Identifier of the system.
+
+
+|name
+|string
+|False
+a|System name.
+
+
+|type
+|string
+|False
+a|The type of the system. Defined values are:
+
+* "ONTAP" - An on-premises ONTAP system.
+* "STORAGEGRID" - A StorageGRID system.
+* "ESERIES" - An E-Series system.
+* enum: ["ONTAP", "STORAGEGRID", "ESERIES"]
+* example: ONTAP
+
+
+|===
+
+
+[#systemnode_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+systemnode_1.0_get_response_body
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|failedDiskCount
+|integer
+|False
+a|Number of broken disks owned by this node.
+Populated for ONTAP nodes only. Omitted for StorageGRID nodes.
+
+* example: 0
+
+
+|ha
+|link:#ha[ha]
+|False
+a|High-availability state for the node.
+Populated for ONTAP nodes only. Omitted for StorageGRID nodes.
+
+
+|id
+|string
+|False
+a|Identifier of the node.
+
+
+|metadata
+|link:#common_1_0_inventory_metadata[common_1.0_inventory_metadata]
+|False
+a|Metadata associated with the resource.
+
+
+|metrics
+|link:#systemnode_1_0_metrics[systemnode_1.0_metrics]
+|False
+a|
+
+|model
+|string
+|False
+a|The model of the node.
+Populated for ONTAP nodes. Omitted for StorageGRID nodes.
+
+* example: AFF-A250
+
+
+|name
+|string
+|False
+a|Node name.
+
+
+|nodeType
+|string
+|False
+a|Type of StorageGRID node.
+Populated for StorageGRID nodes only. Omitted for ONTAP nodes.
+Defined values are:
+
+* "ADMIN_NODE" - Provides management services such as system configuration, monitoring, and logging.
+* "STORAGE_NODE" - Stores object data and metadata.
+* "API_GATEWAY_NODE" - Provides a load-balancing interface that client applications can use to connect to StorageGRID.
+* enum: ["ADMIN_NODE", "STORAGE_NODE", "API_GATEWAY_NODE"]
+* example: STORAGE_NODE
+
+
+|nodeVersion
+|string
+|False
+a|Software version of the node.
+For ONTAP, this is the ONTAP version (for example, "9.13.0"). For StorageGRID, this is the StorageGRID software version.
+
+* example: 9.13.0
+
+
+|organizationId
+|string
+|False
+a|Identifier for an organization.
+
+
+|portsDownCount
+|integer
+|False
+a|Number of network ports on this node with a down link state.
+Populated for ONTAP nodes only. Omitted for StorageGRID nodes.
+
+* example: 0
+
+
+|sensorAlarmCount
+|integer
+|False
+a|Number of hardware sensors on this node not in a normal state.
+Populated for ONTAP nodes only. Omitted for StorageGRID nodes.
+
+* example: 0
+
+
+|serialNumber
+|string
+|False
+a|Serial number of the node.
+Populated for ONTAP nodes. Omitted for StorageGRID nodes.
+
+* example: 4048820-60-9
+
+
+|site
+|link:#site[site]
+|False
+a|Site information for the node.
+Populated for StorageGRID nodes only. Omitted for ONTAP nodes.
+
+
+|space
+|link:#systemnode_1_0_space[systemnode_1.0_space]
+|False
+a|Capacity information for the node.
+
+
+|state
+|string
+|False
+a|The operational state of the node.
+Defined values are:
+
+* "UP" - The ONTAP node is up and operational.
+* "BOOTING" - The ONTAP node is booting up.
+* "DOWN" - The ONTAP node has stopped or is dumping core.
+* "TAKEN_OVER" - The ONTAP node has been taken over by its HA partner and is not yet waiting for giveback.
+* "WAITING_FOR_GIVEBACK" - The ONTAP node has been taken over by its HA partner and is waiting for the HA partner to giveback disks.
+* "DEGRADED" - The ONTAP node has one or more critical services offline.
+* "UNKNOWN" - The node state cannot be determined. For an ONTAP node, the node or its HA partner cannot be contacted. For a StorageGRID node, the node cannot be contacted.
+* "CONNECTED" - The StorageGRID node is connected to the grid.
+* "ADMINISTRATIVELY_DOWN" - The StorageGRID node is administratively down.
+* enum: ["UP", "BOOTING", "DOWN", "TAKEN_OVER", "WAITING_FOR_GIVEBACK", "DEGRADED", "UNKNOWN", "CONNECTED", "ADMINISTRATIVELY_DOWN"]
+* example: UP
+
+
+|system
+|link:#system_1_0_reference[system_1.0_reference]
+|False
+a|Reference to a system.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+*** "application/vnd.netapp.bxp.systemnode"
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|workingEnvironmentId
+|string
+|False
+a|Identifier for the asset's system.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -205,7 +205,27 @@ a|Volume resources in the collection.
         "type": "VOLUME"
       },
       "id": "92c08026-35d2-45fe-8c1b-67b08d0c0322",
+      "isProtected": true,
       "isThinProvisioned": true,
+      "labels": [
+        {
+          "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+          "isInherited": false,
+          "isOverride": false,
+          "key": "Site",
+          "keyLower": "site",
+          "metadata": {
+            "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+            "creationTimestamp": "2022-10-06T20:58:16.305662Z",
+            "modificationTimestamp": "2022-10-06T20:58:16.305662Z",
+            "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+          },
+          "provenance": "RULE",
+          "ruleId": "3f1a9c20-8e47-4b6d-a2c1-5e90d4b8f123",
+          "value": "RTP",
+          "valueLower": "rtp"
+        }
+      ],
       "metadata": {
         "modificationTimestamp": "2022-10-06T20:58:16.305662Z"
       },
@@ -225,7 +245,8 @@ a|Volume resources in the collection.
         "exportPolicy": {
           "name": "default"
         },
-        "path": "/volumes/volume-01"
+        "path": "/volumes/volume-01",
+        "pathActive": true
       },
       "nodes": [
         {
@@ -244,6 +265,7 @@ a|Volume resources in the collection.
       "snapmirror": {
         "isProtected": true
       },
+      "snapshotPolicy": "default",
       "space": {
         "afsTotal": 1099511627776,
         "available": 549755813888,
@@ -271,6 +293,7 @@ a|Volume resources in the collection.
       },
       "state": "ONLINE",
       "storageClassId": "5f4dcc3b-5aa7-4e2d-9c3a-8a9f1f0e6b7c",
+      "style": "FLEXVOL",
       "svm": {
         "id": "d1ddc65d-f7a2-4ca7-9847-5afd069a3dbe",
         "name": "svm-01"
@@ -320,8 +343,29 @@ a|Volume resources in the collection.
         "type": "NONE"
       },
       "id": "a7f19b3e-42c6-4d1a-9f7e-8b2d3c4e5f6a",
+      "isProtected": false,
       "isRoot": false,
       "isThinProvisioned": false,
+      "labels": [
+        {
+          "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+          "inheritedFromField": "svm.name",
+          "isInherited": true,
+          "isOverride": false,
+          "key": "Site",
+          "keyLower": "site",
+          "metadata": {
+            "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+            "creationTimestamp": "2022-10-06T21:15:42.108234Z",
+            "modificationTimestamp": "2022-10-06T21:15:42.108234Z",
+            "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+          },
+          "provenance": "RULE",
+          "ruleId": "3f1a9c20-8e47-4b6d-a2c1-5e90d4b8f123",
+          "value": "RTP",
+          "valueLower": "rtp"
+        }
+      ],
       "metadata": {
         "modificationTimestamp": "2022-10-06T21:15:42.108234Z"
       },
@@ -341,7 +385,8 @@ a|Volume resources in the collection.
         "exportPolicy": {
           "name": "restricted"
         },
-        "path": "/volumes/volume-02"
+        "path": "/volumes/volume-02",
+        "pathActive": true
       },
       "nodes": [
         {
@@ -364,6 +409,7 @@ a|Volume resources in the collection.
       "snapmirror": {
         "isProtected": false
       },
+      "snapshotPolicy": "none",
       "space": {
         "afsTotal": 2199023255552,
         "available": 1649267441664,
@@ -391,6 +437,7 @@ a|Volume resources in the collection.
       },
       "state": "ONLINE",
       "storageClassId": "5f4dcc3b-5aa7-4e2d-9c3a-8a9f1f0e6b7c",
+      "style": "FLEXGROUP",
       "svm": {
         "id": "f9c0d1e2-3a4b-5c6d-7e8f-9a0b1c2d3e4f",
         "name": "svm-02"
@@ -861,6 +908,153 @@ Defined values are:
 |===
 
 
+[#label_1_0_metadata]
+[.api-collapsible-fifth-title]
+label_1.0_metadata
+
+Metadata associated with a label.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#label_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+label_1.0_get_response_body
+
+A key-value pair on an inventory object, with assignment provenance and inheritance metadata.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier of this label instance.
+
+
+|inheritedFromField
+|string
+|False
+a|Dotted field name of the parent object this label was inherited from, such as
+svm.name, cluster.name, or volume.name. Present when isInherited is true.
+
+
+|isInherited
+|boolean
+|False
+a|True when this label arrived via parent-to-child cascade.
+
+
+|isOverride
+|boolean
+|False
+a|True when this object's value for the key wins over an inherited parent value.
+
+
+|key
+|string
+|False
+a|Catalog key of the label.
+
+
+|keyLower
+|string
+|False
+a|The lowercase value of the `key` field. Useful for case-insensitive filtering.
+
+
+|metadata
+|link:#label_1_0_metadata[label_1.0_metadata]
+|False
+a|Metadata associated with a label.
+
+
+|provenance
+|string
+|False
+a|Specifies how this label is assigned.
+Defined values are:
+
+* "MANUAL" - Assigned by a user on this object.
+* "RULE" - Applied by a labeling rule (including when inherited onto a child).
+
+
+|ruleId
+|string
+|False
+a|Identifier of the labeling rule that applied this label. Present when provenance is RULE.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.label"
+
+
+|value
+|string
+|False
+a|Value of the label.
+
+
+|valueLower
+|string
+|False
+a|The lowercase value of the `value` field. Useful for case-insensitive filtering.
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
 [#common_1_0_inventory_metadata]
 [.api-collapsible-fifth-title]
 common_1.0_inventory_metadata
@@ -1034,6 +1228,13 @@ a|NFS export policy applied to the volume.
 a|The fully-qualified path in the owning SVM's namespace at which the volume is mounted.
 
 
+|pathActive
+|boolean
+|False
+a|Indicates whether the junction path is active in the owning SVM namespace.
+A volume with a junction path that is not active is considered unmounted.
+
+
 |===
 
 
@@ -1137,10 +1338,54 @@ SnapMirror protection information for the volume.
 |Required
 |Description
 
+|destinationVolume
+|string
+|False
+a|Destination of the worst-case SnapMirror relationship in svm:volume format.
+
+
 |isProtected
 |boolean
 |False
 a|Indicates whether a volume is a SnapMirror source volume, using SnapMirror to protect its data.
+
+
+|lagTime
+|integer
+|False
+a|Worst-case SnapMirror lag time, in seconds, for asynchronous relationships.
+
+
+|rpoCompliant
+|boolean
+|False
+a|Indicates whether the worst-case relationship is considered RPO compliant.
+
+
+|state
+|string
+|False
+a|Worst-case SnapMirror relationship state for the volume.
+Defined values are:
+
+* "HEALTHY" - All relationships are healthy.
+* "LAGGING" - At least one relationship is lagging.
+* "BROKEN" - At least one relationship is broken.
+
+
+|type
+|string
+|False
+a|Worst-case SnapMirror relationship type for the volume.
+Defined values are:
+
+* "ASYNC_MIRROR"
+* "ASYNC_VAULT"
+* "MIRROR_VAULT"
+* "SYNC"
+* "STRICT_SYNC"
+* "SVM_DR"
+* "NONE"
 
 
 |===
@@ -1475,6 +1720,12 @@ a|Space guarantee settings of the volume.
 a|Identifier of the volume.
 
 
+|isProtected
+|boolean
+|False
+a|Indicates whether the volume is protected by SnapMirror or a snapshot schedule.
+
+
 |isRoot
 |boolean
 |False
@@ -1485,6 +1736,12 @@ a|Indicates whether the volume is a root volume.
 |boolean
 |False
 a|Indicates whether the volume is thin provisioned.
+
+
+|labels
+|array[link:#label_1_0_get_response_body[label_1.0_get_response_body]]
+|False
+a|List of labels on an inventory object.
 
 
 |metadata
@@ -1540,6 +1797,14 @@ a|SnapLock configuration of the volume.
 a|SnapMirror protection information for the volume.
 
 
+|snapshotPolicy
+|string
+|False
+a|The ONTAP snapshot policy name assigned to the volume (e.g. "default", "none").
+
+* example: default
+
+
 |space
 |link:#volume_1_0_space[volume_1.0_space]
 |False
@@ -1549,6 +1814,9 @@ a|
 |string
 |False
 a|The state of the volume.
+For FlexGroup volumes (style=FLEXGROUP), this reflects a rollup of constituent
+volume states. A value of MIXED indicates one or more constituents are offline,
+restricted, or in error while others remain online.
 Defined values are:
 
 * "ERROR"
@@ -1562,6 +1830,18 @@ Defined values are:
 |string
 |False
 a|The identifier for the storage class associated with the volume.
+
+
+|style
+|string
+|False
+a|Volume layout style from ONTAP.
+Defined values are:
+
+* "FLEXVOL" - Traditional FlexVol volume.
+* "FLEXGROUP" - FlexGroup volume spanning multiple constituent volumes.
+* enum: ["FLEXVOL", "FLEXGROUP"]
+* example: FLEXVOL
 
 
 |svm

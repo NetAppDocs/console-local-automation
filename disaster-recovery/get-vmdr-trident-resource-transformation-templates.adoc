@@ -1,0 +1,357 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-resource-transformation-templates.html'
+keywords: 'resource transformation,disaster recovery,replication plans,trident templates,account scoped'
+summary: 'List Trident resource transformation templates in NetApp Console local deployment'
+---
+
+= List Trident resource transformation templates in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves reusable account-scoped resource transformation templates for Trident replication plans in a NetApp Console local deployment. Use this to review available templates for disaster recovery strategies.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/resource-transformation-templates`#
+
+== Usage notes
+
+Lists reusable account-scoped resource transformation templates for Trident replication plans. Required roles: Disaster Recovery Admin, Disaster Recovery Application Admin, Disaster Recovery Failover Admin, or Disaster Recovery Viewer.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|name
+|string
+|query
+|False
+a|Optional template name filter.
+
+|===
+
+== Response
+
+```
+Status: 200, Paginated trident resource transformation templates.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#PaginatedLinks[PaginatedLinks]
+|False
+a|PaginatedLinks represents the Links for a paginated response.
+
+
+|total_records
+|integer
+|False
+a|Total number of records that match the request.
+
+
+|num_records
+|integer
+|False
+a|Number of records returned in this response.
+
+
+|records
+|array[link:#TridentResourceTransformationTemplate[TridentResourceTransformationTemplate]]
+|False
+a|List of resource transformation templates.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "_links": {
+    "next": {
+      "href": "/api/resourcelink"
+    }
+  },
+  "records": [
+    {
+      "id": "string",
+      "name": "string",
+      "description": "string",
+      "operations": [
+        {
+          "id": "string",
+          "op": "string",
+          "path": "string",
+          "from": "string",
+          "variable_name": "string"
+        }
+      ]
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#PaginatedLinks]
+[.api-collapsible-fifth-title]
+PaginatedLinks
+
+PaginatedLinks represents the Links for a paginated response.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#TridentResourceTransformationOperation]
+[.api-collapsible-fifth-title]
+TridentResourceTransformationOperation
+
+RFC 6902 JSON Patch operation applied to the selected resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Service-assigned operation identifier used by replication-plan `operation_values` entries.
+
+
+|op
+|string
+|True
+a|
+
+|path
+|string
+|True
+a|Target JSON Pointer path.
+
+
+|from
+|string
+|False
+a|Source JSON Pointer path. Required for copy and move operations; omitted for add, remove, replace, and test.
+
+
+|variable_name
+|string
+|False
+a|Variable name used to resolve the operation value during replication-plan execution. Required for add, replace, and test; omitted for copy, move, and remove.
+
+
+|default_value
+|
+|False
+a|Optional arbitrary JSON default used by add, replace, and test operations when no `operation_values` override is supplied.
+
+
+|===
+
+
+[#TridentResourceTransformationTemplate]
+[.api-collapsible-fifth-title]
+TridentResourceTransformationTemplate
+
+Reusable account-scoped resource transformation template for Trident replication plans.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|Template identifier.
+
+
+|name
+|string
+|True
+a|Human-readable template name.
+
+
+|description
+|string
+|False
+a|Optional template description.
+
+
+|is_system_created
+|boolean
+|False
+a|True when the template was seeded and is managed by the system.
+
+
+|operations
+|array[link:#TridentResourceTransformationOperation[TridentResourceTransformationOperation]]
+|True
+a|Ordered JSON Patch operations applied to the resource during replication-plan execution.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

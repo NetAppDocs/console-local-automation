@@ -1,0 +1,216 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-schedules.html'
+keywords: 'schedules retrieval,working environment,system schedules,netapp console,cloud manager'
+summary: 'Retrieve a list of schedules in a system in NetApp Console local deployment'
+---
+
+= Retrieve a list of schedules in a system in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of schedules in a system. Use this to view the available schedules configured for backup and recovery tasks.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/schedules`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves a list of schedules present in a system.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|schedules
+|array[link:#schedules[schedules]]
+|False
+a|Schedules of the system
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "schedules": [
+    {
+      "uuid": "string",
+      "name": "string",
+      "cron": {
+        "minutes": [
+          "integer"
+        ],
+        "hours": [
+          "integer"
+        ],
+        "weekdays": [
+          "integer"
+        ],
+        "days": [
+          "integer"
+        ],
+        "months": [
+          "integer"
+        ]
+      },
+      "interval": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#cron]
+[.api-collapsible-fifth-title]
+cron
+
+Cron schedule
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|minutes
+|array[integer]
+|False
+a|Minutes when the schedule runs
+
+
+|hours
+|array[integer]
+|False
+a|Hours when the schedule runs
+
+
+|weekdays
+|array[integer]
+|False
+a|Days of the week when the schedule runs
+
+
+|days
+|array[integer]
+|False
+a|Days of the month when the schedule runs
+
+
+|months
+|array[integer]
+|False
+a|Months when the schedule runs
+
+
+|===
+
+
+[#schedules]
+[.api-collapsible-fifth-title]
+schedules
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|UUID of the schedule
+
+
+|name
+|string
+|False
+a|Name of the schedule
+
+
+|cron
+|link:#cron[cron]
+|False
+a|Cron schedule
+
+
+|interval
+|string
+|False
+a|Interval of the schedule
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -64,7 +64,7 @@ OpenAPI examples: "field eq 'value'"
 
 
 |skip
-|string
+|integer
 |query
 |False
 a|Specifies the number of resources to skip when listing a collection.
@@ -80,13 +80,13 @@ OpenAPI examples: "1"
 |False
 a|Specifies which fields should be returned when listing a collection.
 
-URL examples: "include=id", "include=id,name"
+URL examples: "include=alertId,name,severity,raisedOn"
 
-OpenAPI examples: "id"
+OpenAPI examples: "alertId,name,severity,raisedOn"
 
 
 |limit
-|string
+|integer
 |query
 |False
 a|Specifies the maximum number of resources to return when listing a collection.
@@ -108,7 +108,7 @@ OpenAPI examples: "name desc"
 
 
 |count
-|string
+|boolean
 |query
 |False
 a|Indicates if the total number of resources should be returned in the response object.
@@ -281,7 +281,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -346,7 +346,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -411,7 +411,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -476,7 +476,7 @@ a|Internal UUID representing the request or trace ID related.
 
 |detail
 |string
-|False
+|True
 a|Details about the problem.
 
 
@@ -1068,7 +1068,7 @@ and an optional URL to navigate to the remedial workflow.
 |resourceId
 |string
 |False
-a|Identifier of the working environment/resource associated with this alert.
+a|Identifier of the system or resource associated with this alert.
 
 
 |severity

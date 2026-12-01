@@ -1,0 +1,307 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-working-environment-volume.html'
+keywords: 'volume details,storage vm,snapmirror label,volume type,capacity used'
+summary: 'Retrieve volumes in NetApp Console local deployment'
+---
+
+= Retrieve volumes in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a list of volumes and their details from a specific system. Use this to access information such as the volume name, status, and capacity metrics in your NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/volume`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+This API endpoint retrieves the name, file-system-id, status, storage VM, type, style, capacity allocated, capacity used, and SnapMirror label information.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|completeResponse
+|boolean
+|query
+|False
+a|Returns only a partial response
+
+
+|name
+|string
+|query
+|False
+a|Name of the volume. example - volumeName*, *volumeName
+
+
+|language
+|string
+|query
+|False
+a|Language of the volume. example - C,C.UTF-8 etc
+
+
+|type
+|string
+|query
+|False
+a|Type of the volume. example - rw/RW (Read-Write) dp/DP (Data Protection) etc
+
+
+|style
+|string
+|query
+|False
+a|Style of the volume. example - flexvol\|flexgroup\|flexgroup-constituent
+
+
+|snaplockType
+|string
+|query
+|False
+a|snaplockType of the volume. example - compliance, enterprise and non-snaplock
+
+
+|max-records
+|number
+|query
+|False
+a|Maximum records to return
+
+
+|cursor
+|string
+|query
+|False
+a|The next volume UUID to use to retrieve results
+
+
+|catalog-volume
+|boolean
+|query
+|False
+a|Returns only volumes large enough to hold the index catalog
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|volume
+|array[link:#volume[volume]]
+|False
+a|Volumes
+
+
+|num-records
+|number
+|False
+a|Number of records returned
+
+
+|cursor
+|string
+|False
+a|Value to pass as the cursor to get the next set of results
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "volume": [
+    {
+      "name": "string",
+      "file-system-id": "string",
+      "status": "string",
+      "svm": "string",
+      "type": "string",
+      "style": "string",
+      "snapmirror-label": [
+        "string"
+      ],
+      "snaplock-type": "string",
+      "language": "string"
+    }
+  ],
+  "cursor": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#capacity]
+[.api-collapsible-fifth-title]
+capacity
+
+Capacity of the volume
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|allocated
+|number
+|False
+a|Allocated size of the volume
+
+
+|used
+|number
+|False
+a|Used size of the volume
+
+
+|logicalUsedByAfs
+|number
+|False
+a|Logical space used by the active file system of the volume
+
+
+|===
+
+
+[#volume]
+[.api-collapsible-fifth-title]
+volume
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the volume
+
+
+|file-system-id
+|string
+|False
+a|File system ID (UUID) of the volume
+
+
+|status
+|string
+|False
+a|Status of the volume
+
+
+|svm
+|string
+|False
+a|Storage VM of the volume
+
+
+|type
+|string
+|False
+a|Type of the volume
+
+
+|style
+|string
+|False
+a|Style of the volume, such as flexvol or flexgroup
+
+
+|capacity
+|link:#capacity[capacity]
+|False
+a|Capacity of the volume
+
+
+|snapmirror-label
+|array[string]
+|False
+a|SnapMirror labels of the snapshot policy of the volume
+
+
+|snaplock-type
+|string
+|False
+a|SnapLock type of the volume
+
+
+|language
+|string
+|False
+a|Language of the volume
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

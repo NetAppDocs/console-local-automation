@@ -1,0 +1,120 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/delete-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot.html'
+keywords: 'netapp backup,delete snapshots,volume snapshot removal,cloudmanager cbs,working environment'
+summary: 'Delete all snapshots (volume) in NetApp Console local deployment'
+---
+
+= Delete all snapshots (volume) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes all snapshots for a specified volume in a NetApp Console local deployment. Use this when you need to remove all backup snapshots for a particular volume within your system.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Deletes all the snapshots for a specified volume backed up by using the NetApp Backup and Recovery service for a system.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|force
+|boolean
+|query
+|False
+a|If set to true, all the metadata for the snapshots will be cleaned from the database. Check if the snapshots are in the object store and then clean them.
+
+
+|remove-object-store-config
+|boolean
+|query
+|False
+a|If set to true, the object store configuration that is not being used by any volume will be cleaned up from the system.
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|volumeId
+|string
+|path
+|True
+a|File system or volume ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

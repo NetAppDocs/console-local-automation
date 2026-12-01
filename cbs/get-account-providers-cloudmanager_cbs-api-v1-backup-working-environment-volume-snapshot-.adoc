@@ -1,0 +1,194 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume-snapshot-.html'
+keywords: 'snapshot information,volume snapshot,backup recovery,netapp console,snapshot details'
+summary: 'Retrieve specific snapshot information for a volume in NetApp Console local deployment'
+---
+
+= Retrieve specific snapshot information for a volume in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves information of a specific snapshot for a volume backed up using the Backup and Recovery service. Use this to access details such as snapshot name, creation time, size, and additional status information related to object-lock and ransomware scan results.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot/{snapshotId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves information of a particular snapshot for a specified volume backed up by using the NetApp Backup and Recovery service for a system. This API endpoint retrieves the details of the volume snapshots from the NetApp Console. It retrieves the snapshot name, snapshot creation time, and size. It also retrieves the object-lock, ransomware-scan-status-failure, and ransomware-scan-status.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|volumeId
+|string
+|path
+|True
+a|File system or volume ID
+
+
+|snapshotId
+|string
+|path
+|True
+a|Snapshot ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the snapshot
+
+
+|name
+|string
+|False
+a|Name of the snapshot
+
+
+|creation-time
+|number
+|False
+a|Creation time of the snapshot
+
+
+|size
+|number
+|False
+a|Size of the snapshot
+
+
+|last-ransomware-scan
+|number
+|False
+a|Time of the last ransomware scan of the snapshot
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the snapshot
+
+
+|ransomware-scan-status-failure
+|string
+|False
+a|Reason the last ransomware scan of the snapshot failed
+
+
+|ransomware-scan-status
+|string
+|False
+a|Result of the last ransomware scan of the snapshot
+
+
+|volume-id
+|string
+|False
+a|ID of the volume
+
+
+|volume-name
+|string
+|False
+a|Name of the volume
+
+
+|working-environment-id
+|string
+|False
+a|ID of the system
+
+
+|working-environment-name
+|string
+|False
+a|Name of the system
+
+
+|svm
+|string
+|False
+a|Storage VM of the volume
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "name": "string",
+  "object-lock": "string",
+  "ransomware-scan-status-failure": "string",
+  "ransomware-scan-status": "string",
+  "volume-id": "string",
+  "volume-name": "string",
+  "working-environment-id": "string",
+  "working-environment-name": "string",
+  "svm": "string"
+}
+====
+

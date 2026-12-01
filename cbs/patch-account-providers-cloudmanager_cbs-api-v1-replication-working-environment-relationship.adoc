@@ -1,0 +1,202 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/patch-account-providers-cloudmanager_cbs-api-v1-replication-working-environment-relationship.html'
+keywords: 'snapmirror relationship,replication action,volume replication,relationship update,snapmirror resync'
+summary: 'Perform an action on a volume with SnapMirror replication in NetApp Console local deployment'
+---
+
+= Perform an action on a volume with SnapMirror replication in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Performs an action on a volume with SnapMirror replication, such as updating, deleting, pausing, or resuming the SnapMirror relationship. Use this endpoint to manage SnapMirror functionality on replicated volumes effectively.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-patch]#PATCH# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/replication/working-environment/{workingEnvironmentId}/relationship`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Performs an action on a volume that has SnapMirror replication enabled. Using this API, you will be able to perform a SnapMirror relationship update, delete, pause, resync, reverse-resync, abort, and resume functionality on a replicated volume.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|update-backup-inventory
+|boolean
+|query
+|False
+a|Updates snapshot information in the database after a transfer to the object store. Default value is false.
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|relationships
+|array[link:#relationships[relationships]]
+|False
+a|SnapMirror relationships to act on
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "relationships": [
+    {
+      "working-environment-id": "string",
+      "relationship-id": "string",
+      "mode": "string",
+      "source-volume-id": "string",
+      "source-snapshot": "string"
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#relationships]
+[.api-collapsible-fifth-title]
+relationships
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|True
+a|System ID (replication ONTAP cluster) where the relationship resides
+
+
+|relationship-id
+|string
+|True
+a|ID of the SnapMirror relationship
+
+
+|mode
+|string
+|True
+a|Action to perform on replicated volume
+
+
+|create-snapshot
+|boolean
+|False
+a|Boolean variable that specifies whether to create a snapshot on the source volume.
+
+
+|source-volume-id
+|string
+|False
+a|ID of the source volume
+
+
+|source-snapshot
+|string
+|False
+a|Snapshot name to be transferred when mode is UPDATE. This parameter is optional and is exclusive to create-snapshot being true.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

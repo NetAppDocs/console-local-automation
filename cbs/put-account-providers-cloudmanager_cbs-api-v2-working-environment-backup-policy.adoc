@@ -1,0 +1,189 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/put-account-providers-cloudmanager_cbs-api-v2-working-environment-backup-policy.html'
+keywords: 'backup policy,working environment,storagegrid,policy update,retention rule,transfer schedule'
+summary: 'Update a backup policy (v2) in NetApp Console local deployment'
+---
+
+= Update a backup policy (v2) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Updates a backup policy in the system. Use this to modify rule, label, retention, and StorageGRID details for your backup configurations.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v2/working-environment/{workingEnvironmentId}/backup-policy`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+This V2 version of the API endpoint facilitates modification of the rule, label, retention, and StorageGRID details.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|policyName
+|string
+|True
+a|Backup policy name
+
+
+|rule
+|array[link:#rule[rule]]
+|True
+a|Rules of the backup policy
+
+
+|transfer-schedule
+|string
+|False
+a|ONTAP schedule for the transfers to the object store. To disable the schedule, pass none (case sensitive). The hourly schedule is used by default
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "policyName": "string",
+  "rule": [
+    {
+      "label": "string",
+      "retention": "string",
+      "period": "string"
+    }
+  ],
+  "transfer-schedule": "string"
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the backup policy
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "name": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|period
+|string
+|False
+a|Period of the rule
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

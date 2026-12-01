@@ -1,0 +1,671 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'federation/post-organizations-federations-groups.html'
+keywords: 'update federation,federation id,organization federation,modify federation,organization id'
+summary: 'Create a federated Active Directory group in NetApp Console local deployment'
+---
+
+= Create a federated Active Directory group in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Updates the specified federation in a NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/organizations/{organization_id}/federations/{federation_id}/groups`#
+
+== Usage notes
+
+Creates a federated Active Directory group for the specified Lightweight Directory Access Protocol (LDAP) federation. The group name must exactly match the Active Directory group's common name. The LDAP group search bases are taken from the federation's `ldapOptions.groupsDn` setting and are not specified in this request.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Identifier for an organization.
+
+
+|federation_id
+|string
+|path
+|True
+a|ID of the federation.
+
+* example: 645eae30-ea32-4542-af58-1d9012fed81a
+
+
+|===
+
+== Request Body
+
+Creates a federated Active Directory group for this federation.
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|description
+|string
+|False
+a|Description of the federated Active Directory group.
+This string is internally validated to prevent XSS, Unicode,
+directory traversal, and SQL-injection attacks.
+
+
+|groupName
+|string
+|True
+a|Exact Active Directory group common name. The value is used as provided;
+it is not lowercased or otherwise normalized.
+
+
+|type
+|string
+|True
+a|Media type of the resource.
+
+
+|version
+|string
+|True
+a|Version of the resource.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "description": "Federated Active Directory group for storage administrators",
+  "groupName": "StorageAdmins",
+  "type": "application/vnd.netapp.bxp.federationgroup",
+  "version": "1.0"
+}
+====
+
+== Response
+
+```
+Status: 201, Returns the newly created federation group in the JSON response body.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|description
+|string
+|False
+a|JSON string containing the description of the user group. Values must meet criteria: * Minimum length: 1 * Maximum length: 254
+
+
+|id
+|string
+|True
+a|Globally unique identifier of the resource conforming to the UUIDv4 schema.
+
+
+|isSystem
+|boolean
+|False
+a|Indicates whether the group is system generated.
+
+
+|metadata
+|link:#type_bxp_metadata[type_bxp_metadata]
+|True
+a|Metadata associated with the resource.
+
+
+|name
+|string
+|True
+a|JSON string containing a name for the user group. Values must meet criteria: * Minimum length: 1 * Maximum length: 300
+
+
+|organizationId
+|string
+|True
+a|JSON string containing the ID of the organization.
+
+
+|tags
+|array[link:#tags[tags]]
+|False
+a|JSON array of tags (name/value pairs) representing metadata for the user group.
+
+
+|type
+|string
+|True
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.federationgroup"
+
+
+|usergroupType
+|string
+|False
+a|Specifies type of userGroup.
+Defined values are:
+
+* SYSTEM
+* FEDERATED
+* USERGROUP
+Defaults to SYSTEM
+
+
+|version
+|string
+|True
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "description": "Federated Active Directory group for storage administrators.",
+  "id": "666a3f38-d4fa-5b62-a391-a69029758d32",
+  "metadata": {
+    "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+    "creationTimestamp": "2022-10-06T20:58:16.305662Z",
+    "modificationTimestamp": "2022-10-06T20:58:16.305662Z",
+    "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+  },
+  "name": "StorageAdmins",
+  "ownerOrganizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
+  "tags": [
+    {
+      "internal:bxp:connectionName": "NCL AD"
+    },
+    {
+      "internal:bxp:ownerOrganizationId": "9b0ee210-70a0-4158-b025-0decde66e4de"
+    },
+    {
+      "internal:bxp:organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de"
+    },
+    {
+      "internal:bxp:usergroupId": "666a3f38-d4fa-5b62-a391-a69029758d32"
+    }
+  ],
+  "type": "application/vnd.netapp.bxp.federationgroup",
+  "usergroupType": "FEDERATED",
+  "version": "1.0"
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Error
+
+```
+Status: 404, Not found
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The collection specified in the request URI wasn't found.",
+  "status": "404",
+  "title": "Collection not found",
+  "type": "https://bluexp.netapp.io/problems/2"
+}
+====
+
+== Error
+
+```
+Status: 409, Conflict
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|True
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request body JSON contains a field that conflicts with an idempotent value.",
+  "status": "409",
+  "title": "JSON resource conflict",
+  "type": "https://bluexp.netapp.io/problems/10"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#type_bxp_label]
+[.api-collapsible-fifth-title]
+type_bxp_label
+
+Name/value pair.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the label.
+
+
+|value
+|string
+|True
+a|Value of the label.
+
+
+|===
+
+
+[#type_bxp_metadata]
+[.api-collapsible-fifth-title]
+type_bxp_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|labels
+|array[link:#type_bxp_label[type_bxp_label]]
+|False
+a|Array of name/value pairs representing additional information for the resource.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#tags]
+[.api-collapsible-fifth-title]
+tags
+Hash mapping strings to string
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -14,6 +14,8 @@ summary: Links to the reference documentation for each NetApp Console local depl
 [.lead]
 Learn about the NetApp Console local deployment API reference documentation. 
 
+NOTE: Before using NetApp Console local deployment APIs, review the link:rest-implementation.html[REST implementation] and link:authentication.html[authentication and authorization] information.
+
 == Agentic Platform configuration manager
 
 You can use the Agentic Platform configuration manager API endpoints to manage Large Language Model (LLM) configurations. 
@@ -46,9 +48,38 @@ link:../alerts/get-alerts-.html[Alerts REST API reference]
 
 You can use the Asset API endpoints to obtain configuration data and metrics about the assets monitored by the Console local deployment.
 
-Assets include fleets, LUNs, namespaces, network interfaces, nodes, ports, QoS policy groups, qtrees, SMB shares, Storage VMs (SVMs), and volumes.
+Assets include aggregates, clusters, E-series array, E-series volume, fleets, LUNs, labels, namespaces, network interfaces, nodes, ports, QoS policy groups, qtrees, SMB shares, StorageGrid grids, StorageGrid nodes, StorageGrid tenants, Storage VMs (SVMs), systems, system LUNs, system nodes, timeseries, and volumes.
 
 link:../asset/get-organizations-aggregates.html[Assets REST API reference]
+
+== Backup and Recovery
+
+Backup and Recovery through the NetApp Console local deployment provides backup and restore for data residing in on-premises ONTAP clusters (AFF/FAS/OTS).
+
+NetApp Console local deployment supports StorageGRID and ONTAP S3 object-store targets only. AWS S3, Azure Blob, Google Cloud Storage, S3-compatible, and archival are not supported.
+
+link:../cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment.html[Backup and Recovery REST API reference]
+
+== Disaster Recovery 
+
+NetApp Disaster Recovery is a cloud-based disaster recovery service that automates disaster recovery workflows. Disaster recovery to the cloud is a resilient and cost-effective way of protecting workloads against site outages and data corruption events.
+
+link:../disaster-recovery/get-cm-adapter-about.html[Disaster Recovery REST API reference]
+
+== Autonomous Engine
+
+You can use the Autonomous Engine API endpoints to manage curated remediation rules and policies for storage classes in NetApp Console local deployment.
+
+The Autonomous Engine API lets organizations control which curated remediation rules can run autonomously for each storage class. The global catalog singleton categorizes supported rules based on their source service. Policy records then store an explicit enabled state for one organization, storage class, and catalog rule. Only stored records are returned.
+
+Key features:
+
+* A minimal catalog of source services and curated rule identifiers.
+* Includes per-storage-class rule policies that are addressed by the catalog rule identifier, with explicit enabled states.
+* Enables individual state changes and deletion and storage-class-wide cleanup.
+* Supports multi-tenant isolation via the {organization_id} path segment.
+
+link:../autonomous-engine/get-catalog.html[Autonomous Engine REST API reference]
 
 == Federation
 

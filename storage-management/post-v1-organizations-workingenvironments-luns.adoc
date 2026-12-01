@@ -38,14 +38,14 @@ a|Organization ID
 |string
 |path
 |True
-a|Public ID of the system
+a|Public ID of the system.
 
 
 |===
 
 == Request Body
 
-LUN properties for creation
+LUN properties for creation.
                    
 
 [cols=4*,options=header]
@@ -64,7 +64,13 @@ a|List of aggregate identifiers where the LUN can be created.
 |igroups
 |link:#luns_1_0_igroups[luns_1.0_igroups]
 |False
-a|Igroup details for LUN access.
+a|igroup details for LUN access.
+
+
+|labels
+|array[link:#label_1_0_request_item[label_1.0_request_item]]
+|False
+a|Labels to assign to each provisioned LUN. Supported only in NCL deployments.
 
 
 |name
@@ -94,7 +100,7 @@ a|Storage class identifier.
 |svmId
 |string
 |True
-a|Storage Virtual Machine identifier.
+a|SVM identifier.
 
 
 |type
@@ -142,6 +148,14 @@ Defined values are:
     ],
     "name": "my_igroup"
   },
+  "labels": [
+    {
+      "key": "Site",
+      "type": "application/vnd.netapp.bxp.label",
+      "value": "RTP",
+      "version": "1.0"
+    }
+  ],
   "name": "my_lun",
   "numberOfLuns": 4,
   "size": 107374182400,
@@ -155,7 +169,7 @@ Defined values are:
 == Response
 
 ```
-Status: 202, LUN create request accepted and is being processed
+Status: 202, LUN create request accepted and is being processed.
 ```
 
 
@@ -481,7 +495,7 @@ a|The WWPN, IQN, or alias of the initiator.
 [.api-collapsible-fifth-title]
 luns_1.0_igroups
 
-Igroup details for LUN access.
+igroup details for LUN access.
 
 
 [cols=4*,options=header]
@@ -494,7 +508,7 @@ Igroup details for LUN access.
 |format
 |string
 |False
-a|LUN format
+a|LUN format.
 
 
 |hostOs
@@ -518,7 +532,48 @@ a|List of initiators associated with the igroup.
 |name
 |string
 |False
-a|Name of the igroup. To associate an existing igroup, the field is mandatory. For new igroup creation it is optional, if not provided it will default to the volume name.
+a|Name of the igroup. To associate an existing igroup, the field is mandatory. For new igroup creation it is optional, if not provided it defaults to the volume name.
+
+
+|===
+
+
+[#label_1_0_request_item]
+[.api-collapsible-fifth-title]
+label_1.0_request_item
+
+Label assignment for an inventory object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|key
+|string
+|True
+a|Catalog key of the label.
+
+
+|type
+|string
+|True
+a|Media type of the label resource.
+
+
+|value
+|string
+|True
+a|Value of the label.
+
+
+|version
+|string
+|True
+a|Version of the label resource schema.
 
 
 |===

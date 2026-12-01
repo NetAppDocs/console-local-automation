@@ -1,6 +1,17 @@
 openapi: 3.0.3
 components:
     parameters:
+        alert_include:
+            description: |-
+                Specifies which fields should be returned when listing a collection.
+
+                URL examples: "include=alertId,name,severity,raisedOn"
+
+                OpenAPI examples: "alertId,name,severity,raisedOn"
+            in: query
+            name: include
+            schema:
+                $ref: '#/components/schemas/query_include'
         continue:
             description: |-
                 Indicates the token to resume from when listing a collection.
@@ -27,6 +38,70 @@ components:
             name: count
             schema:
                 $ref: '#/components/schemas/query_count'
+        event_filter:
+            description: |-
+                Specifies which fields should be matched in order to return a resource when listing a collection.
+
+                Supported operators:
+                * eq - Equality
+                * ne - Not equal
+                * lt/gt - Less than/greater than
+                * lte/gte - Less than or equal to/greater than or equal to
+                * in - In a list of values
+
+                Filterable fields:
+                * eventId (eq, ne, in) - Event identifier
+                * originId (eq, ne, in) - Event source identifier
+                * name (eq, ne, in) - Event name
+                * origin (eq, ne, in) - Event origin (HARVEST, AIQ, CONNECTOR, etc.)
+                * severity (eq, ne, in) - Event severity (INFORMATIONAL, WARNING, CRITICAL)
+                * category (eq, ne, in) - Event category (CONFIGURATION, DISCOVERY, LIFECYCLE, OPERATION, PROTECTION, SECURITY)
+                * eventObjectId (eq, ne, in) - Object identifier
+                * eventObjectType (eq, ne, in) - Object type (CLUSTER, VOLUME, etc.)
+                * eventObjectName (eq, ne) - Object name
+                * resourceId (eq, ne, in) - System or resource identifier
+                * ruleId (eq, ne, in) - Alert rule identifier
+                * raisedOn (eq, ne, lt, gt, lte, gte) - Event timestamp
+
+                Common filter examples:
+                * origin eq 'BACKUP_AND_RECOVERY' - Filter by origin service
+                * severity eq 'CRITICAL' - Filter by severity
+                * raisedOn gt '2024-01-15T00:00:00Z' - Events after specific time
+                * eventObjectType eq 'VOLUME' - Filter by object type
+                * resourceId eq 'OnPremWorkingEnvironment-abc123' - Filter by system or resource
+                * ruleId eq 'rule-capacity-90' - Filter by alert rule
+
+                URL example: "filter=origin%20eq%20%27BACKUP_AND_RECOVERY%27"
+
+                OpenAPI examples: "origin eq 'BACKUP_AND_RECOVERY'"
+            in: query
+            name: filter
+            schema:
+                $ref: '#/components/schemas/query_filter'
+        event_include:
+            description: |-
+                Specifies which fields should be returned when listing a collection.
+
+                URL examples: "include=eventId,name,severity,raisedOn"
+
+                OpenAPI examples: "eventId,name,severity,raisedOn"
+            in: query
+            name: include
+            schema:
+                $ref: '#/components/schemas/query_include'
+        event_order_by:
+            description: |-
+                Indicates the sort order of resources when listing a collection.
+
+                Default: raisedOn desc (most recent first)
+
+                URL examples: "orderBy=raisedOn%20desc", "orderBy=name"
+
+                OpenAPI examples: "raisedOn desc"
+            in: query
+            name: orderBy
+            schema:
+                $ref: '#/components/schemas/query_order_by'
         filter:
             description: |-
                 Specifies which fields should be matched in order to return a resource when listing a collection.
@@ -201,6 +276,17 @@ components:
                     schema:
                         $ref: '#/components/schemas/type_bxp_problem_detail'
             description: Request Entity Too Large
+        422UnprocessableEntity:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The request body is well-formed but contains semantically invalid field combinations.
+                        status: "422"
+                        title: Unprocessable entity
+                        type: https://bluexp.netapp.io/problems/1
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Unprocessable Entity
         429TooManyRequests:
             content:
                 application/vnd.netapp.bxp.problem+json:
@@ -573,7 +659,7 @@ components:
                             type: string
                     type: object
                 resourceId:
-                    description: Identifier of the working environment/resource associated with this alert.
+                    description: Identifier of the system or resource associated with this alert.
                     example: OnPremWorkingEnvironment-382602e4-6d35-4eaf-93cc-8b62b1b594c8
                     type: string
                 severity:
@@ -1032,6 +1118,353 @@ components:
                 - alertType
                 - enabled
             type: object
+        alertrule_1.0_get_response_body:
+            additionalProperties: false
+            properties:
+                defaultEnabled:
+                    description: Shipped default enabled state of the rule.
+                    example: true
+                    type: boolean
+                description:
+                    description: Explains the condition that this rule detects.
+                    example: Volume capacity utilization exceeds the configured threshold; risk of write failures.
+                    type: string
+                driftAlert:
+                    description: Indicates whether this rule was derived from a storage class policy.
+                    example: false
+                    type: boolean
+                id:
+                    description: Stable identifier of the alert rule, taken from the rule_id annotation on the underlying rule definition. It is opaque to clients and is never derived from the rule name, so that renaming a rule does not orphan the customizations recorded against it.
+                    example: ontap.metric.volume-used-percentage-breach
+                    type: string
+                impactArea:
+                    description: |-
+                        Broad classification category to which this rule belongs. Defined values are:
+                        * AVAILABILITY
+                        * CAPACITY
+                        * CONFIGURATION
+                        * PERFORMANCE
+                        * PROTECTION
+                        * SECURITY
+                    enum:
+                        - AVAILABILITY
+                        - CAPACITY
+                        - CONFIGURATION
+                        - PERFORMANCE
+                        - PROTECTION
+                        - SECURITY
+                    example: CAPACITY
+                    type: string
+                isCustomized:
+                    description: Indicates whether the rule differs from its shipped default. True when the enabled state differs from defaultEnabled, or when the threshold value or the sustained-for duration differs from its shipped default. Computed by the service on every write and read-only in this API.
+                    example: true
+                    type: boolean
+                isEnabled:
+                    description: Current enabled state of the rule for this organization.
+                    example: true
+                    type: boolean
+                metadata:
+                    $ref: '#/components/schemas/type_bxp_metadata'
+                name:
+                    description: Display name of the alert rule.
+                    example: Volume Used Percentage Breach
+                    type: string
+                objectType:
+                    description: |-
+                        Type of the object that this rule monitors. Null for rules that apply to the whole cluster. Defined values are:
+                        * CLUSTER
+                        * NODE
+                        * AGGREGATE
+                        * SVM
+                        * VOLUME
+                        * LUN
+                        * DISK
+                        * QTREE
+                        * NVME_NAMESPACE
+                        * SNAPMIRROR
+                        * CIFS_SHARE
+                        * NFS_SHARE
+                        * CONNECTOR
+                        * CONNECTOR_CONTAINER
+                        * MSSQL_HOST
+                        * ORACLE_HOST
+                        * SYSTEM
+                        * BATTERY
+                        * CONTROLLER
+                        * DISK_POOL
+                        * ENCLOSURE
+                        * CHANNEL
+                        * POWER_SUPPLY
+                        * SSD_CACHE
+                        * VOLUME_GROUP
+                    enum:
+                        - CLUSTER
+                        - NODE
+                        - AGGREGATE
+                        - SVM
+                        - VOLUME
+                        - LUN
+                        - DISK
+                        - QTREE
+                        - NVME_NAMESPACE
+                        - SNAPMIRROR
+                        - CIFS_SHARE
+                        - NFS_SHARE
+                        - CONNECTOR
+                        - CONNECTOR_CONTAINER
+                        - MSSQL_HOST
+                        - ORACLE_HOST
+                        - SYSTEM
+                        - BATTERY
+                        - CONTROLLER
+                        - DISK_POOL
+                        - ENCLOSURE
+                        - CHANNEL
+                        - POWER_SUPPLY
+                        - SSD_CACHE
+                        - VOLUME_GROUP
+                    example: VOLUME
+                    nullable: true
+                    type: string
+                origin:
+                    description: |-
+                        Specifies the entity that raises alerts for this rule. Defined values are:
+                        * ONTAP_MANAGEMENT
+                        * BACKUP_AND_RECOVERY
+                        * STORAGE_GRID
+                        * E_SERIES
+                    enum:
+                        - ONTAP_MANAGEMENT
+                        - BACKUP_AND_RECOVERY
+                        - STORAGE_GRID
+                        - E_SERIES
+                    example: ONTAP_MANAGEMENT
+                    type: string
+                severity:
+                    description: |-
+                        Severity that alerts raised by this rule carry. Defined values are:
+                        * CRITICAL
+                        * WARNING
+                        * INFORMATIONAL
+                    enum:
+                        - CRITICAL
+                        - WARNING
+                        - INFORMATIONAL
+                    example: CRITICAL
+                    type: string
+                storageClassId:
+                    description: Identifier of the storage class this rule was derived from. Set only when driftAlert is true.
+                    example: 6ffa9143-9436-4562-a640-af37aedcf899
+                    nullable: true
+                    type: string
+                storageClassName:
+                    description: Name of the storage class this rule was derived from. Set only when driftAlert is true.
+                    example: Archival
+                    nullable: true
+                    type: string
+                threshold:
+                    description: Threshold definition for the rule. Null when the rule has no threshold concept at all, for example an EMS presence rule.
+                    nullable: true
+                    properties:
+                        constraints:
+                            description: Bounds that a customized value and sustainFor are validated against.
+                            nullable: true
+                            properties:
+                                max:
+                                    description: Largest accepted trigger value.
+                                    example: 100
+                                    type: number
+                                min:
+                                    description: Smallest accepted trigger value.
+                                    example: 1
+                                    type: number
+                                sustainForMax:
+                                    description: Longest accepted duration.
+                                    example: 24h
+                                    pattern: ^([0-9]+[smhd])+$
+                                    type: string
+                                sustainForMin:
+                                    description: Shortest accepted duration.
+                                    example: 0m
+                                    pattern: ^([0-9]+[smhd])+$
+                                    type: string
+                            type: object
+                        defaultMetricValue:
+                            description: Shipped default trigger value.
+                            example: 90
+                            nullable: true
+                            type: number
+                        defaultSustainForInMin:
+                            description: Shipped default duration, in minutes, for which the condition must hold before an alert is raised.
+                            example: 5
+                            format: int64
+                            minimum: 0
+                            nullable: true
+                            type: integer
+                        effectiveMetricValue:
+                            description: Trigger value currently in force for this organization. When the rule is not customized this equals defaultMetricValue.
+                            example: 75
+                            nullable: true
+                            type: number
+                        effectiveSustainForInMin:
+                            description: Duration currently in force, in minutes. When a customized duration has been applied this is that duration, otherwise it is defaultSustainForInMin.
+                            example: 30
+                            format: int64
+                            minimum: 0
+                            nullable: true
+                            type: integer
+                        metricUnit:
+                            description: |-
+                                Unit of the threshold metric value. Defined values are:
+                                * PERCENT
+                                * MICROSECONDS
+                                * MILLISECONDS
+                                * SECONDS
+                                * IOPS
+                                * BYTES
+                                * COUNT
+                            enum:
+                                - PERCENT
+                                - MICROSECONDS
+                                - MILLISECONDS
+                                - SECONDS
+                                - IOPS
+                                - BYTES
+                                - COUNT
+                            example: PERCENT
+                            nullable: true
+                            type: string
+                        operator:
+                            description: |-
+                                Comparison applied between the metric and the threshold value. Defined values are:
+                                * GT
+                                * GTE
+                                * LT
+                                * LTE
+                                * EQ
+                                * NE
+                            enum:
+                                - GT
+                                - GTE
+                                - LT
+                                - LTE
+                                - EQ
+                                - NE
+                            example: GT
+                            type: string
+                    required:
+                        - operator
+                    type: object
+                type:
+                    description: Media type of the alert rule resource.
+                    enum:
+                        - application/vnd.netapp.bxp.alertrule
+                    example: application/vnd.netapp.bxp.alertrule
+                    type: string
+                version:
+                    description: Version of the alert rule resource representation.
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - id
+                - name
+                - driftAlert
+                - origin
+                - impactArea
+                - severity
+                - description
+                - defaultEnabled
+                - isEnabled
+                - isCustomized
+                - metadata
+            type: object
+        alertrule_1.0_list_response_body:
+            additionalProperties: false
+            properties:
+                count:
+                    description: Total number of alert rules in the collection that match the query, ignoring skip and limit. Returned only when count is requested.
+                    example: 96
+                    format: int64
+                    minimum: 0
+                    type: integer
+                rules:
+                    description: Collection of alert rules that match the query.
+                    items:
+                        $ref: '#/components/schemas/alertrule_1.0_get_response_body'
+                    type: array
+                    uniqueItems: true
+            required:
+                - rules
+            type: object
+        alertrule_1.0_patch_bulk_request_body:
+            additionalProperties: false
+            properties:
+                items:
+                    description: Alert rules to update. Each id must be unique within the request. The request isn't transactional, so items that succeed are persisted even when others fail.
+                    items:
+                        additionalProperties: false
+                        properties:
+                            id:
+                                description: Identifier of the rule to update. It must already exist within the organization.
+                                example: ontap.metric.volume-used-percentage-breach
+                                type: string
+                            isEnabled:
+                                description: Absolute desired enabled state of the rule, which is never null. Omit the key to leave the current state unchanged.
+                                example: false
+                                type: boolean
+                            revision:
+                                description: Revision that the client last observed. When supplied and it doesn't match the stored revision, the item fails with a conflict rather than overwriting a concurrent change.
+                                example: 2
+                                format: int64
+                                minimum: 1
+                                type: integer
+                            threshold:
+                                additionalProperties: false
+                                description: Threshold override for the rule. Omit the key to leave the threshold unchanged. When the key is present both value and sustainFor must be sent explicitly, because null means reset to the shipped default and a server can't otherwise distinguish an absent key from an explicit null.
+                                properties:
+                                    sustainFor:
+                                        description: Duration to apply, validated against the constraints of the rule. Null resets the duration to defaultSustainForInMin.
+                                        example: 10m
+                                        nullable: true
+                                        pattern: ^([0-9]+[smhd])+$
+                                        type: string
+                                    value:
+                                        description: Trigger value to apply, validated against the constraints of the rule. Null resets the trigger value to defaultMetricValue.
+                                        example: 4000
+                                        nullable: true
+                                        type: number
+                                required:
+                                    - value
+                                    - sustainFor
+                                type: object
+                        required:
+                            - id
+                        type: object
+                    maxItems: 500
+                    minItems: 1
+                    type: array
+                    uniqueItems: true
+                type:
+                    description: Media type of the request body.
+                    enum:
+                        - application/vnd.netapp.bxp.alertrulebulk
+                    example: application/vnd.netapp.bxp.alertrulebulk
+                    type: string
+                version:
+                    description: Version of the request body representation.
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - items
+            type: object
         alertsummary_1.0_get_response_body:
             properties:
                 criticalImpactArea:
@@ -1099,45 +1532,395 @@ components:
             required:
                 - buckets
             type: object
+        event_1.0_get_response_body:
+            properties:
+                category:
+                    description: |
+                        Category of the event. Defined values are:
+                        * CONFIGURATION - A setting, policy, or control configuration was applied, changed, or removed. Examples: autosize enabled; NTP/log forwarding changed; mediator added/removed; a controller placed offline/into service mode; UBR policy changed
+                        * DISCOVERY - A resource entered or left management inventory, or a one-shot discovery attempt completed or failed. Examples: an aggregate, SVM, or disk shelf discovered; StorageGRID, E-Series, or UBR resource discovery completed/failed
+                        * LIFECYCLE - A managed object changed existence, identity, or runtime phase, including maintenance windows. Examples: a resource created/deleted/renamed; a maintenance window started/ended; mounted/unmounted; a grid node added/decommissioned; an agent/firmware version applied
+                        * OPERATION - A one-shot management or data-path job or command whose start, completion, or failure is being recorded, and that is not a protection-family workflow. Examples: image upload started; cluster upgrade started/completed; volume autosize completed/failed; cloud-tier relocation failed; a StorageGRID ILM/repair/tiering job completed; an E-Series informational command/job outcome
+                        * PROTECTION - A protection-family job completed or failed: backup, snapshot, replication, restore, DR test/failover, or ransomware snapshot lock. Examples: a SnapMirror/SnapVault initialize, update, or resync outcome; a UBR backup/restore outcome; a DR failover test outcome; a ransomware snapshot-lock outcome
+                        * SECURITY - A completed authentication, credential, certificate, hardening, or threat occurrence. Examples: password changed; an ARP candidate identified; a ransomware scan/containment completed; a certificate rotated. Note: an open/ongoing ransomware incident is reported as an Alert, not an Event
+                    enum:
+                        - CONFIGURATION
+                        - DISCOVERY
+                        - LIFECYCLE
+                        - OPERATION
+                        - PROTECTION
+                        - SECURITY
+                    example: CONFIGURATION
+                    type: string
+                eventId:
+                    description: Globally unique identifier of the event, generated and assigned by the client service.
+                    example: 777a3f38-d4fa-5b62-a391-a69029758d32
+                    type: string
+                eventObjectId:
+                    description: Unique identifier of the resource for which this event is raised.
+                    example: 888a3f38-d4fa-5b62-a391-a69029758d32
+                    type: string
+                eventObjectName:
+                    description: The name of the object on which the event is raised.
+                    example: vol_data_001
+                    type: string
+                eventObjectType:
+                    description: |-
+                        Type of the object on which the event is raised. Defined values are:
+                        * CLUSTER
+                        * NODE
+                        * AGGREGATE
+                        * SVM
+                        * VOLUME
+                        * LUN
+                        * DISK
+                        * QTREE
+                        * NVME_NAMESPACE
+                        * SNAPMIRROR
+                        * CIFS_SHARE
+                        * NFS_SHARE
+                        * CONNECTOR
+                        * CONNECTOR_CONTAINER
+                        * MSSQL_HOST
+                        * ORACLE_HOST
+                        * BUCKET
+                        * GRID
+                        * TENANT
+                        * CONTROLLER
+                    enum:
+                        - CLUSTER
+                        - NODE
+                        - AGGREGATE
+                        - SVM
+                        - VOLUME
+                        - LUN
+                        - DISK
+                        - QTREE
+                        - NVME_NAMESPACE
+                        - SNAPMIRROR
+                        - CIFS_SHARE
+                        - NFS_SHARE
+                        - CONNECTOR
+                        - CONNECTOR_CONTAINER
+                        - MSSQL_HOST
+                        - ORACLE_HOST
+                        - BUCKET
+                        - GRID
+                        - TENANT
+                        - CONTROLLER
+                    example: VOLUME
+                    type: string
+                metadata:
+                    description: Metadata information about the event resource.
+                    properties:
+                        createdBy:
+                            description: Identifier of the service or user that created this event resource.
+                            example: 8f84cf09-8036-51e4-b579-bd30cb07b269
+                            type: string
+                        creationTimestamp:
+                            description: Timestamp when this event resource was created in the system.
+                            example: "2024-01-15T14:30:22.456789Z"
+                            format: date-time
+                            type: string
+                        labels:
+                            description: User-defined labels for categorization.
+                            example: []
+                            items:
+                                properties:
+                                    name:
+                                        type: string
+                                    value:
+                                        type: string
+                                type: object
+                            type: array
+                    required:
+                        - creationTimestamp
+                        - createdBy
+                    type: object
+                name:
+                    description: Short name of the event
+                    example: Volume Snapshot Created
+                    type: string
+                origin:
+                    description: |-
+                        Specifies the entity that raised this event. Defined values are:
+
+                        * HARVEST
+
+                        * AIQ
+
+                        * CONNECTOR
+
+                        * ONTAP_MANAGEMENT
+
+                        * BACKUP_AND_RECOVERY
+
+                        * STORAGE_GRID
+
+                        * E_SERIES
+
+                        * CLOUD_INSIGHTS
+                    enum:
+                        - HARVEST
+                        - AIQ
+                        - CONNECTOR
+                        - ONTAP_MANAGEMENT
+                        - BACKUP_AND_RECOVERY
+                        - STORAGE_GRID
+                        - E_SERIES
+                        - CLOUD_INSIGHTS
+                    example: HARVEST
+                    type: string
+                originId:
+                    description: |-
+                        Globally unique identifier of the event source that is reporting this
+                        event. This `originId` along with the `eventId` is used to uniquely
+                        identify the event resource.
+                    example: 444a3f38-a4fa-4e32-a371-a37027748a32
+                    type: string
+                raisedOn:
+                    description: Timestamp indicating when this event was raised. This is an immutable value.
+                    example: "2024-01-15T14:30:22.123456Z"
+                    format: date-time
+                    type: string
+                resourceId:
+                    description: |-
+                        Identifier of the system or resource associated with this event.
+                        This enables correlation between events and their systems.
+                    example: OnPremWorkingEnvironment-382602e4-6d35-4eaf-93cc-8b62b1b594c8
+                    type: string
+                ruleId:
+                    description: |-
+                        Identifier of the alert rule that triggered this event.
+                        This field uniquely identifies the rule responsible for generating the event.
+                    example: rule-capacity-threshold-90
+                    type: string
+                severity:
+                    description: |-
+                        Severity of the event. Defined values are:
+                        * INFORMATIONAL - Informational event about normal operations
+                        * WARNING - Warning about a condition that might require attention
+                        * CRITICAL - Critical event indicating a serious issue
+                    enum:
+                        - INFORMATIONAL
+                        - WARNING
+                        - CRITICAL
+                    example: INFORMATIONAL
+                    type: string
+                tag:
+                    description: Additional metadata tags associated with the event for categorization and filtering.
+                    properties:
+                        additional_info:
+                            additionalProperties: true
+                            description: Any additional contextual information.
+                            example:
+                                retention_days: 7
+                                snapshot_name: snap_daily_20240115
+                            type: object
+                        initiator:
+                            description: The user, service, or job that started the event.
+                            example: scheduled_job
+                            type: string
+                        operation:
+                            description: The operation that triggered the event.
+                            example: snapshot_create
+                            type: string
+                    type: object
+                type:
+                    description: The media type of this event resource.
+                    example: application/vnd.netapp.bxp.event
+                    type: string
+                version:
+                    description: The API version of this event resource.
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - eventId
+                - originId
+                - name
+                - origin
+                - eventObjectId
+                - eventObjectType
+                - eventObjectName
+                - severity
+                - raisedOn
+                - category
+                - resourceId
+                - ruleId
+                - metadata
+            type: object
+        event_1.0_ingest_request_body:
+            description: |-
+                Request body for ingesting events in bulk (private/internal use only).
+                Organization is scoped by the URL path parameter.
+            properties:
+                items:
+                    description: Array of events to ingest.
+                    items:
+                        $ref: '#/components/schemas/event_1.0_get_response_body'
+                    minItems: 1
+                    type: array
+            required:
+                - items
+            type: object
+        event_1.0_list_response_body:
+            properties:
+                items:
+                    description: Array of event resources in the collection.
+                    items:
+                        $ref: '#/components/schemas/event_1.0_get_response_body'
+                    type: array
+                    uniqueItems: true
+                metadata:
+                    $ref: '#/components/schemas/type_bxp_metadata_list'
+            required:
+                - items
+                - metadata
+            type: object
+        eventrule_1.0_get_response_body:
+            additionalProperties: false
+            properties:
+                category:
+                    description: Classification category of the event rule.
+                    example: Backup
+                    type: string
+                id:
+                    description: Stable identifier of the event rule.
+                    example: backup.event.backup-completed
+                    type: string
+                name:
+                    description: Display name of the event rule.
+                    example: Backup completed
+                    type: string
+                origin:
+                    description: |-
+                        Specifies the entity that raises events for this rule. Defined values are:
+                        * HARVEST
+                        * AIQ
+                        * CONNECTOR
+                        * ONTAP_MANAGEMENT
+                        * BACKUP_AND_RECOVERY
+                    enum:
+                        - HARVEST
+                        - AIQ
+                        - CONNECTOR
+                        - ONTAP_MANAGEMENT
+                        - BACKUP_AND_RECOVERY
+                    example: BACKUP_AND_RECOVERY
+                    type: string
+            required:
+                - id
+                - name
+                - origin
+                - category
+            type: object
+        eventrule_1.0_list_response_body:
+            additionalProperties: false
+            properties:
+                rules:
+                    description: Collection of event rules for the organization.
+                    items:
+                        $ref: '#/components/schemas/eventrule_1.0_get_response_body'
+                    type: array
+                    uniqueItems: true
+            required:
+                - rules
+            type: object
+        eventsummary_1.0_get_response_body:
+            properties:
+                summaryByService:
+                    description: Count of events grouped by service.
+                    items:
+                        properties:
+                            count:
+                                description: Number of events for this service.
+                                example: 45
+                                type: integer
+                            service:
+                                description: The service name.
+                                enum:
+                                    - HARVEST
+                                    - AIQ
+                                    - CONNECTOR
+                                    - ONTAP_MANAGEMENT
+                                    - BACKUP_AND_RECOVERY
+                                    - STORAGE_GRID
+                                    - E_SERIES
+                                    - CLOUD_INSIGHTS
+                                example: BACKUP_AND_RECOVERY
+                                type: string
+                        required:
+                            - service
+                            - count
+                        type: object
+                    type: array
+                summaryBySeverity:
+                    description: Count of events grouped by severity.
+                    items:
+                        properties:
+                            count:
+                                description: Number of events for this severity.
+                                example: 120
+                                type: integer
+                            severity:
+                                description: The severity level.
+                                enum:
+                                    - INFORMATIONAL
+                                    - WARNING
+                                    - CRITICAL
+                                example: INFORMATIONAL
+                                type: string
+                        required:
+                            - severity
+                            - count
+                        type: object
+                    type: array
+                totalCount:
+                    description: Total number of events in the current retention window.
+                    example: 250
+                    type: integer
+            required:
+                - summaryByService
+                - summaryBySeverity
+                - totalCount
+            type: object
         query_continue:
-            description: Format of the continue query parameter.
-            pattern: ^([A-Za-z0-9+/]{4})*(([A-Za-z0-9+/]{2})==|([A-Za-z0-9+/]{3})=)?$
+            description: Continuation token for paginating through large result sets.
+            example: eyJsYXN0SWQiOiAiMTIzNDU2In0=
             type: string
-            x-common: true
         query_count:
-            description: Format of the count query parameter.
-            pattern: ^true$
-            type: string
-            x-common: true
+            description: Indicates if the total count should be returned.
+            example: true
+            type: boolean
         query_filter:
-            description: Format of the filter query parameter.
-            pattern: ^(([0-9a-zA-Z]+(\[\*\])?)((\.[0-9a-zA-Z]+(\[\*\])?)+)? (eq|lt|gt|lte|gte|in) '([0-9a-zA-Z.,-_:@ {}\"])+')(,(\1))*$
+            description: Filter expression for querying resources.
+            example: origin eq 'BACKUP_AND_RECOVERY'
             type: string
-            x-common: true
         query_include:
-            description: Format of the include query parameter.
-            pattern: ^([0-9a-zA-Z]+)(,[0-9a-zA-Z]+)*$
+            description: Comma-separated list of fields to include in the response.
+            example: eventId,name,severity,raisedOn
             type: string
-            x-common: true
         query_limit:
-            description: Format of the limit query parameter.
-            pattern: ^([1-9][0-9]*)$
-            type: string
-            x-common: true
+            description: Maximum number of resources to return.
+            example: 100
+            maximum: 1000
+            minimum: 1
+            type: integer
         query_metadata:
-            description: Format of the metadata query parameter.
-            pattern: ^(true|false)$
-            type: string
+            description: Indicates if metadata should be included in the response.
+            example: true
+            type: boolean
         query_order_by:
-            description: Format of the order_by query parameter.
-            pattern: ^(([0-9a-zA-Z]+)( desc)?)$
+            description: Field name and sort order (asc or desc).
+            example: raisedOn desc
             type: string
-            x-common: true
         query_skip:
-            description: Format of the skip query parameter.
-            pattern: ^([1-9][0-9]*)$
-            type: string
-            x-common: true
+            description: Number of resources to skip.
+            example: 50
+            minimum: 0
+            type: integer
         type_bxp_api_relative_uri:
             description: String describing a relative URI.
             pattern: ^(\/([-0-9a-zA-Z])+)+$
@@ -1447,7 +2230,7 @@ components:
             required:
                 - type
                 - title
-                - description
+                - detail
                 - status
             type: object
             x-common: true
@@ -1632,7 +2415,7 @@ paths:
                     $ref: '#/components/responses/404NotFound'
             summary: Retrieves a specific alert resource
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,nco,ncl
@@ -1648,13 +2431,108 @@ paths:
               required: true
               schema:
                 type: string
+    /organizations/{organization_id}/alert/rules:
+        get:
+            description: Lists the alert rule catalog for the specified organization, including the shipped defaults of each rule and any customization that the organization has applied to it. Filtering uses an OData filter expression.
+            parameters:
+                - description: |-
+                    Specifies which fields should be matched in order to return a resource when listing a collection.
+
+                    Supported operators:
+                    * eq - Equality
+                    * lt/gt - Less than/greater than
+                    * lte/gte - Less than or equal to/greater than or equal to
+
+                    Supported filter fields:
+                    * impactArea
+                    * driftAlert
+                    * isEnabled
+                    * isCustomized
+                    * name
+                    * objectType
+                    * origin
+                    * severity
+
+                    URL example: "filter=impactArea%20eq%20%27CAPACITY%27"
+
+                    OpenAPI examples: "impactArea eq 'CAPACITY'"
+                  example: impactArea eq 'CAPACITY'
+                  in: query
+                  name: filter
+                  schema:
+                    $ref: '#/components/schemas/query_filter'
+                - $ref: '#/components/parameters/skip'
+                - $ref: '#/components/parameters/include'
+                - $ref: '#/components/parameters/limit'
+                - $ref: '#/components/parameters/order_by'
+                - $ref: '#/components/parameters/count'
+                - $ref: '#/components/parameters/continue'
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.alertrules+json:
+                            schema:
+                                $ref: '#/components/schemas/alertrule_1.0_list_response_body'
+                    description: List of all alert rules for the organization
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "503":
+                    $ref: '#/components/responses/503ServiceNotReady'
+            summary: Lists all alert rules for a specified organization
+            tags:
+                - Alert
+            x-permission: bxp:alert-read
+            x-persistence: false
+            x-scope: public,private,ncl
+        parameters:
+            - $ref: '#/components/parameters/organization_id'
+        patch:
+            description: Updates the enabled state and the threshold of one or more alert rules for the specified organization. Applying the same body twice yields the same stored state, and the revision of a rule advances only when a field actually changes. The request isn't transactional, so items that succeed are persisted even when others fail. A "4xx" error is returned for the entire request only when the envelope itself is invalid.
+            requestBody:
+                content:
+                    application/vnd.netapp.bxp.alertrulebulk+json:
+                        example:
+                            items:
+                                - id: ontap.metric.volume-used-percentage-breach
+                                  isEnabled: false
+                                - id: ontap.metric.snapmirror-lag-time-high
+                                  threshold:
+                                    sustainFor: null
+                                    value: null
+                            type: application/vnd.netapp.bxp.alertrulebulk
+                            version: "1.0"
+                        schema:
+                            $ref: '#/components/schemas/alertrule_1.0_patch_bulk_request_body'
+                description: Indicates the desired enabled state and threshold for each alert rule that is to be updated.
+                required: true
+            responses:
+                "202":
+                    description: Indicates that the alert rule modification request was accepted.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "503":
+                    $ref: '#/components/responses/503ServiceNotReady'
+            summary: Updates alert rule state and thresholds for an organization
+            tags:
+                - Alert
+            x-permission: bxp:alert-modify
+            x-persistence: false
+            x-scope: public,private,ncl
     /organizations/{organization_id}/alerts:
         get:
             description: Lists all alerts for the specified organization.
             parameters:
                 - $ref: '#/components/parameters/filter'
                 - $ref: '#/components/parameters/skip'
-                - $ref: '#/components/parameters/include'
+                - $ref: '#/components/parameters/alert_include'
                 - $ref: '#/components/parameters/limit'
                 - $ref: '#/components/parameters/order_by'
                 - $ref: '#/components/parameters/count'
@@ -1674,12 +2552,72 @@ paths:
                     $ref: '#/components/responses/403Forbidden'
             summary: Lists all alerts for a specified organization
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,ncl
         parameters:
             - $ref: '#/components/parameters/organization_id'
+        patch:
+            description: Creates a new alert resource if it doesn't exist or replaces the resource if it already exists, scoped to an organization.
+            requestBody:
+                content:
+                    application/vnd.netapp.bxp.alertbulk+json:
+                        example:
+                            items:
+                                - alertDetails: AutoSupport HTTPS Transport Disabled
+                                  alertId: 666a3f38-d4fa-5b62-a391-a69029758d32
+                                  alertObjectId: 666a3f38-d4fa-5b62-a391-a69029758e56
+                                  alertObjectName: cl001
+                                  alertObjectType: CLUSTER
+                                  associatedObjects:
+                                    - objectId: 666a3f38-d4fa-5b62-a391-a69029758e56
+                                      objectName: cl001
+                                      objectType: CLUSTER
+                                  description: AutoSupport supports HTTPS, HTTP, and SMTP for transport protocols. Because of the sensitive nature of AutoSupport messages, NetApp strongly recommends using HTTPS as the default transport protocol for sending AutoSupport messages to NetApp support.
+                                  impactArea: SECURITY
+                                  lastTrueOccurrence: "2022-10-07T19:58:16.305662Z"
+                                  name: AutoSupport HTTPS Transport Disabled
+                                  origin: HARVEST
+                                  originId: 333a3f38-a4fa-4e32-a371-a37027748a32
+                                  owner: John.Doe@akme.com
+                                  raisedOn: "2022-10-05T20:58:16.305662Z"
+                                  remediation:
+                                    redirectURL: https://www.xyz.com
+                                    text: 'To set HTTPS as the transport protocol for AutoSupport messages, run the following ONTAP command: system node autosupport modify -transport https'
+                                  resourceId: OnPremWorkingEnvironment-382602e4-6d35-4eaf-93cc-8b62b1b594c8
+                                  severity: CRITICAL
+                                  status: CLOSED
+                                  tag:
+                                    metric_name: volume_size_used_percent
+                                    metric_threshold: "90"
+                                    metric_unit: '%'
+                            organizationId: 3b44d359-d125-4665-b605-49d72c2dd7be
+                            type: application/vnd.netapp.bxp.alertbulk
+                            version: 1
+                        schema:
+                            $ref: '#/components/schemas/alert_1.0_patch_bulk_id_request_body'
+                description: Indicates the desired values for the alert resource that is to be created or replaced.
+                required: true
+            responses:
+                "202":
+                    description: Indicates the alerts request was accepted.
+                "204":
+                    description: Indicates if the alert resource was updated.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "409":
+                    $ref: '#/components/responses/409Conflict'
+            summary: Creates or replaces alert resources for an organization
+            tags:
+                - Alert
+            x-permission: bxp:alert-create,bxp:alert-modify
+            x-persistence: false
+            x-scope: public,private,ncl
     /organizations/{organization_id}/alertsummary:
         get:
             description: Retrieves an alert count summary for the specified organization, grouped by impactArea and severity.
@@ -1714,7 +2652,7 @@ paths:
                     $ref: '#/components/responses/403Forbidden'
             summary: Returns a summary of the alert counts grouped by impactArea and severity.
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,nco,ncl
@@ -1822,19 +2760,142 @@ paths:
                     $ref: '#/components/responses/404NotFound'
             summary: Returns a time-series trend of alert counts.
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,ncl
         parameters:
             - $ref: '#/components/parameters/organization_id'
+    /organizations/{organization_id}/event/rules:
+        get:
+            description: Lists the event rules for the specified organization.
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.eventrules+json:
+                            example:
+                                rules:
+                                    - category: Backup
+                                      id: backup.event.backup-completed
+                                      name: Backup completed
+                                      origin: BACKUP_AND_RECOVERY
+                                    - category: Backup
+                                      id: backup.event.backup-failed
+                                      name: Backup failed
+                                      origin: BACKUP_AND_RECOVERY
+                            schema:
+                                $ref: '#/components/schemas/eventrule_1.0_list_response_body'
+                    description: List of all event rules for the organization
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "503":
+                    $ref: '#/components/responses/503ServiceNotReady'
+            summary: Lists all event rules for a specified organization
+            tags:
+                - Alert
+            x-permission: bxp:alert-read
+            x-persistence: false
+            x-scope: public,private,ncl
+        parameters:
+            - $ref: '#/components/parameters/organization_id'
+    /organizations/{organization_id}/events:
+        get:
+            description: |-
+                Retrieves all events or an event summary for the specified organization.
+
+                Use the `Accept` header to specify the response format:
+                * Specify `application/vnd.netapp.bxp.events+json` to return a detailed event list (default)
+                * Specify `application/vnd.netapp.bxp.eventsummary+json` to return an aggregated summary
+
+                The summary response contains summaryByService, summaryBySeverity, and totalCount.
+            parameters:
+                - $ref: '#/components/parameters/event_filter'
+                - $ref: '#/components/parameters/skip'
+                - $ref: '#/components/parameters/event_include'
+                - $ref: '#/components/parameters/limit'
+                - $ref: '#/components/parameters/event_order_by'
+                - $ref: '#/components/parameters/count'
+                - $ref: '#/components/parameters/continue'
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.events+json:
+                            schema:
+                                $ref: '#/components/schemas/event_1.0_list_response_body'
+                        application/vnd.netapp.bxp.eventsummary+json:
+                            example:
+                                summaryByService:
+                                    - count: 45
+                                      service: BACKUP_AND_RECOVERY
+                                summaryBySeverity:
+                                    - count: 120
+                                      severity: INFORMATIONAL
+                                totalCount: 250
+                            schema:
+                                $ref: '#/components/schemas/eventsummary_1.0_get_response_body'
+                    description: Event list or event summary for the organization
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+            summary: Lists all events or returns event summary for a given organization
+            tags:
+                - Event
+            x-permission: bxp:event-read
+            x-persistence: false
+            x-scope: public,private,ncl
+        parameters:
+            - description: Unique identifier of the organization.
+              example: 3b44d359-d125-4665-b605-49d72c2dd7be
+              in: path
+              name: organization_id
+              required: true
+              schema:
+                type: string
+        patch:
+            description: Creates new event resources or replaces existing resources for the specified organization.
+            requestBody:
+                content:
+                    application/vnd.netapp.bxp.eventbulk+json:
+                        schema:
+                            $ref: '#/components/schemas/event_1.0_ingest_request_body'
+                required: true
+            responses:
+                "202":
+                    description: Events accepted for processing
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "409":
+                    $ref: '#/components/responses/409Conflict'
+                "413":
+                    $ref: '#/components/responses/413RequestEntityTooLarge'
+                "422":
+                    $ref: '#/components/responses/422UnprocessableEntity'
+                "429":
+                    $ref: '#/components/responses/429TooManyRequests'
+            summary: Creates or replaces events for an organization
+            tags:
+                - Event
+            x-permission: bxp:event-create
+            x-persistence: true
+            x-scope: private,ncl
     /organizations/{organization_id}/fleets/{fleet_id}/alerts:
         get:
             description: Lists all alerts for the specified fleet.
             parameters:
                 - $ref: '#/components/parameters/filter'
                 - $ref: '#/components/parameters/skip'
-                - $ref: '#/components/parameters/include'
+                - $ref: '#/components/parameters/alert_include'
                 - $ref: '#/components/parameters/limit'
                 - $ref: '#/components/parameters/order_by'
                 - $ref: '#/components/parameters/count'
@@ -1856,7 +2917,7 @@ paths:
                     $ref: '#/components/responses/404NotFound'
             summary: Lists all alerts for a specified fleet
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,ncl
@@ -1899,7 +2960,7 @@ paths:
                     $ref: '#/components/responses/404NotFound'
             summary: Returns a summary of the alert counts for a fleet, grouped by impactArea and severity.
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,ncl
@@ -2008,20 +3069,83 @@ paths:
                     $ref: '#/components/responses/404NotFound'
             summary: Returns a time-series trend of alert counts for a fleet.
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,ncl
         parameters:
             - $ref: '#/components/parameters/organization_id'
             - $ref: '#/components/parameters/fleet_id'
+    /organizations/{organization_id}/fleets/{fleet_id}/events:
+        get:
+            description: |-
+                Retrieves all events or an event summary for the specified fleet.
+
+                Use the `Accept` header to specify the response format:
+                * Specify `application/vnd.netapp.bxp.events+json` to return a detailed event list (default)
+                * Specify `application/vnd.netapp.bxp.eventsummary+json` to return an aggregated summary
+
+                The summary response contains summaryByService, summaryBySeverity, and totalCount.
+            parameters:
+                - $ref: '#/components/parameters/event_filter'
+                - $ref: '#/components/parameters/skip'
+                - $ref: '#/components/parameters/event_include'
+                - $ref: '#/components/parameters/limit'
+                - $ref: '#/components/parameters/event_order_by'
+                - $ref: '#/components/parameters/count'
+                - $ref: '#/components/parameters/continue'
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.events+json:
+                            schema:
+                                $ref: '#/components/schemas/event_1.0_list_response_body'
+                        application/vnd.netapp.bxp.eventsummary+json:
+                            example:
+                                summaryByService:
+                                    - count: 45
+                                      service: BACKUP_AND_RECOVERY
+                                summaryBySeverity:
+                                    - count: 120
+                                      severity: INFORMATIONAL
+                                totalCount: 250
+                            schema:
+                                $ref: '#/components/schemas/eventsummary_1.0_get_response_body'
+                    description: Event list or event summary for the fleet
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+            summary: Lists all events or returns event summary for a given fleet
+            tags:
+                - Event
+            x-permission: bxp:event-read
+            x-persistence: false
+            x-scope: public,private,ncl
+        parameters:
+            - description: Unique identifier of the organization.
+              example: 3b44d359-d125-4665-b605-49d72c2dd7be
+              in: path
+              name: organization_id
+              required: true
+              schema:
+                type: string
+            - description: Unique identifier of the fleet
+              example: 123e4567-e89b-12d3-a456-426614174000
+              in: path
+              name: fleet_id
+              required: true
+              schema:
+                type: string
     /organizations/{organization_id}/systems/{system_id}/alerts:
         get:
             description: Lists all alerts for the specified system.
             parameters:
                 - $ref: '#/components/parameters/filter'
                 - $ref: '#/components/parameters/skip'
-                - $ref: '#/components/parameters/include'
+                - $ref: '#/components/parameters/alert_include'
                 - $ref: '#/components/parameters/limit'
                 - $ref: '#/components/parameters/order_by'
                 - $ref: '#/components/parameters/count'
@@ -2043,7 +3167,7 @@ paths:
                     $ref: '#/components/responses/404NotFound'
             summary: Lists all alerts for a specified system
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,ncl
@@ -2086,7 +3210,7 @@ paths:
                     $ref: '#/components/responses/404NotFound'
             summary: Returns a summary of the alert counts for a system, grouped by impactArea and severity.
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,ncl
@@ -2195,15 +3319,81 @@ paths:
                     $ref: '#/components/responses/404NotFound'
             summary: Returns a time-series trend of alert counts for a system.
             tags:
-                - Alerts
+                - Alert
             x-permission: bxp:alert-read
             x-persistence: false
             x-scope: public,private,ncl
         parameters:
             - $ref: '#/components/parameters/organization_id'
             - $ref: '#/components/parameters/system_id'
+    /organizations/{organization_id}/systems/{system_id}/events:
+        get:
+            description: |-
+                Retrieves all events or an event summary for the specified system.
+
+                Use the `Accept` header to specify the response format:
+                * Specify `application/vnd.netapp.bxp.events+json` to return a detailed event list (default)
+                * Specify `application/vnd.netapp.bxp.eventsummary+json` to return an aggregated summary
+
+                The summary response contains summaryByService, summaryBySeverity, and totalCount.
+            parameters:
+                - $ref: '#/components/parameters/event_filter'
+                - $ref: '#/components/parameters/skip'
+                - $ref: '#/components/parameters/event_include'
+                - $ref: '#/components/parameters/limit'
+                - $ref: '#/components/parameters/event_order_by'
+                - $ref: '#/components/parameters/count'
+                - $ref: '#/components/parameters/continue'
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.events+json:
+                            schema:
+                                $ref: '#/components/schemas/event_1.0_list_response_body'
+                        application/vnd.netapp.bxp.eventsummary+json:
+                            example:
+                                summaryByService:
+                                    - count: 45
+                                      service: BACKUP_AND_RECOVERY
+                                summaryBySeverity:
+                                    - count: 120
+                                      severity: INFORMATIONAL
+                                totalCount: 250
+                            schema:
+                                $ref: '#/components/schemas/eventsummary_1.0_get_response_body'
+                    description: Event list or event summary for the system
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+            summary: Lists all events or returns event summary for a given system
+            tags:
+                - Event
+            x-permission: bxp:event-read
+            x-persistence: false
+            x-scope: public,private,ncl
+        parameters:
+            - description: Unique identifier of the organization
+              example: 3b44d359-d125-4665-b605-49d72c2dd7be
+              in: path
+              name: organization_id
+              required: true
+              schema:
+                type: string
+            - description: Unique identifier of the system
+              example: 789e4567-e89b-12d3-a456-426614174000
+              in: path
+              name: system_id
+              required: true
+              schema:
+                type: string
 security:
     - bxp_api_token: []
     - bxp_bearer_auth: []
 servers:
     - url: '{{.Server}}'
+tags:
+    - description: The Alert APIs allows to insert, query and manage alerts
+      name: Alert

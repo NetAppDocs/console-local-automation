@@ -1,0 +1,533 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-job-.html'
+keywords: 'netapp console,job details,cloudmanager job,specific job,account jobs'
+summary: 'Retrieve particular job details in NetApp Console local deployment'
+---
+
+= Retrieve particular job details in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the details of specific jobs in the NetApp Console. Use this to review job information for monitoring or troubleshooting purposes.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/job/{jobId}`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves the details of specific jobs from the NetApp Console.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|jobId
+|string
+|path
+|True
+a|Job ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|array[link:#job[job]]
+|False
+a|Jobs
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": [
+    {
+      "id": "string",
+      "working-environment-id": "string",
+      "type": "string",
+      "status": "string",
+      "error": "string",
+      "data": {
+        "multi-volume-backup": {
+          "volume": [
+            {
+              "id": "string",
+              "status": "string",
+              "error": "string"
+            }
+          ]
+        },
+        "restore": {
+          "type": "string",
+          "source": {
+            "working-environment-id": "string",
+            "working-environment-name": "string",
+            "bucket": "string",
+            "volume-id": "string",
+            "volume-name": "string",
+            "snapshot": "string"
+          },
+          "target": {
+            "working-environment-id": "string",
+            "working-environment-name": "string",
+            "svm": "string",
+            "volume-name": "string",
+            "path": "string"
+          },
+          "batch": [
+            {
+              "id": "string",
+              "status": "string",
+              "error": "string",
+              "file": [
+                {
+                  "path": "string",
+                  "type": "string"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#volume]
+[.api-collapsible-fifth-title]
+volume
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Volume ID
+
+
+|status
+|string
+|False
+a|SUCCESS / FAILED status
+
+
+|error
+|string
+|False
+a|Error message in case of failure
+
+
+|===
+
+
+[#multi-volume-backup]
+[.api-collapsible-fifth-title]
+multi-volume-backup
+
+Contains individual volume data for multi-volume-backup
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|volume
+|array[link:#volume[volume]]
+|False
+a|Array of objects containing volume backup status or errors with the volume ID
+
+
+|===
+
+
+[#source]
+[.api-collapsible-fifth-title]
+source
+
+Optional object, present only in case of restore operation
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|False
+a|ID of the system that the backup belongs to
+
+
+|working-environment-name
+|string
+|False
+a|Name of the system that the backup belongs to
+
+
+|bucket
+|string
+|False
+a|Bucket that holds the backup
+
+
+|volume-id
+|string
+|False
+a|ID of the backed-up volume
+
+
+|volume-name
+|string
+|False
+a|Name of the backed-up volume
+
+
+|snapshot
+|string
+|False
+a|Name of the backup to restore from
+
+
+|===
+
+
+[#target]
+[.api-collapsible-fifth-title]
+target
+
+Optional object, present only in case of restore operation
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|False
+a|ID of the system to restore to
+
+
+|working-environment-name
+|string
+|False
+a|Name of the system to restore to
+
+
+|svm
+|string
+|False
+a|Storage VM to restore to
+
+
+|volume-name
+|string
+|False
+a|Name of the volume to restore to
+
+
+|volume-size
+|number
+|False
+a|Size of the target volume
+
+
+|path
+|string
+|False
+a|Path in the target volume to restore the files and folders to
+
+
+|===
+
+
+[#file]
+[.api-collapsible-fifth-title]
+file
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|inode
+|number
+|False
+a|Inode number of the file or folder
+
+
+|path
+|string
+|False
+a|Path of the file or folder in the source volume
+
+
+|type
+|string
+|False
+a|Type of the item, file or folder
+
+
+|size
+|number
+|False
+a|Size of the file
+
+
+|mtime
+|number
+|False
+a|Last modification time of the file or folder
+
+
+|===
+
+
+[#batch]
+[.api-collapsible-fifth-title]
+batch
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the restore batch
+
+
+|status
+|string
+|False
+a|Status of the restore batch
+
+
+|error
+|string
+|False
+a|Error message if the restore batch failed
+
+
+|time
+|number
+|False
+a|Start time of the restore batch
+
+
+|file
+|array[link:#file[file]]
+|False
+a|Files and folders in the restore batch
+
+
+|===
+
+
+[#restore]
+[.api-collapsible-fifth-title]
+restore
+
+Contains information about restore job - file and volume restore
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|False
+a|Type of restore - file / volume
+
+
+|source
+|link:#source[source]
+|False
+a|Optional object, present only in case of restore operation
+
+
+|target
+|link:#target[target]
+|False
+a|Optional object, present only in case of restore operation
+
+
+|batch
+|array[link:#batch[batch]]
+|False
+a|Optional array present only in case of restore file operation
+
+
+|===
+
+
+[#data]
+[.api-collapsible-fifth-title]
+data
+
+Optional object, present for batch or individual operations running inside the main job only
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|multi-volume-backup
+|link:#multi-volume-backup[multi-volume-backup]
+|False
+a|Contains individual volume data for multi-volume-backup
+
+
+|restore
+|link:#restore[restore]
+|False
+a|Contains information about restore job - file and volume restore
+
+
+|===
+
+
+[#job]
+[.api-collapsible-fifth-title]
+job
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the job
+
+
+|working-environment-id
+|string
+|False
+a|ID of the system that the job runs on
+
+
+|type
+|string
+|False
+a|Type of the job
+
+
+|status
+|string
+|False
+a|Status of the job
+
+
+|error
+|string
+|False
+a|Error message if the job failed
+
+
+|time
+|number
+|False
+a|Start time of the job
+
+
+|data
+|link:#data[data]
+|False
+a|Optional object, present for batch or individual operations running inside the main job only
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

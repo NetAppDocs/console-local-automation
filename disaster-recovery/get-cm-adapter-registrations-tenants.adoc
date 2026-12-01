@@ -1,0 +1,176 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-cm-adapter-registrations-tenants.html'
+keywords: 'tenant registration,registration status,console adapter,tenant details,effective license'
+summary: 'Retrieve tenant registration status in NetApp Console local deployment'
+---
+
+= Retrieve tenant registration status in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the tenant registration status and details from the Console adapter. Use this to verify the registration status of a tenant in a local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/cm-adapter/registrations/tenants`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|fields
+|string
+|query
+|False
+a|Comma-separated optional response fields. Use `license` to include the effective license object used by the UI during startup.
+
+* enum: ["license"]
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the tenant registration details.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|tenant_id
+|string
+|False
+a|Unique identifier for the tenant registration. Empty when the tenant is not onboarded.
+
+
+|onboarded
+|boolean
+|True
+a|Persisted onboarding state. Set to true only after the tenant onboarding workflow completes successfully. Existing legacy records without this field are treated as onboarded.
+
+
+|force_reset_required
+|boolean
+|True
+a|Set to true when service account activation failed because an account with the same name already exists. Clients can retry onboarding with x-force-create-credentials=true and a random four-character x-sa-suffix.
+
+
+|is_legacy_admin
+|boolean
+|True
+a|Set to true when the user has a legacy privileged role and does not require a granular V4 permissions lookup.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "tenant_id": "550e8400-e29b-41d4-a716-446655440000",
+  "onboarded": true,
+  "force_reset_required": false,
+  "is_legacy_admin": false
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

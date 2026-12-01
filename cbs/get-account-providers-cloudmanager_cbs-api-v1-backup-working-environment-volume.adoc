@@ -1,0 +1,420 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-backup-working-environment-volume.html'
+keywords: 'backup recovery,volume details,netapp backup,working environment,backup policy'
+summary: 'Retrieve volume details in NetApp Console local deployment'
+---
+
+= Retrieve volume details in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves details of all volumes for a specified system backed up using the NCL Backup and Recovery service. Use this to view comprehensive information about each volume, including backup status, snapshot details, and ransomware scan results.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Retrieves details of all the volumes for a specified system backed up by using the NetApp Backup and Recovery service. It retrieves the volume name, volume type, protocol, storage VM, backup status, last backup creation time, snapshot count, associated backup policy, and backup policy rules. It also retrieves details of the, object lock, ransomware scan status, last ransomware scan, and ransomware detected snapshots with last ransomware scan information.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|partial
+|boolean
+|query
+|False
+a|Returns only a partial response from the NetApp Backup and Recovery service database. API calls with this query parameter skip fetching data from ONTAP.
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|volume
+|array[link:#volume[volume]]
+|False
+a|Volumes
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "volume": [
+    {
+      "file-system-id": "string",
+      "name": "string",
+      "type": "string",
+      "style": "string",
+      "protocol": "string",
+      "svm": "string",
+      "status": "string",
+      "backup-status": "string",
+      "snapshot-count": "string",
+      "backup-policy": {
+        "name": "string",
+        "rule": [
+          {
+            "label": "string",
+            "retention": "string"
+          }
+        ]
+      },
+      "snaplock-type": "string",
+      "lag": "string",
+      "capacity": {
+        "allocated": "string",
+        "used": "string",
+        "charging": "string",
+        "logicalUsedSize": "string"
+      },
+      "object-lock": "string",
+      "ransomware-scan-status": "string",
+      "ransomware-detected-snapshots": [
+        {
+          "snapshot-id": "string",
+          "snapshot-name": "string"
+        }
+      ]
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|===
+
+
+[#backup-policy]
+[.api-collapsible-fifth-title]
+backup-policy
+
+Backup policy of the volume
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the backup policy
+
+
+|rule
+|array[link:#rule[rule]]
+|False
+a|Rules of the backup policy
+
+
+|===
+
+
+[#capacity]
+[.api-collapsible-fifth-title]
+capacity
+
+Capacity of the volume
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|allocated
+|string
+|False
+a|Allocated size of the volume
+
+
+|used
+|string
+|False
+a|Used size of the volume
+
+
+|charging
+|string
+|False
+a|Chargeable capacity of the volume
+
+
+|logicalUsedSize
+|string
+|False
+a|Logical used size of the volume
+
+
+|===
+
+
+[#ransomware-detected-snapshots]
+[.api-collapsible-fifth-title]
+ransomware-detected-snapshots
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|snapshot-id
+|string
+|False
+a|ID of the snapshot
+
+
+|snapshot-name
+|string
+|False
+a|Name of the snapshot
+
+
+|last-ransomware-scan
+|number
+|False
+a|Time of the last ransomware scan of the snapshot
+
+
+|===
+
+
+[#volume]
+[.api-collapsible-fifth-title]
+volume
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|file-system-id
+|string
+|False
+a|File system ID (UUID) of the volume
+
+
+|name
+|string
+|False
+a|Name of the volume
+
+
+|type
+|string
+|False
+a|Type of the volume
+
+
+|style
+|string
+|False
+a|Style of the volume, such as flexvol or flexgroup
+
+
+|protocol
+|string
+|False
+a|Protocol of the volume, such as NFS or SMB
+
+
+|svm
+|string
+|False
+a|Storage VM of the volume
+
+
+|status
+|string
+|False
+a|Status of the volume
+
+
+|backup-status
+|string
+|False
+a|Backup status of the volume
+
+
+|last-backup-creation-time
+|number
+|False
+a|Creation time of the latest backup of the volume
+
+
+|snapshot-count
+|string
+|False
+a|Number of snapshots of the volume
+
+
+|backup-policy
+|link:#backup-policy[backup-policy]
+|False
+a|Backup policy of the volume
+
+
+|snaplock-type
+|string
+|False
+a|SnapLock type of the volume
+
+
+|lag
+|string
+|False
+a|Lag time of the backup relationship of the volume
+
+
+|capacity
+|link:#capacity[capacity]
+|False
+a|Capacity of the volume
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the volume
+
+
+|ransomware-scan-status
+|string
+|False
+a|Result of the last ransomware scan of the volume
+
+
+|last-ransomware-scan
+|number
+|False
+a|Time of the last ransomware scan of the volume
+
+
+|ransomware-detected-snapshots
+|array[link:#ransomware-detected-snapshots[ransomware-detected-snapshots]]
+|False
+a|Snapshots in which ransomware was detected
+
+
+|geometry
+|number
+|False
+a|Number of constituents of the FlexGroup volume
+
+
+|aggregate-count
+|number
+|False
+a|Number of aggregates that the volume is on
+
+
+|cbsChargingEnabled
+|boolean
+|False
+a|Whether Backup and Recovery charging applies to the volume
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

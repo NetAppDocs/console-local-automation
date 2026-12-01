@@ -55,7 +55,7 @@ a|Capacity policy ID
 == Response
 
 ```
-Status: 200, Successfully retrieved capacity policy
+Status: 200, Successfully retrieved capacity policy.
 ```
 
 
@@ -159,7 +159,7 @@ a|Volume type setting of the capacity policy.
 [source,json,subs=+macros]
 {
   "autoGrow": "GROW",
-  "description": "Policy for production workloads with auto-grow and tiering",
+  "description": "Policy for production workloads with auto-grow and tiering.",
   "id": "123e4567-e89b-12d3-a456-426614174000",
   "metadata": {
     "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",

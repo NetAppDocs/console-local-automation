@@ -1,0 +1,95 @@
+---
+paths:
+  "/catalog":
+    get:
+      x-doc:
+        title: Retrieve the supported services and rules catalog in NetApp Console local deployment
+        category: Catalog
+        filename: get-catalog.html
+        sidebar_title: Retrieve the supported services and rules catalog
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: catalog singleton,global catalog,curated rules,autonomous engine,nested services
+          lead: Retrieves the supported services and rules catalog in a NetApp Console local deployment. Use this to access the global catalog document, which includes nested services and curated rules not scoped by an organization.
+  "/health":
+    get:
+      x-doc:
+        title: Retrieve the Autonomous Engine service health status in NetApp Console local deployment
+        category: Health
+        filename: get-health.html
+        sidebar_title: Retrieve the service health status 
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: health status,autonomous engine,service health,service version,health check
+          lead: Retrieves the health status of the Autonomous Engine service. Use this to monitor the service's operational status and ensure it is functioning correctly in your local deployment.
+  "/organizations/{organization_id}/storage-classes/{storage_class_id}/rules":
+    delete:
+      x-doc:
+        title: Delete all rule policies for a storage class in NetApp Console local deployment
+        category: Policies
+        filename: delete-organizations-storage-classes-rules.html
+        sidebar_title: Delete all rule policies for a storage class
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storage class,rule policy,organization,storage cleanup,delete rules
+          lead: Deletes all rule policies for a storage class in the organization. Use this to ensure a clean state during storage class cleanup.
+    get:
+      x-doc:
+        title: List stored rule policies for a storage class in NetApp Console local deployment
+        category: Policies
+        filename: get-organizations-storage-classes-rules.html
+        sidebar_title: List stored rule policies for a storage class
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storage classes,rules list,rule policy,storage class rules,organization storage
+          lead: Retrieves stored rule policies for a storage class. Use this to view the rule policy records specific to your organization and storage class.
+    post:
+      x-doc:
+        title: Create a storage class rule policy in NetApp Console local deployment
+        category: Policies
+        filename: post-organizations-storage-classes-rules.html
+        sidebar_title: Create a storage class rule policy
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: organization rule,storage class rule,rule policy creation,autonomous engine rule,explicit rule policy
+          lead: Creates a storage class rule policy for an organization, defining explicit rules for storage management. Use this to manage and preserve specific storage configurations within the local deployment.
+  "/organizations/{organization_id}/storage-classes/{storage_class_id}/rules/{rule_id}":
+    delete:
+      x-doc:
+        title: Delete a storage class rule policy in NetApp Console local deployment
+        category: Policies
+        filename: delete-organizations-storage-classes-rules-.html
+        sidebar_title: Delete a storage class rule policy
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: delete policy,storage class,rule removal,policy deletion,not found
+          lead: Deletes a storage class rule policy, removing the policy record and indicating the rule is off for the specified storage class.
+    get:
+      x-doc:
+        title: Retrieve a storage class rule policy in NetApp Console local deployment
+        category: Policies
+        filename: get-organizations-storage-classes-rules-.html
+        sidebar_title: Retrieve a storage class rule policy
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: organization storage,storage class,policy catalog,catalog rule,persisted policy
+          lead: Retrieves a storage class rule policy in a local deployment, providing the persisted policy for the catalog rule specified.
+    patch:
+      x-doc:
+        title: Update a storage class rule policy in NetApp Console local deployment
+        category: Policies
+        filename: patch-organizations-storage-classes-rules-.html
+        sidebar_title: Update a storage class rule policy
+        subcategory:
+        explorer: false 
+
+        ai-gen:
+          keywords: change rule,enabled state,storage class,rule policy,organization storage
+          lead: Updates the enabled state of a storage class rule policy in an Autonomous Engine API local deployment. This allows you to manage which rule policies are active within your deployment.

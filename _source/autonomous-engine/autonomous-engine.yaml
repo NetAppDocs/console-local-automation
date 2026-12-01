@@ -1,0 +1,1391 @@
+openapi: 3.0.3
+components:
+    headers:
+        Location:
+            description: |-
+                Location of the newly created policy at its organization, storage
+                class, and catalog rule path.
+            schema:
+                example: /organizations/19efce0a-f344-4831-9686-6e7116e4fc3a/storage-classes/9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3/rules/ae.alert.volume-used-percentage-breach
+                format: uri
+                type: string
+        X-Request-Id:
+            description: Unique identifier for the request
+            schema:
+                format: uuid
+                type: string
+    parameters:
+        continue:
+            description: |-
+                Indicates the token to resume from when listing a collection.
+
+
+                URL examples: "continue=[Continue Token from Collection Metadata]"
+
+
+                OpenAPI examples: "[Continue Token from Collection Metadata]"
+            in: query
+            name: continue
+            schema:
+                $ref: '#/components/schemas/query_continue'
+        count:
+            description: |-
+                Indicates if the total number of resources should be returned in the response object.
+
+
+                URL examples: "count=true"
+
+
+                OpenAPI examples: "true"
+            in: query
+            name: count
+            schema:
+                $ref: '#/components/schemas/query_count'
+        filter:
+            description: |-
+                Specifies which rule policies to return when listing the collection. Each condition has the form `field eq 'value'`. Only the equality operator (`eq`) is supported.
+
+
+                Supported fields:
+                * `ruleId`: Autonomous Engine identifier of the catalog rule, for example `ae.alert.snapshot-policy-drift`
+                * `enabled`: `true` or `false`
+                * `id`: server-assigned identifier of the rule policy
+
+
+                To combine conditions, separate them with commas. A policy is returned only when it matches every condition. Field names are case-sensitive, and values must be in single quotes. Any other operator or field returns "400 Bad Request".
+
+
+                URL examples: "filter=enabled%20eq%20%27true%27", "filter=ruleId%20eq%20%27ae.alert.snapshot-policy-drift%27,enabled%20eq%20%27true%27"
+
+
+                OpenAPI examples: "enabled eq 'true'", "ruleId eq 'ae.alert.snapshot-policy-drift',enabled eq 'true'"
+            in: query
+            name: filter
+            schema:
+                $ref: '#/components/schemas/query_filter'
+        include:
+            description: |-
+                Specifies which fields should be returned when listing a collection.
+
+
+                URL examples: "include=id", "include=id,name"
+
+
+                OpenAPI examples: "id"
+            in: query
+            name: include
+            schema:
+                $ref: '#/components/schemas/query_include'
+        limit:
+            description: |-
+                Specifies the maximum number of resources to return when listing a collection.
+
+
+                URL examples: "limit=2"
+
+
+                OpenAPI examples: "2"
+            in: query
+            name: limit
+            schema:
+                $ref: '#/components/schemas/query_limit'
+        metadata:
+            description: |-
+                Indicates if the metadata should be returned in the response object.
+
+
+                URL examples: "metadata=true"
+
+                OpenAPI examples: "true"
+            in: query
+            name: metadata
+            schema:
+                $ref: '#/components/schemas/query_metadata'
+        order_by:
+            description: |-
+                Indicates the sort order of rule policies when listing the collection. Specify one field, optionally followed by `desc` for descending order. The default order is ascending. When no `orderBy` is given, results are sorted by `ruleId` in ascending order.
+
+
+                Supported fields: `ruleId`, `enabled`, `id`, `creationTimestamp`, `modificationTimestamp`
+
+
+                When sorting by a field other than `ruleId`, records with the same value are further ordered by `ruleId`. Any other field, more than one field, or a direction other than `desc` returns "400 Bad Request".
+
+
+                URL examples: "orderBy=creationTimestamp", "orderBy=creationTimestamp%20desc"
+
+
+                OpenAPI examples: "creationTimestamp desc"
+            in: query
+            name: orderBy
+            schema:
+                $ref: '#/components/schemas/query_order_by'
+        organization_id:
+            description: |-
+                Organization identifier for multi-tenant isolation. Scopes the
+                request to this organization.
+            example: 19efce0a-f344-4831-9686-6e7116e4fc3a
+            in: path
+            name: organization_id
+            required: true
+            schema:
+                format: uuid
+                type: string
+        rule_id:
+            description: |-
+                Natural key of a curated rule in the global Autonomous Engine catalog.
+                This is the Autonomous Engine identifier, in the format <code>ae.&lt;integration&gt;.&lt;name&gt;</code>,
+                It is not a UUID.
+            example: ae.alert.volume-used-percentage-breach
+            in: path
+            name: rule_id
+            required: true
+            schema:
+                minLength: 1
+                type: string
+        skip:
+            description: |-
+                Specifies the number of resources to skip when listing a collection.
+
+
+                URL examples: "skip=1"
+
+
+                OpenAPI examples: "1"
+            in: query
+            name: skip
+            schema:
+                $ref: '#/components/schemas/query_skip'
+        storage_class_id:
+            description: |-
+                Foreign key identifying a storage class owned by the Storage Class API.
+                Both system-defined and user-defined storage classes are supported.
+            example: 9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3
+            in: path
+            name: storage_class_id
+            required: true
+            schema:
+                format: uuid
+                type: string
+    responses:
+        400BadRequest:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The supplied query parameters are invalid.
+                        status: "400"
+                        title: Invalid query parameters
+                        type: https://bluexp.netapp.io/problems/1
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Bad Request
+        401Unauthorized:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The request is missing the required bearer token.
+                        status: "401"
+                        title: Missing bearer token
+                        type: https://bluexp.netapp.io/problems/1
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Unauthorized
+        403Forbidden:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The requested operation isn't permitted.
+                        status: "403"
+                        title: Operation not permitted
+                        type: https://bluexp.netapp.io/problems/11
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Forbidden
+        404NotFound:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The collection specified in the request URI wasn't found.
+                        status: "404"
+                        title: Collection not found
+                        type: https://bluexp.netapp.io/problems/2
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Not Found
+        409Conflict:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The request body JSON contains a field that conflicts with an idempotent value.
+                        status: "409"
+                        title: JSON resource conflict
+                        type: https://bluexp.netapp.io/problems/10
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Conflict
+        413RequestEntityTooLarge:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The request entity is too large.
+                        status: "413"
+                        title: Request entity too large
+                        type: https://bluexp.netapp.io/problems/17
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Request Entity Too Large
+        422UnprocessableEntity:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The request body is well-formed but contains semantically invalid field combinations.
+                        status: "422"
+                        title: Unprocessable entity
+                        type: https://bluexp.netapp.io/problems/1
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Unprocessable Entity
+        429TooManyRequests:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: Too many requests have been made. Please retry later.
+                        status: "429"
+                        title: Too many requests
+                        type: https://bluexp.netapp.io/problems/1
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Too Many Requests
+        503ServiceNotReady:
+            content:
+                application/vnd.netapp.bxp.problem+json:
+                    example:
+                        detail: The service is not ready to handle requests.
+                        status: "503"
+                        title: Service not ready
+                        type: https://bluexp.netapp.io/problems/15
+                    schema:
+                        $ref: '#/components/schemas/type_bxp_problem_detail'
+            description: Service Not Ready
+    schemas:
+        catalog_1.0_get_response_body:
+            additionalProperties: false
+            properties:
+                id:
+                    description: Stable server-assigned UUID of the global catalog singleton.
+                    example: 4e506213-bd45-4d52-964b-f96aa9fd8213
+                    format: uuid
+                    type: string
+                metadata:
+                    $ref: '#/components/schemas/type_bxp_metadata'
+                services:
+                    description: |-
+                        Services with rules curated for autonomous remediation inside this
+                        singleton catalog document.
+                    items:
+                        additionalProperties: false
+                        properties:
+                            rules:
+                                description: Curated rules supported from this source service.
+                                items:
+                                    additionalProperties: false
+                                    properties:
+                                        alertRuleIds:
+                                            description: |-
+                                                Alert rule identifiers that this catalog rule handles.
+                                                Contains one identifier for a one-to-one rule and
+                                                several for a one-to-many rule. An alert whose rule
+                                                identifier is in this list is handled as this catalog
+                                                rule. Each Alert rule identifier appears under at most
+                                                one catalog rule. Present only for rules sourced from
+                                                the Alert Service.
+                                            example:
+                                                - 4ab31581-bf23-5f0a-bfb6-b974f104c2ae
+                                            items:
+                                                example: 4ab31581-bf23-5f0a-bfb6-b974f104c2ae
+                                                minLength: 1
+                                                type: string
+                                            minItems: 1
+                                            type: array
+                                            uniqueItems: true
+                                        ruleId:
+                                            description: |-
+                                                Autonomous Engine identifier of the catalog rule, in the format: <code>ae.&lt;integration&gt;.&lt;name&gt;</code>. It is the natural key of
+                                                rule policies and is distinct from the rule identifiers
+                                                used by source services, which are listed in fields such
+                                                as alertRuleIds.
+                                            example: ae.alert.volume-used-percentage-breach
+                                            minLength: 1
+                                            type: string
+                                        ruleName:
+                                            description: Display name of the catalog rule.
+                                            example: Volume Used Percentage Breach
+                                            minLength: 1
+                                            type: string
+                                    required:
+                                        - ruleId
+                                        - ruleName
+                                    type: object
+                                type: array
+                            serviceName:
+                                description: Name of the source service.
+                                example: Alert Service
+                                type: string
+                        required:
+                            - serviceName
+                            - rules
+                        type: object
+                    type: array
+                type:
+                    description: |-
+                        Media type of the resource.
+                        Defined values are:
+                        * "application/vnd.netapp.bxp.autonomousengine.catalog"
+                    enum:
+                        - application/vnd.netapp.bxp.autonomousengine.catalog
+                    example: application/vnd.netapp.bxp.autonomousengine.catalog
+                    type: string
+                version:
+                    description: |-
+                        Version of the resource.
+                        Defined values are:
+                        * "1.0"
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - id
+                - services
+            type: object
+        health_1.0_get_response_body:
+            additionalProperties: false
+            properties:
+                id:
+                    description: Stable server-assigned UUID of the health singleton.
+                    example: 76c1c3b5-cfd1-40e7-a57a-42db2ee9db1a
+                    format: uuid
+                    type: string
+                metadata:
+                    $ref: '#/components/schemas/type_bxp_metadata'
+                service:
+                    description: Name of the service.
+                    example: autonomous-engine
+                    type: string
+                status:
+                    description: |-
+                        Health status of the service.
+                        Defined values are:
+                        * "HEALTHY" - Service is operational.
+                        * "UNHEALTHY" - Service has issues.
+                        * "DEGRADED" - Service is only partially operational.
+                    enum:
+                        - HEALTHY
+                        - UNHEALTHY
+                        - DEGRADED
+                    example: HEALTHY
+                    type: string
+                type:
+                    description: |-
+                        Media type of the resource.
+                        Defined values are:
+                        * "application/vnd.netapp.bxp.health"
+                    enum:
+                        - application/vnd.netapp.bxp.health
+                    example: application/vnd.netapp.bxp.health
+                    type: string
+                version:
+                    description: |-
+                        Version of the resource.
+                        Defined values are:
+                        * "1.0"
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - id
+                - status
+                - service
+                - metadata
+            type: object
+        policy_1.0_get_response_body:
+            additionalProperties: false
+            properties:
+                enabled:
+                    description: |-
+                        Indicates whether autonomous action is allowed for this rule in this storage
+                        class. Stored false and absence both mean off; stored false
+                        preserves the caller's explicit choice.
+                    example: true
+                    type: boolean
+                id:
+                    description: Server-assigned globally unique identifier of the persisted policy.
+                    example: 668cf3f2-3f96-46ef-9f8b-88d258972399
+                    format: uuid
+                    type: string
+                metadata:
+                    $ref: '#/components/schemas/type_bxp_metadata'
+                organizationId:
+                    description: Organization that owns the policy record.
+                    example: 19efce0a-f344-4831-9686-6e7116e4fc3a
+                    format: uuid
+                    type: string
+                ruleId:
+                    description: Natural key matching a rule in the global Autonomous Engine catalog.
+                    example: ae.alert.volume-used-percentage-breach
+                    minLength: 1
+                    type: string
+                storageClassId:
+                    description: Foreign key identifying the storage class in the Storage Class API.
+                    example: 9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3
+                    format: uuid
+                    type: string
+                type:
+                    description: |-
+                        Media type of the resource.
+                        Defined values are:
+                        * "application/vnd.netapp.bxp.autonomousengine.policy"
+                    enum:
+                        - application/vnd.netapp.bxp.autonomousengine.policy
+                    example: application/vnd.netapp.bxp.autonomousengine.policy
+                    type: string
+                version:
+                    description: |-
+                        Version of the resource.
+                        Defined values are:
+                        * "1.0"
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - id
+                - organizationId
+                - storageClassId
+                - ruleId
+                - enabled
+            type: object
+        policy_1.0_list_response_body:
+            additionalProperties: false
+            properties:
+                count:
+                    description: |-
+                        Total number of stored policy records matching the request. This
+                        property is returned when the count query parameter is true.
+                    example: 1
+                    minimum: 0
+                    type: integer
+                items:
+                    description: |-
+                        Stored policy records for the storage class. An empty array means
+                        all catalog rules are off for this storage class.
+                    items:
+                        $ref: '#/components/schemas/policy_1.0_get_response_body'
+                    type: array
+                metadata:
+                    $ref: '#/components/schemas/type_bxp_metadata_list'
+                type:
+                    description: |-
+                        Media type of the resource.
+                        Defined values are:
+                        * "application/vnd.netapp.bxp.autonomousengine.policies"
+                    enum:
+                        - application/vnd.netapp.bxp.autonomousengine.policies
+                    example: application/vnd.netapp.bxp.autonomousengine.policies
+                    type: string
+                version:
+                    description: |-
+                        Version of the list format.
+                        Defined values are:
+                        * "1.0"
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - type
+                - version
+                - items
+            type: object
+        policy_1.0_patch_request_body:
+            additionalProperties: false
+            properties:
+                enabled:
+                    description: |-
+                        New explicit enabled state for the existing policy record. Both
+                        true and false are persisted; false preserves the caller's choice.
+                    example: false
+                    type: boolean
+                type:
+                    description: |-
+                        Media type of the resource.
+                        Defined values are:
+                        * "application/vnd.netapp.bxp.autonomousengine.policy"
+                    enum:
+                        - application/vnd.netapp.bxp.autonomousengine.policy
+                    example: application/vnd.netapp.bxp.autonomousengine.policy
+                    type: string
+                version:
+                    description: |-
+                        Version of the resource.
+                        Defined values are:
+                        * "1.0"
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - enabled
+            type: object
+        policy_1.0_post_request_body:
+            additionalProperties: false
+            properties:
+                enabled:
+                    description: |-
+                        Initial explicit enabled state. Both true and false are persisted;
+                        false preserves an explicit choice even though absence also means off.
+                    example: true
+                    type: boolean
+                ruleId:
+                    description: Identifier of a rule returned by the Autonomous Engine catalog.
+                    example: ae.alert.volume-used-percentage-breach
+                    minLength: 1
+                    type: string
+                type:
+                    description: |-
+                        Media type of the resource.
+                        Defined values are:
+                        * "application/vnd.netapp.bxp.autonomousengine.policy"
+                    enum:
+                        - application/vnd.netapp.bxp.autonomousengine.policy
+                    example: application/vnd.netapp.bxp.autonomousengine.policy
+                    type: string
+                version:
+                    description: |-
+                        Version of the resource.
+                        Defined values are:
+                        * "1.0"
+                    enum:
+                        - "1.0"
+                    example: "1.0"
+                    type: string
+            required:
+                - ruleId
+                - enabled
+            type: object
+        query_continue:
+            description: Format of the continue query parameter.
+            pattern: ^([A-Za-z0-9+/]{4})*(([A-Za-z0-9+/]{2})==|([A-Za-z0-9+/]{3})=)?$
+            type: string
+            x-common: true
+        query_count:
+            description: Format of the count query parameter.
+            pattern: ^true$
+            type: string
+            x-common: true
+        query_filter:
+            description: Format of the filter query parameter.
+            pattern: ^(([0-9a-zA-Z]+(\[\*\])?)((\.[0-9a-zA-Z]+(\[\*\])?)+)? (eq|lt|gt|lte|gte|in) '([0-9a-zA-Z.,-_:@ {}\"])+')(,(\1))*$
+            type: string
+            x-common: true
+        query_include:
+            description: Format of the include query parameter.
+            pattern: ^([0-9a-zA-Z]+)(,[0-9a-zA-Z]+)*$
+            type: string
+            x-common: true
+        query_limit:
+            description: Format of the limit query parameter.
+            pattern: ^([1-9][0-9]*)$
+            type: string
+            x-common: true
+        query_metadata:
+            description: Format of the metadata query parameter.
+            pattern: ^(true|false)$
+            type: string
+        query_order_by:
+            description: Format of the order_by query parameter.
+            pattern: ^(([0-9a-zA-Z]+)( desc)?)$
+            type: string
+            x-common: true
+        query_skip:
+            description: Format of the skip query parameter.
+            pattern: ^([1-9][0-9]*)$
+            type: string
+            x-common: true
+        type_bxp_api_relative_uri:
+            description: String describing a relative URI.
+            pattern: ^(\/([-0-9a-zA-Z])+)+$
+            type: string
+            x-common: true
+        type_bxp_identifier:
+            description: |-
+                JSON string containing a Resource ID.
+                Defined values are: * Conforms to the UUIDv4 Schema
+            example: 666a3f38-d4fa-5b62-a391-a69029758d32
+            format: uuid
+            type: string
+            x-common: true
+        type_bxp_invalid_reason:
+            properties:
+                details:
+                    description: |
+                        The description of the invalid reasons. The possible values are:
+                        1. CERT_NOT_YET_VALID: The certificate is not yet valid.
+                        2. CERT_HOST_MISMATCH: The host name does not match the CN or subject alt name.
+                        3. CERT_WEAK_ENCRYPTION_KEY_SIZE: The certificate has weak encryption key size.
+                        4. CERT_CHAIN_BROKEN: The certificate chain is broken.
+                        5. CERT_INVALID_SIGNATURE: The certificate has an invalid signature.
+                        6. OTHER: Any other invalid reason.
+                    example: Host name is not matching with CN or subject alt name
+                    type: string
+                error:
+                    description: The error enum value for the invalid certificate.
+                    enum:
+                        - CERT_NOT_YET_VALID
+                        - CERT_HOST_MISMATCH
+                        - CERT_WEAK_ENCRYPTION_KEY_SIZE
+                        - CERT_CHAIN_BROKEN
+                        - CERT_INVALID_SIGNATURE
+                        - OTHER
+                    example: CERT_HOST_MISMATCH
+                    type: string
+            type: object
+            x-common: true
+        type_bxp_label:
+            description: Name/value pair.
+            example:
+                name: secure
+                value: "true"
+            properties:
+                name:
+                    description: Name of the label.
+                    type: string
+                value:
+                    description: Value of the label.
+                    type: string
+            required:
+                - name
+                - value
+            type: object
+            x-common: true
+        type_bxp_labels:
+            description: JSON Array of Name/value pairs.
+            example:
+                - name: secure
+                  value: "true"
+            items:
+                $ref: '#/components/schemas/type_bxp_label'
+            type: array
+            uniqueItems: true
+            x-common: true
+        type_bxp_link:
+            description: Link relationship
+            properties:
+                hints:
+                    properties:
+                        accept-post:
+                            description: Provides details about which media types are accepted when creating a resource.
+                            type: object
+                        accept-put:
+                            description: Indicates details about what media types are accepted when updating a resource.
+                            type: object
+                        allow:
+                            description: |-
+                                An array of methods that can be used to interact with the link target.
+
+                                Defined values for collections:
+
+                                "POST" - Indicates if new resources can be created in the collection.
+                                Defined values for resources:
+
+                                "PUT" - Indicates if the resource can be modified
+                                "DELETE" - Indicates if the resource can be deleted
+                            items:
+                                enum:
+                                    - POST
+                                    - GET
+                                    - PUT
+                                    - DELETE
+                                type: string
+                            type: array
+                        permissions:
+                            description: List of the permissions required to use the link.
+                            items:
+                                pattern: ^([a-z]([a-zA-Z])*)(-[a-z]([a-zA-Z])*){1,2}$
+                                type: string
+                            type: array
+                        status:
+                            description: |-
+                                Indicates if the target of the link is deprecated.
+
+                                Defined values are:
+
+                                "deprecated"
+                            enum:
+                                - deprecated
+                            type: string
+                    type: object
+                href:
+                    $ref: '#/components/schemas/type_bxp_api_relative_uri'
+                rel:
+                    description: The type of relationship for the link. Values are defined in the IANA Link Relationships registry, or an extension relationship type as specified in section 2.1.2 of RFC 8288.
+                    enum:
+                        - self
+                        - canonical
+                        - collection
+                        - up
+                        - related
+                        - service-doc
+                        - service-desc
+                    type: string
+                targetSchema:
+                    description: |-
+                        Link to a JSON schema that can be used to validate the target of the link (response body).
+
+                        The preferred format is a $ref link to an external schema.
+
+                        This field is optional and should only be included when there is a known schema for the target of the href.
+
+                        See https://json-schema.org/draft/2019-09/json-schema-hypermedia.html#rfc.section.9.2 for more details.
+                    type: object
+                title:
+                    description: |-
+                        Label of a link such that it can be used as a human-readable identifier (e.g., a menu entry).
+
+                        Minimum length: 0
+                        Maximum length: 1023
+                    maxLength: 1023
+                    minLength: 1
+                    type: string
+                type:
+                    description: |-
+                        The media type of the target of the href.
+
+                        This field is optional and should be included when there is a known media type for the target of the href.
+
+                        See https://developer.mozilla.org/en-US/docs/Web/HTML/Element/link for more details.
+                    pattern: ^((application\/vnd\.netapp(\.(([a-z])([a-zA-Z0-9]){0,30})){1,3})(-v(([0-9]){1,3}))?)$
+                    type: string
+            required:
+                - rel
+                - href
+            type: object
+            x-common: true
+        type_bxp_links:
+            description: Array of link relationships associated with the resource or ID.
+            items:
+                $ref: '#/components/schemas/type_bxp_link'
+            type: array
+            uniqueItems: true
+            x-common: true
+        type_bxp_metadata:
+            description: Metadata associated with the resource.
+            properties:
+                createdBy:
+                    description: UUID of the user who created the resource.
+                    example: 666a3f38-d4fa-5b62-a391-a69029758d32
+                    format: uuid
+                    type: string
+                creationTimestamp:
+                    description: Resource creation date.
+                    example: "2022-10-06T20:58:16.305662Z"
+                    format: date-time
+                    type: string
+                labels:
+                    description: Array of name/value pairs representing additional information for the resource.
+                    items:
+                        $ref: '#/components/schemas/type_bxp_label'
+                    type: array
+                    uniqueItems: true
+                modificationTimestamp:
+                    description: Resource modification date.
+                    example: "2022-10-06T20:58:16.305662Z"
+                    format: date-time
+                    type: string
+                modifiedBy:
+                    description: UUID of the user who modified the resource.
+                    example: 666a3f38-d4fa-5b62-a391-a69029758d32
+                    format: uuid
+                    type: string
+            type: object
+            x-common: true
+        type_bxp_metadata_list:
+            description: Metadata associated with a list of resources.
+            properties:
+                count:
+                    type: number
+                createdBy:
+                    description: UUID of the user who created the resource.
+                    example: 666a3f38-d4fa-5b62-a391-a69029758d32
+                    format: uuid
+                    type: string
+                creationTimestamp:
+                    description: Resource creation date.
+                    example: "2022-10-06T20:58:16.305662Z"
+                    format: date-time
+                    type: string
+                labels:
+                    description: Array of name/value pairs representing additional information for the resource.
+                    items:
+                        $ref: '#/components/schemas/type_bxp_label'
+                    type: array
+                    uniqueItems: true
+                modificationTimestamp:
+                    description: Resource modification date.
+                    example: "2022-10-06T20:58:16.305662Z"
+                    format: date-time
+                    type: string
+                modifiedBy:
+                    description: UUID of the user who modified the resource.
+                    example: 666a3f38-d4fa-5b62-a391-a69029758d32
+                    format: uuid
+                    type: string
+            type: object
+            x-common: true
+        type_bxp_metadata_update:
+            description: Metadata associated to an updated resource.
+            properties:
+                createdBy:
+                    description: UUID of the user who created the resource.
+                    example: 666a3f38-d4fa-5b62-a391-a69029758d32
+                    format: uuid
+                    type: string
+                creationTimestamp:
+                    description: Resource creation date.
+                    example: "2022-10-06T20:58:16.305662Z"
+                    format: date-time
+                    type: string
+                labels:
+                    description: Array of name/value pairs representing additional information for the resource.
+                    items:
+                        $ref: '#/components/schemas/type_bxp_label'
+                    type: array
+                    uniqueItems: true
+                modificationTimestamp:
+                    description: Resource modification date.
+                    example: "2022-10-06T20:58:16.305662Z"
+                    format: date-time
+                    type: string
+                modifiedBy:
+                    description: UUID of the user who modified the resource.
+                    example: 666a3f38-d4fa-5b62-a391-a69029758d32
+                    format: uuid
+                    type: string
+            type: object
+            x-common: true
+        type_bxp_problem_detail:
+            additionalProperties: true
+            description: Represents a problem detail returned by an API in case of error.
+            properties:
+                correlationId:
+                    description: Internal UUID representing the request or trace ID related.
+                    format: uuid
+                    type: string
+                detail:
+                    description: Details about the problem.
+                    enum:
+                        - The resource specified in the request URI wasn't found.
+                    type: string
+                invalidParams:
+                    description: List of invalid parameters.
+                    items:
+                        properties:
+                            name:
+                                description: Name of the invalid parameter.
+                                type: string
+                            reason:
+                                description: Reason why the parameter is invalid.
+                                type: string
+                        required:
+                            - name
+                            - reason
+                        type: object
+                    minItems: 1
+                    type: array
+                    uniqueItems: true
+                status:
+                    description: HTTP error code related to the problem.
+                    enum:
+                        - "404"
+                    type: string
+                title:
+                    description: Title description of the problem.
+                    enum:
+                        - Resource not found
+                    type: string
+                type:
+                    description: Content-type of the object.
+                    enum:
+                        - https://bluexp.netapp.io/problems/1
+                    type: string
+            required:
+                - type
+                - title
+                - description
+                - status
+            type: object
+            x-common: true
+        type_bxp_state_details:
+            description: Array of all possible states and their detailed description.
+            items:
+                properties:
+                    detail:
+                        description: Detailed description for the state.
+                        maxLength: 511
+                        minLength: 1
+                        type: string
+                    title:
+                        description: Name of the state.
+                        maxLength: 40
+                        minLength: 1
+                        type: string
+                    type:
+                        description: Represents a state detail.
+                        type: string
+                required:
+                    - type
+                    - title
+                    - detail
+                type: object
+            type: array
+            uniqueItems: true
+            x-common: true
+        type_bxp_state_transitions:
+            description: Array representing the state machine associated with the object.
+            items:
+                properties:
+                    from:
+                        type: string
+                    to:
+                        items:
+                            type: string
+                        type: array
+                        uniqueItems: true
+                required:
+                    - from
+                    - to
+                type: object
+            type: array
+            uniqueItems: true
+            x-common: true
+        type_dns_1123:
+            description: Represents a Domain Name as defined in RFC 1123.
+            maxLength: 63
+            minLength: 1
+            pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+            type: string
+            x-common: true
+        type_json:
+            description: JSON Representation.
+            type: object
+            x-common: true
+        type_json_schema:
+            description: Represents a JSON Schema.
+            properties:
+                $schema:
+                    enum:
+                        - http://json-schema.org/draft-07/schema#
+                    type: string
+                additionalProperties:
+                    enum:
+                        - false
+                    type: boolean
+                properties:
+                    type: object
+                required:
+                    items:
+                        type: string
+                    type: array
+                    uniqueItems: true
+                type:
+                    enum:
+                        - object
+                    type: string
+            required:
+                - $schema
+                - type
+                - properties
+                - additionalProperties
+                - required
+            type: object
+            x-common: true
+        type_swver:
+            description: Represents a software version in the format Major.Minor.Patch .
+            pattern: ^([0-9]+)\.([0-9]+)\.([0-9]+)(\-[a-zA-Z0-9-]+)*$
+            type: string
+            x-common: true
+    securitySchemes:
+        bxp_api_token:
+            in: header
+            name: X-API-BXP
+            type: apiKey
+        bxp_bearer_auth:
+            scheme: bearer
+            type: http
+info:
+    description: |-
+        The Autonomous Engine API lets organizations control which curated
+        remediation rules may run autonomously for each storage class.
+
+        The global catalog singleton groups supported rules by their source service.
+        Policy records then store an explicit enabled state for one organization,
+        storage class, and catalog rule. Only stored records are returned.
+
+        Key features:
+        - A minimal catalog of source services and curated rule identifiers.
+        - Per-storage-class rule policies, addressed by catalog rule identifier,
+          with explicit enabled states.
+        - Individual state changes and deletion, plus storage-class-wide cleanup.
+        - Multi-tenant isolation via the {organization_id} path segment.
+    license:
+        name: NetApp Console License
+    termsOfService: https://www.netapp.com/media/10784-cloud-data-services-terms.pdf
+    title: (ncl) Autonomous Engine API
+    version: "1.0"
+paths:
+    /catalog:
+        get:
+            description: |
+                Returns the global, top-tier catalog singleton as one document
+                containing nested services and curated rules. The catalog is not owned
+                or scoped by an organization. Rule identifiers are owned by the
+                Autonomous Engine. Rules from the Alert Service also list, in
+                alertRuleIds, the Alert rule identifiers they handle. Display
+                descriptions and other presentation metadata are owned by clients.
+            operationId: getAutonomousEngineCatalog
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.autonomousengine.catalog+json:
+                            example:
+                                id: 4e506213-bd45-4d52-964b-f96aa9fd8213
+                                metadata:
+                                    modificationTimestamp: "2026-09-17T10:04:11.201Z"
+                                services:
+                                    - rules:
+                                        - alertRuleIds:
+                                            - 4ab31581-bf23-5f0a-bfb6-b974f104c2ae
+                                          ruleId: ae.alert.volume-used-percentage-breach
+                                          ruleName: Volume Used Percentage Breach
+                                      serviceName: Alert Service
+                                type: application/vnd.netapp.bxp.autonomousengine.catalog
+                                version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/catalog_1.0_get_response_body'
+                    description: Returns the catalog in the JSON response body.
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+            summary: Get the supported services and rules catalog
+            tags:
+                - Catalog
+            x-permission: bxp:autonomousengine-catalog-read
+            x-persistence: false
+            x-scope: private,public,documentation,ncl
+    /health:
+        get:
+            description: |-
+                Returns the health status of the Autonomous Engine service. The
+                `healthCheckTimestamp` metadata label carries the time the check was
+                performed, and the `serviceVersion` metadata label identifies the
+                deployed version.
+            operationId: getHealth
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.health+json:
+                            example:
+                                id: 76c1c3b5-cfd1-40e7-a57a-42db2ee9db1a
+                                metadata:
+                                    labels:
+                                        - name: healthCheckTimestamp
+                                          value: "2026-09-24T10:30:00Z"
+                                        - name: serviceVersion
+                                          value: 1.0.0
+                                service: autonomous-engine
+                                status: HEALTHY
+                                type: application/vnd.netapp.bxp.health
+                                version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/health_1.0_get_response_body'
+                    description: Returns the health status of the Autonomous Engine service in the JSON response body.
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+            summary: Health check endpoint
+            tags:
+                - Health
+            x-permission: bxp:autonomousengine-health-read
+            x-persistence: false
+            x-scope: private,public,documentation,ncl
+    /organizations/{organization_id}/storage-classes/{storage_class_id}/rules:
+        delete:
+            description: |
+                Deletes every stored rule policy for this organization and storage
+                class. The operation succeeds when no records exist, making it safe to
+                use during storage class cleanup.
+            operationId: deleteStorageClassRulePolicies
+            responses:
+                "204":
+                    description: All rule policies were deleted successfully. No content is returned.
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+            summary: Delete all rule policies for a storage class
+            tags:
+                - Policies
+            x-permission: bxp:autonomousengine-policies-delete
+            x-persistence: true
+            x-scope: private,public,documentation,ncl
+        get:
+            description: |
+                Lists only the rule policy records stored for this organization and
+                storage class. The client joins these records with the catalog to
+                display all supported rules. An empty items array means every catalog
+                rule is off for this storage class.
+            operationId: listStorageClassRulePolicies
+            parameters:
+                - $ref: '#/components/parameters/filter'
+                - $ref: '#/components/parameters/limit'
+                - $ref: '#/components/parameters/order_by'
+                - $ref: '#/components/parameters/count'
+                - $ref: '#/components/parameters/continue'
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.autonomousengine.policies+json:
+                            example:
+                                count: 2
+                                items:
+                                    - enabled: true
+                                      id: 668cf3f2-3f96-46ef-9f8b-88d258972399
+                                      metadata:
+                                        creationTimestamp: "2026-09-17T10:04:11.201Z"
+                                        modificationTimestamp: "2026-09-17T10:04:11.201Z"
+                                      organizationId: 19efce0a-f344-4831-9686-6e7116e4fc3a
+                                      ruleId: ae.alert.volume-used-percentage-breach
+                                      storageClassId: 9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3
+                                      type: application/vnd.netapp.bxp.autonomousengine.policy
+                                      version: "1.0"
+                                    - enabled: false
+                                      id: 0a4c0f6b-9a52-4f0f-8d1a-1c0b6f2e77a4
+                                      metadata:
+                                        creationTimestamp: "2026-09-18T08:12:03.554Z"
+                                        modificationTimestamp: "2026-09-18T08:12:03.554Z"
+                                      organizationId: 19efce0a-f344-4831-9686-6e7116e4fc3a
+                                      ruleId: ae.alert.snapshot-policy-drift
+                                      storageClassId: 9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3
+                                      type: application/vnd.netapp.bxp.autonomousengine.policy
+                                      version: "1.0"
+                                type: application/vnd.netapp.bxp.autonomousengine.policies
+                                version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/policy_1.0_list_response_body'
+                    description: Returns the stored policy records, including an empty list when none exist.
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+            summary: List stored rule policies for a storage class
+            tags:
+                - Policies
+            x-permission: bxp:autonomousengine-policies-read
+            x-persistence: true
+            x-scope: private,public,documentation,ncl
+        parameters:
+            - $ref: '#/components/parameters/organization_id'
+            - $ref: '#/components/parameters/storage_class_id'
+        post:
+            description: |
+                Creates one explicit rule policy for this organization and storage
+                class. The `ruleId` must identify a curated rule in the global Autonomous
+                Engine catalog. The enabled value is stored explicitly; both true and
+                false are valid. Absence and stored false both disable autonomous
+                action, while a stored false record preserves an explicit caller choice.
+
+                Fails with "409 Conflict" when a record already exists for the same
+                organization, storage class, and rule; use PATCH to change its state.
+            operationId: createStorageClassRulePolicy
+            requestBody:
+                content:
+                    application/vnd.netapp.bxp.autonomousengine.policy+json:
+                        example:
+                            enabled: true
+                            ruleId: ae.alert.volume-used-percentage-breach
+                            type: application/vnd.netapp.bxp.autonomousengine.policy
+                            version: "1.0"
+                        schema:
+                            $ref: '#/components/schemas/policy_1.0_post_request_body'
+                description: The rule policy to create.
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/vnd.netapp.bxp.autonomousengine.policy+json:
+                            example:
+                                enabled: true
+                                id: 668cf3f2-3f96-46ef-9f8b-88d258972399
+                                metadata:
+                                    creationTimestamp: "2026-09-17T10:04:11.201Z"
+                                    modificationTimestamp: "2026-09-17T10:04:11.201Z"
+                                organizationId: 19efce0a-f344-4831-9686-6e7116e4fc3a
+                                ruleId: ae.alert.volume-used-percentage-breach
+                                storageClassId: 9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3
+                                type: application/vnd.netapp.bxp.autonomousengine.policy
+                                version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/policy_1.0_get_response_body'
+                    description: Returns the created rule policy.
+                    headers:
+                        Location:
+                            $ref: '#/components/headers/Location'
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "409":
+                    $ref: '#/components/responses/409Conflict'
+            summary: Create a storage class rule policy
+            tags:
+                - Policies
+            x-permission: bxp:autonomousengine-policies-create
+            x-persistence: true
+            x-scope: private,public,documentation,ncl
+    /organizations/{organization_id}/storage-classes/{storage_class_id}/rules/{rule_id}:
+        delete:
+            description: |
+                Deletes the policy record for the rule. Absence means that the rule is
+                off for this storage class. Fails with "404 Not Found" when the record
+                does not exist.
+            operationId: deleteStorageClassRulePolicy
+            responses:
+                "204":
+                    description: The rule policy was deleted successfully. No content is returned.
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+            summary: Delete a storage class rule policy
+            tags:
+                - Policies
+            x-permission: bxp:autonomousengine-policies-delete
+            x-persistence: true
+            x-scope: private,public,documentation,ncl
+        get:
+            description: |
+                Returns the persisted policy for the catalog rule identified by the
+                natural key in the path. Fails with "404 Not Found" when no explicit
+                policy exists for this organization and storage class.
+            operationId: getStorageClassRulePolicy
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.autonomousengine.policy+json:
+                            example:
+                                enabled: true
+                                id: 668cf3f2-3f96-46ef-9f8b-88d258972399
+                                metadata:
+                                    creationTimestamp: "2026-09-17T10:04:11.201Z"
+                                    modificationTimestamp: "2026-09-17T10:04:11.201Z"
+                                organizationId: 19efce0a-f344-4831-9686-6e7116e4fc3a
+                                ruleId: ae.alert.volume-used-percentage-breach
+                                storageClassId: 9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3
+                                type: application/vnd.netapp.bxp.autonomousengine.policy
+                                version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/policy_1.0_get_response_body'
+                    description: Returns the stored rule policy.
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+            summary: Get a storage class rule policy
+            tags:
+                - Policies
+            x-permission: bxp:autonomousengine-policies-read
+            x-persistence: true
+            x-scope: private,public,documentation,ncl
+        parameters:
+            - $ref: '#/components/parameters/organization_id'
+            - $ref: '#/components/parameters/storage_class_id'
+            - $ref: '#/components/parameters/rule_id'
+        patch:
+            description: |
+                Changes only the enabled state of an existing rule policy. The
+                organization, storage class, and rule identity are immutable and come
+                from the path. Fails with "404 Not Found" when the record does not exist.
+            operationId: updateStorageClassRulePolicy
+            requestBody:
+                content:
+                    application/vnd.netapp.bxp.autonomousengine.policy+json:
+                        example:
+                            enabled: false
+                            type: application/vnd.netapp.bxp.autonomousengine.policy
+                            version: "1.0"
+                        schema:
+                            $ref: '#/components/schemas/policy_1.0_patch_request_body'
+                description: The enabled state to apply.
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/vnd.netapp.bxp.autonomousengine.policy+json:
+                            example:
+                                enabled: false
+                                id: 668cf3f2-3f96-46ef-9f8b-88d258972399
+                                metadata:
+                                    creationTimestamp: "2026-09-17T10:04:11.201Z"
+                                    modificationTimestamp: "2026-09-17T11:22:40.883Z"
+                                organizationId: 19efce0a-f344-4831-9686-6e7116e4fc3a
+                                ruleId: ae.alert.volume-used-percentage-breach
+                                storageClassId: 9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3
+                                type: application/vnd.netapp.bxp.autonomousengine.policy
+                                version: "1.0"
+                            schema:
+                                $ref: '#/components/schemas/policy_1.0_get_response_body'
+                    description: Returns the updated rule policy.
+                "400":
+                    $ref: '#/components/responses/400BadRequest'
+                "401":
+                    $ref: '#/components/responses/401Unauthorized'
+                "403":
+                    $ref: '#/components/responses/403Forbidden'
+                "404":
+                    $ref: '#/components/responses/404NotFound'
+            summary: Update a storage class rule policy
+            tags:
+                - Policies
+            x-permission: bxp:autonomousengine-policies-modify
+            x-persistence: true
+            x-scope: private,public,documentation,ncl
+security:
+    - bxp_bearer_auth: []
+servers:
+    - url: '{{.Server}}'
+tags:
+    - description: Health check endpoints for monitoring the Autonomous Engine service status.
+      name: Health
+    - description: |-
+        Endpoint for discovering the global catalog singleton of source services
+        and curated rules currently supported for autonomous remediation.
+      name: Catalog
+    - description: |-
+        Endpoints for managing explicit rule enablement per organization and
+        storage class. Policies are addressed by catalog rule identifier.
+      name: Policies

@@ -1,0 +1,120 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-sfr-working-environment-volume-file-explore-start.html'
+keywords: 'file explore,start explore,single file restore,active data connector,on-premises ontap'
+summary: 'Start a file and folder explore operation (v1) in NetApp Console local deployment'
+---
+
+= Start a file and folder explore operation (v1) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Starts a file and folder explore operation while initiating a single file restore operation. Use this to deploy an Active Data Connector container on the Console agent and browse files and folders from backups stored on StorageGRID and ONTAP S3.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/sfr/working-environment/{workingEnvironmentId}/volume/{volumeId}/file-explore/start`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Starts a file and folder explore operation while initiating a single file restore (SFR) operation. It initiates the deployment of an Active Data Connector container on the Console agent and mounts the snapshot under the `/opt/application/netapp` folder to browse the files and folders. This API endpoint is currently supported on on-premises ONTAP systems. It supports retrieving files and folders from backups stored on StorageGRID and ONTAP S3.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|snapshotLocation
+|string
+|query
+|False
+a|Location of the snapshot
+
+
+|snapshotId
+|string
+|query
+|False
+a|Snapshot ID of the source snapshot
+
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|volumeId
+|string
+|path
+|True
+a|File system or volume ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+

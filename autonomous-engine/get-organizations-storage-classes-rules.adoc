@@ -1,0 +1,579 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'autonomous-engine/get-organizations-storage-classes-rules.html'
+keywords: 'storage classes,rules list,rule policy,storage class rules,organization storage'
+summary: 'List stored rule policies for a storage class in NetApp Console local deployment'
+---
+
+= List stored rule policies for a storage class in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves stored rule policies for a storage class. Use this to view the rule policy records specific to your organization and storage class.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/organizations/{organization_id}/storage-classes/{storage_class_id}/rules`#
+
+== Usage notes
+
+Lists only the rule policy records stored for this organization and
+storage class. The client joins these records with the catalog to
+display all supported rules. An empty items array means every catalog
+rule is off for this storage class.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Organization identifier for multi-tenant isolation. Scopes the
+request to this organization.
+
+
+|storage_class_id
+|string
+|path
+|True
+a|Foreign key identifying a storage class owned by the Storage Class API.
+Both system-defined and user-defined storage classes are supported.
+
+
+|filter
+|string
+|query
+|False
+a|Specifies which rule policies to return when listing the collection. Each condition has the form `field eq 'value'`. Only the equality operator (`eq`) is supported.
+
+Supported fields:
+
+* `ruleId`: Autonomous Engine identifier of the catalog rule, for example `ae.alert.snapshot-policy-drift`
+* `enabled`: `true` or `false`
+* `id`: server-assigned identifier of the rule policy
+
+To combine conditions, separate them with commas. A policy is returned only when it matches every condition. Field names are case-sensitive, and values must be in single quotes. Any other operator or field returns "400 Bad Request".
+
+URL examples: "filter=enabled%20eq%20%27true%27", "filter=ruleId%20eq%20%27ae.alert.snapshot-policy-drift%27,enabled%20eq%20%27true%27"
+
+OpenAPI examples: "enabled eq 'true'", "ruleId eq 'ae.alert.snapshot-policy-drift',enabled eq 'true'"
+
+
+|limit
+|string
+|query
+|False
+a|Specifies the maximum number of resources to return when listing a collection.
+
+URL examples: "limit=2"
+
+OpenAPI examples: "2"
+
+
+|orderBy
+|string
+|query
+|False
+a|Indicates the sort order of rule policies when listing the collection. Specify one field, optionally followed by `desc` for descending order. The default order is ascending. When no `orderBy` is given, results are sorted by `ruleId` in ascending order.
+
+Supported fields: `ruleId`, `enabled`, `id`, `creationTimestamp`, `modificationTimestamp`
+
+When sorting by a field other than `ruleId`, records with the same value are further ordered by `ruleId`. Any other field, more than one field, or a direction other than `desc` returns "400 Bad Request".
+
+URL examples: "orderBy=creationTimestamp", "orderBy=creationTimestamp%20desc"
+
+OpenAPI examples: "creationTimestamp desc"
+
+
+|count
+|string
+|query
+|False
+a|Indicates if the total number of resources should be returned in the response object.
+
+URL examples: "count=true"
+
+OpenAPI examples: "true"
+
+
+|continue
+|string
+|query
+|False
+a|Indicates the token to resume from when listing a collection.
+
+URL examples: "continue=[Continue Token from Collection Metadata]"
+
+OpenAPI examples: "[Continue Token from Collection Metadata]"
+
+
+|===
+
+== Response
+
+```
+Status: 200, Returns the stored policy records, including an empty list when none exist.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|integer
+|False
+a|Total number of stored policy records matching the request. This
+property is returned when the count query parameter is true.
+
+
+|items
+|array[link:#policy_1_0_get_response_body[policy_1.0_get_response_body]]
+|True
+a|Stored policy records for the storage class. An empty array means
+all catalog rules are off for this storage class.
+
+
+|metadata
+|link:#type_bxp_metadata_list[type_bxp_metadata_list]
+|False
+a|Metadata associated with a list of resources.
+
+
+|type
+|string
+|True
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.autonomousengine.policies"
+
+
+|version
+|string
+|True
+a|Version of the list format.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "count": 2,
+  "items": [
+    {
+      "enabled": true,
+      "id": "668cf3f2-3f96-46ef-9f8b-88d258972399",
+      "metadata": {
+        "creationTimestamp": "2026-09-17T10:04:11.201Z",
+        "modificationTimestamp": "2026-09-17T10:04:11.201Z"
+      },
+      "organizationId": "19efce0a-f344-4831-9686-6e7116e4fc3a",
+      "ruleId": "ae.alert.volume-used-percentage-breach",
+      "storageClassId": "9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3",
+      "type": "application/vnd.netapp.bxp.autonomousengine.policy",
+      "version": "1.0"
+    },
+    {
+      "enabled": false,
+      "id": "0a4c0f6b-9a52-4f0f-8d1a-1c0b6f2e77a4",
+      "metadata": {
+        "creationTimestamp": "2026-09-18T08:12:03.554Z",
+        "modificationTimestamp": "2026-09-18T08:12:03.554Z"
+      },
+      "organizationId": "19efce0a-f344-4831-9686-6e7116e4fc3a",
+      "ruleId": "ae.alert.snapshot-policy-drift",
+      "storageClassId": "9c7f0c0e-33b1-4bd2-9a1f-58f2a0c1d2e3",
+      "type": "application/vnd.netapp.bxp.autonomousengine.policy",
+      "version": "1.0"
+    }
+  ],
+  "type": "application/vnd.netapp.bxp.autonomousengine.policies",
+  "version": "1.0"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#type_bxp_label]
+[.api-collapsible-fifth-title]
+type_bxp_label
+
+Name/value pair.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the label.
+
+
+|value
+|string
+|True
+a|Value of the label.
+
+
+|===
+
+
+[#type_bxp_metadata]
+[.api-collapsible-fifth-title]
+type_bxp_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|labels
+|array[link:#type_bxp_label[type_bxp_label]]
+|False
+a|Array of name/value pairs representing additional information for the resource.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#policy_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+policy_1.0_get_response_body
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|enabled
+|boolean
+|True
+a|Indicates whether autonomous action is allowed for this rule in this storage
+class. Stored false and absence both mean off; stored false
+preserves the caller's explicit choice.
+
+
+|id
+|string
+|True
+a|Server-assigned globally unique identifier of the persisted policy.
+
+
+|metadata
+|link:#type_bxp_metadata[type_bxp_metadata]
+|False
+a|Metadata associated with the resource.
+
+
+|organizationId
+|string
+|True
+a|Organization that owns the policy record.
+
+
+|ruleId
+|string
+|True
+a|Natural key matching a rule in the global Autonomous Engine catalog.
+
+
+|storageClassId
+|string
+|True
+a|Foreign key identifying the storage class in the Storage Class API.
+
+
+|type
+|string
+|True
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.autonomousengine.policy"
+
+
+|version
+|string
+|True
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
+[#type_bxp_metadata_list]
+[.api-collapsible-fifth-title]
+type_bxp_metadata_list
+
+Metadata associated with a list of resources.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|number
+|False
+a|
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|labels
+|array[link:#type_bxp_label[type_bxp_label]]
+|False
+a|Array of name/value pairs representing additional information for the resource.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

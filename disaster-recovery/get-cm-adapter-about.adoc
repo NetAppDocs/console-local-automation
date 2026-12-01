@@ -1,0 +1,199 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-cm-adapter-about.html'
+keywords: 'saas server,server information,timezone,log level,cm-adapter'
+summary: 'Retrieve SaaS server information in NetApp Console local deployment'
+---
+
+= Retrieve SaaS server information in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves SaaS server information, including details such as the timezone and log level.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/cm-adapter/about`#
+
+== Usage notes
+
+Retrieves SaaS server information including the timezone and log level.
+
+
+== Response
+
+```
+Status: 200, On success, returns server version, instance id, time, environment, timezone, and log level.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|version
+|string
+|True
+a|SaaS application version.
+
+
+|instance_id
+|string
+|True
+a|Unique identifier of the SaaS server instance.
+
+
+|time
+|string
+|True
+a|Current server time in RFC3339 format for the resolved timezone.
+
+
+|environment
+|string
+|False
+a|Deployment environment of the SaaS server.
+
+
+|timezone
+|link:#AboutTimezone[AboutTimezone]
+|True
+a|Timezone details used to compare agent and SaaS zone alignment.
+
+
+|log_level
+|string
+|True
+a|Effective log level configured for the SaaS server.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "version": "4.1.0.123",
+  "instance_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "time": "2026-07-17T13:40:00+05:30",
+  "environment": "production",
+  "timezone": {
+    "zone": "IST",
+    "offset": 19800
+  },
+  "log_level": "debug"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#AboutTimezone]
+[.api-collapsible-fifth-title]
+AboutTimezone
+
+Timezone details used to compare agent and SaaS zone alignment.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|zone
+|string
+|True
+a|Timezone abbreviation (for example, IST, UTC, PST).
+
+
+|offset
+|integer
+|True
+a|Offset from UTC in seconds (for example, 19800 for UTC+5:30).
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

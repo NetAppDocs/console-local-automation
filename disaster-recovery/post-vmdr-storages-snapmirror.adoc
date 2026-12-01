@@ -1,0 +1,238 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-storages-snapmirror.html'
+keywords: 'snapmirror relationship,create snapmirror,snapmirror volumes,netapp snapmirror,snapmirror source,destination volumes'
+summary: 'Create a SnapMirror relationship in NetApp Console local deployment'
+---
+
+= Create a SnapMirror relationship in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Creates a SnapMirror relationship between source and destination volumes. Use this to replicate data for disaster recovery and business continuity.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/storages/snapmirror`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|source_volume_id
+|string
+|False
+a|Source volume ID
+
+
+|destination_volume_id
+|string
+|False
+a|Destination volume ID
+
+
+|policy
+|string
+|False
+a|SnapMirror policy
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "source_volume_id": "string",
+  "destination_volume_id": "string",
+  "policy": "string"
+}
+====
+
+== Response
+
+```
+Status: 201, Created
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|relationship_id
+|string
+|False
+a|SnapMirror relationship ID
+
+
+|error
+|string
+|False
+a|Error message if any
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "relationship_id": "string",
+  "error": "string"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#CreateSnapMirrorRequest]
+[.api-collapsible-fifth-title]
+CreateSnapMirrorRequest
+
+Request to create a SnapMirror relationship.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|source_volume_id
+|string
+|False
+a|Source volume ID
+
+
+|destination_volume_id
+|string
+|False
+a|Destination volume ID
+
+
+|policy
+|string
+|False
+a|SnapMirror policy
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

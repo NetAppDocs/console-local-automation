@@ -1,0 +1,179 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/get-account-providers-cloudmanager_cbs-api-v1-object-storage-provider.html'
+keywords: 'cloud provider,bucket retrieval,object storage,bucket name,cloud bucket'
+summary: 'Retrieve a bucket for a cloud provider in NetApp Console local deployment'
+---
+
+= Retrieve a bucket for a cloud provider in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves a specific bucket for the specified cloud provider. Use this to access bucket details within your NetApp Console local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/object-storage/{provider}/{objectStoreName}`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|provider
+|string
+|path
+|True
+a|Cloud provider type
+
+
+|objectStoreName
+|string
+|path
+|True
+a|Bucket name
+
+
+|authorization
+|string
+|header
+|True
+a|Authorization token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Agent ID
+
+
+|===
+
+== Response
+
+```
+Status: 200, Default Response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|object-store-name
+|string
+|True
+a|Bucket name
+
+
+|region
+|string
+|False
+a|Bucket region
+
+
+|provider
+|string
+|True
+a|Cloud provider
+
+
+|encryption
+|string
+|False
+a|Encryption type used for the bucket
+
+
+|is-public
+|boolean
+|False
+a|Indicates whether the bucket is public
+
+
+|object-lock
+|string
+|False
+a|Object lock enabled for the bucket
+
+
+|tags
+|array[link:#tags[tags]]
+|False
+a|Tags of the bucket
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "object-store-name": "string",
+  "region": "string",
+  "provider": "string",
+  "encryption": "string",
+  "object-lock": "string",
+  "tags": [
+    {
+      "key": "string",
+      "value": "string"
+    }
+  ]
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#tags]
+[.api-collapsible-fifth-title]
+tags
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|key
+|string
+|False
+a|Tag key
+
+
+|value
+|string
+|False
+a|Tag value
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

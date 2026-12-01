@@ -1,0 +1,114 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/put-account-providers-cloudmanager_cbs-api-v1-object-storage.html'
+keywords: 'bucket properties,bucket modify,cloudmanager cbs,object storage,storage provider,modify bucket'
+summary: 'Modify bucket properties for a cloud provider in NetApp Console local deployment'
+---
+
+= Modify bucket properties for a cloud provider in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Modifies the bucket properties for the specified cloud provider. Use this to adjust settings for buckets in your NetApp Console local deployment environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/object-storage`#
+
+== Usage notes
+
+Modifies the bucket properties for the specified provider.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|authorization
+|string
+|header
+|True
+a|Authorization token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Agent ID
+
+
+|job-id
+|string
+|header
+|True
+a|Job ID for the modify bucket operation
+
+
+|accountId
+|string
+|path
+|True
+a|
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|provider
+|string
+|True
+a|Cloud provider type
+
+
+|region
+|string
+|True
+a|Region for the bucket
+
+
+|object-store-name
+|string
+|True
+a|Object store name
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "provider": "string",
+  "region": "string",
+  "object-store-name": "string"
+}
+====
+
+== Response
+
+```
+Status: 202, Default Response
+```
+
+
+

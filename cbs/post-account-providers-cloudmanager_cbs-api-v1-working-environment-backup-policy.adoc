@@ -1,0 +1,207 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-working-environment-backup-policy.html'
+keywords: 'backup policy,retained backups,backup activation,datalock protection,ransomware protection,ontap 9.11.1'
+summary: 'Create a backup policy in NetApp Console local deployment'
+---
+
+= Create a backup policy in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Creates a backup policy in a system. Use this to define the number of retained backups and manage backup operations effectively.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/backup-policy`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+The number of retained backups can be up to a maximum of 1018 when no backup policies are assigned to a volume. You can edit a policy to create up to 4000 backups after you assign volumes to a policy through ONTAP CLI.
+
+You can enable DataLock and Ransomware protection beginning with ONTAP 9.11.1 and later (supported for StorageGRID). This is applicable only for new backup activation.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|workingEnvironmentId
+|string
+|path
+|True
+a|System ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the backup policy
+
+
+|rule
+|array[link:#rule[rule]]
+|True
+a|Rules of the backup policy
+
+
+|transfer-schedule
+|string
+|False
+a|ONTAP schedule for the transfers to the object store. To disable the schedule, pass none (case sensitive). The hourly schedule is used by default
+
+
+|provider
+|string
+|False
+a|Object storage provider that the backup policy is for
+
+* enum: ["SGWS", "ONTAP_S3"]
+
+
+|object-lock
+|string
+|False
+a|Object lock mode of the backup policy
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "name": "string",
+  "rule": [
+    {
+      "label": "string",
+      "retention": "string",
+      "period": "string"
+    }
+  ],
+  "transfer-schedule": "string",
+  "provider": "string",
+  "object-lock": "string"
+}
+====
+
+== Response
+
+```
+Status: 200, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Name of the backup policy
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "name": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#rule]
+[.api-collapsible-fifth-title]
+rule
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|label
+|string
+|False
+a|SnapMirror label of the rule
+
+
+|retention
+|string
+|False
+a|Number of copies to keep for the label
+
+
+|period
+|string
+|False
+a|Period of the rule
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

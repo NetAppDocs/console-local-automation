@@ -165,8 +165,10 @@ a|Nodes in the collection.
         "id": "2c5f8a9b-4e7d-4c1a-b8f3-6e9d2a5c8f1b",
         "name": "cluster-01"
       },
+      "failedDiskCount": 0,
       "ha": {
-        "partner": "node-02"
+        "partner": "node-02",
+        "state": "NORMAL"
       },
       "id": "b9d7e3f2-4c8a-4e1b-9f6d-2a5c8e4b7f9d",
       "isAllFlashOptimized": true,
@@ -197,6 +199,8 @@ a|Nodes in the collection.
         "minor": 1
       },
       "organizationId": "3b8f9e2a-7c4d-4e8f-a1b2-9d6e7f8a9b0c",
+      "portsDownCount": 0,
+      "sensorAlarmCount": 0,
       "serialNumber": "4048820-60-9",
       "space": {
         "aggregate": {
@@ -221,8 +225,10 @@ a|Nodes in the collection.
         "id": "2c5f8a9b-4e7d-4c1a-b8f3-6e9d2a5c8f1b",
         "name": "cluster-01"
       },
+      "failedDiskCount": 0,
       "ha": {
-        "partner": "node-01"
+        "partner": "node-01",
+        "state": "NORMAL"
       },
       "id": "5f8e2a9c-7d4b-4c6e-a8f1-3b6d9e2c5f8a",
       "isAllFlashOptimized": false,
@@ -253,6 +259,8 @@ a|Nodes in the collection.
         "minor": 1
       },
       "organizationId": "3b8f9e2a-7c4d-4e8f-a1b2-9d6e7f8a9b0c",
+      "portsDownCount": 0,
+      "sensorAlarmCount": 0,
       "serialNumber": "4048820-60-10",
       "space": {
         "aggregate": {
@@ -527,6 +535,23 @@ High-availability configuration for the node.
 a|Name of HA partner node.
 
 
+|state
+|string
+|False
+a|HA state of the node.
+Defined values are:
+
+* "NOT_APPLICABLE" - HA is not applicable for this node.
+* "NORMAL" - Takeover is possible and there is no partial giveback.
+* "IN_GIVEBACK" - Giveback operation is in progress.
+* "WAITING_FOR_GIVEBACK" - The node is waiting for giveback from its partner.
+* "GIVEBACK_FAILED" - Giveback operation has failed.
+* "IN_TAKEOVER" - The node has taken over or is in the process of taking over its partner.
+* "TAKEN_OVER" - The node has been taken over by its partner.
+* "TAKEOVER_FAILED" - Takeover operation has failed.
+* "DEGRADED" - HA is enabled, but takeover is not possible.
+
+
 |===
 
 
@@ -593,7 +618,7 @@ Latency metrics for the node.
 |average
 |number
 |False
-a|The average round trip latency observed at the storage object in microseconds.
+a|The average round trip latency observed at the storage object, in microseconds.
 
 
 |===
@@ -616,7 +641,7 @@ Throughput metrics for the node.
 |total
 |number
 |False
-a|The rate of throughput observed at the storage object in bytes per second.
+a|The rate of throughput observed at the storage object, in bytes per second.
 
 
 |===
@@ -730,19 +755,19 @@ Aggregate capacity information for the node.
 |available
 |integer
 |False
-a|The available space in bytes.
+a|The available space, in bytes.
 
 
 |size
 |integer
 |False
-a|Total usable space in bytes, not including WAFL reserve and aggregate snapshot reserve.
+a|Total usable space, in bytes, not including WAFL reserve and aggregate snapshot reserve.
 
 
 |used
 |integer
 |False
-a|Space used or reserved in bytes. Includes volume guarantees and aggregate metadata.
+a|Space used or reserved, in bytes. Includes volume guarantees and aggregate metadata.
 
 
 |===
@@ -765,7 +790,7 @@ Capacity information for the node derived from disk capacity metrics.
 |available
 |integer
 |False
-a|Available disk space in bytes.
+a|Available disk space, in bytes.
 
 
 |size
@@ -826,6 +851,12 @@ node_1.0_get_response_body
 a|Reference to an ONTAP cluster.
 
 * x-tag: Cluster
+
+
+|failedDiskCount
+|integer
+|False
+a|Number of broken disks owned by this node.
 
 
 |ha
@@ -891,6 +922,18 @@ a|Cluster version information. When the cluster has more than one node, the clus
 |string
 |False
 a|Identifier for an organization.
+
+
+|portsDownCount
+|integer
+|False
+a|Number of network ports on this node with a down link state.
+
+
+|sensorAlarmCount
+|integer
+|False
+a|Number of hardware sensors on this node not in a normal state.
 
 
 |serialNumber

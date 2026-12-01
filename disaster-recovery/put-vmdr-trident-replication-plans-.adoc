@@ -1,0 +1,832 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/put-vmdr-trident-replication-plans-.html'
+keywords: 'trident replication,replication plan,update replication,disaster recovery,replication update,replication admin'
+summary: 'Update a Trident replication plan in NetApp Console local deployment'
+---
+
+= Update a Trident replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Updates a Trident replication plan in a local deployment. Use this to adjust replication configurations as needed for disaster recovery objectives.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/vmdr/trident/replication-plans/{rp_id}`#
+
+== Usage notes
+
+Updates the specified Trident replication plan. Required roles: Disaster Recovery Admin or Disaster Recovery Application Admin.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|rp_id
+|string
+|path
+|True
+a|Trident replication plan UUID.
+
+* format: uuid
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the replication plan.
+
+
+|name
+|string
+|False
+a|Name of the replication plan.
+
+
+|enable_test_failover_schedule
+|boolean
+|False
+a|When set to true, scheduler policies are maintained for `test_failover_schedules`.
+
+
+|test_failover_schedules
+|array[link:#TridentTestFailoverSchedule[TridentTestFailoverSchedule]]
+|False
+a|Scheduled test failover policy definitions for this replication plan.
+
+
+|use_on_demand_snapshot_for_scheduled_test_failover
+|boolean
+|False
+a|When set to true, each scheduled test failover takes an on-demand snapshot before running.
+
+
+|cleanup_test_failover
+|boolean
+|False
+a|When set to true, scheduled test failover commit automatically starts test teardown.
+
+
+|tear_down_job_start_wait_time_minutes
+|string
+|False
+a|Optional number of minutes to wait after scheduled test failover commit before starting test teardown.
+
+
+|resource_groups
+|array[link:#TridentReplicationPlanResourceGroup[TridentReplicationPlanResourceGroup]]
+|False
+a|Resource-group mappings and transformation configuration for the replication plan.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "name": "string",
+  "test_failover_schedules": [
+    {
+      "schedule_type": "string",
+      "start_date": "2026-06-02",
+      "start_time": "string",
+      "scheduled_time": "10:30 AM",
+      "days_of_week": [
+        "string"
+      ],
+      "days_of_month": [
+        "integer"
+      ],
+      "months": [
+        "string"
+      ],
+      "schedule_id": "string",
+      "schedule_status": "string"
+    }
+  ],
+  "tear_down_job_start_wait_time_minutes": "string",
+  "resource_groups": [
+    {
+      "resource_group_id": "string",
+      "resource_group_name": "string",
+      "namespace": "string",
+      "namespace_mappings": [
+        {
+          "source": "string",
+          "destination": "string"
+        }
+      ],
+      "failover_resource_transformations": [
+        {
+          "template_id": "string",
+          "transformations": [
+            {
+              "resource": {
+                "group": "string",
+                "version": "string",
+                "kind": "string",
+                "name": "string",
+                "namespace": "string",
+                "label_selectors": [
+                  "string"
+                ]
+              },
+              "operation_values": [
+                {
+                  "id": "string",
+                  "value": {
+                    "enabled": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "exec_hooks": [
+        {
+          "id": "string",
+          "name": "string",
+          "source_file_name": "string",
+          "hook_source": "string",
+          "action": "string",
+          "stage": "string",
+          "arguments": [
+            "string"
+          ],
+          "matching_criteria": [
+            {
+              "type": "string",
+              "value": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 202, Accepted - asynchronous workflow started; poll the returned job url for completion.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job
+|link:#JobLink[JobLink]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job": {
+    "_links": {
+      "self": {
+        "href": "/api/resourcelink"
+      }
+    },
+    "uuid": "string"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#TridentTestFailoverSchedule]
+[.api-collapsible-fifth-title]
+TridentTestFailoverSchedule
+
+Schedule definition for Trident scheduled test failover.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|schedule_type
+|string
+|False
+a|Scheduler recurrence type, for example HOURLY, DAILY, WEEKLY, MONTHLY, or YEARLY.
+
+
+|start_date
+|string
+|False
+a|Schedule start date in yyyy-mm-dd format.
+
+
+|start_time
+|string
+|False
+a|Resolved scheduler start timestamp returned by the service.
+
+
+|scheduled_time
+|string
+|False
+a|Human-readable scheduled time used by the existing scheduler contract.
+
+
+|hours_interval
+|integer
+|False
+a|
+
+|minutes_interval
+|integer
+|False
+a|
+
+|days_interval
+|integer
+|False
+a|
+
+|days_of_week
+|array[string]
+|False
+a|
+
+|days_of_month
+|array[integer]
+|False
+a|
+
+|months
+|array[string]
+|False
+a|
+
+|schedule_id
+|string
+|False
+a|Scheduler policy ID returned by the scheduler service.
+
+
+|schedule_status
+|string
+|False
+a|Scheduler policy status.
+
+
+|===
+
+
+[#TridentNamespaceMapping]
+[.api-collapsible-fifth-title]
+TridentNamespaceMapping
+
+Source and destination namespace mapping for a resource group.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|source
+|string
+|False
+a|
+
+|destination
+|string
+|False
+a|
+
+|===
+
+
+[#TridentResourceTransformationResource]
+[.api-collapsible-fifth-title]
+TridentResourceTransformationResource
+
+Kubernetes resource selector used by a failover transformation rule.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|group
+|string
+|True
+a|
+
+|version
+|string
+|True
+a|
+
+|kind
+|string
+|True
+a|
+
+|name
+|string
+|False
+a|
+
+|namespace
+|string
+|False
+a|
+
+|label_selectors
+|array[string]
+|False
+a|
+
+|===
+
+
+[#TridentFailoverTransformationOperationValue]
+[.api-collapsible-fifth-title]
+TridentFailoverTransformationOperationValue
+
+Binds a template operation ID to an arbitrary JSON value during failover transformation expansion.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|Template operation identifier resolved against a resource transformation template operation.
+
+
+|value
+|
+|True
+a|Arbitrary JSON value resolved against the template operation, for example 3, true, "repo/demo:v2", or {"enabled":true}.
+
+
+|===
+
+
+[#TridentFailoverTransformationRule]
+[.api-collapsible-fifth-title]
+TridentFailoverTransformationRule
+
+One resource selector and optional variable bindings for a failover transformation template.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|resource
+|link:#TridentResourceTransformationResource[TridentResourceTransformationResource]
+|True
+a|Kubernetes resource selector used by a failover transformation rule.
+
+
+|operation_values
+|array[link:#TridentFailoverTransformationOperationValue[TridentFailoverTransformationOperationValue]]
+|False
+a|Optional template variable bindings. Each value is arbitrary JSON bound to add, replace, and test operations.
+
+
+|===
+
+
+[#TridentFailoverTransformation]
+[.api-collapsible-fifth-title]
+TridentFailoverTransformation
+
+Reference to a reusable transformation template and one or more failover resource bindings.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|template_id
+|string
+|True
+a|Assigned transformation template identifier.
+
+
+|transformations
+|array[link:#TridentFailoverTransformationRule[TridentFailoverTransformationRule]]
+|True
+a|Resource selectors and variable bindings that instantiate the assigned template for failover.
+
+
+|===
+
+
+[#TridentExecHookMatchingCriteria]
+[.api-collapsible-fifth-title]
+TridentExecHookMatchingCriteria
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|True
+a|
+
+|value
+|string
+|True
+a|
+
+|===
+
+
+[#TridentExecHook]
+[.api-collapsible-fifth-title]
+TridentExecHook
+
+Uploaded snapshot execution script. Script content is write-only and omitted from normal plan read responses. Required on create; optional on update when the ID matches an existing hook (Mongo source is preserved).
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|
+
+|name
+|string
+|True
+a|
+
+|source_file_name
+|string
+|False
+a|
+
+|hook_source
+|string
+|False
+a|Base64-encoded uploaded script content. Required when creating a new hook ID; omit or leave empty on update to preserve the stored script.
+
+
+|action
+|string
+|False
+a|
+
+|stage
+|string
+|True
+a|
+
+|enabled
+|boolean
+|False
+a|
+
+|arguments
+|array[string]
+|False
+a|
+
+|matching_criteria
+|array[link:#TridentExecHookMatchingCriteria[TridentExecHookMatchingCriteria]]
+|False
+a|
+
+|===
+
+
+[#TridentReplicationPlanResourceGroup]
+[.api-collapsible-fifth-title]
+TridentReplicationPlanResourceGroup
+
+Resource-group mapping inside a Trident replication plan.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|resource_group_id
+|string
+|False
+a|
+
+|resource_group_name
+|string
+|False
+a|
+
+|namespace
+|string
+|False
+a|
+
+|namespace_mappings
+|array[link:#TridentNamespaceMapping[TridentNamespaceMapping]]
+|False
+a|
+
+|failover_resource_transformations
+|array[link:#TridentFailoverTransformation[TridentFailoverTransformation]]
+|False
+a|Ordered failover transformation templates and per-resource variable bindings applied during failover and test failover workflows.
+
+
+|exec_hooks
+|array[link:#TridentExecHook[TridentExecHook]]
+|False
+a|Snapshot execution hooks for this resource group.
+
+
+|===
+
+
+[#TridentReplicationPlan]
+[.api-collapsible-fifth-title]
+TridentReplicationPlan
+
+Trident Protect replication plan. Additional service-owned fields might be present.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the replication plan.
+
+
+|name
+|string
+|False
+a|Name of the replication plan.
+
+
+|enable_test_failover_schedule
+|boolean
+|False
+a|When set to true, scheduler policies are maintained for `test_failover_schedules`.
+
+
+|test_failover_schedules
+|array[link:#TridentTestFailoverSchedule[TridentTestFailoverSchedule]]
+|False
+a|Scheduled test failover policy definitions for this replication plan.
+
+
+|use_on_demand_snapshot_for_scheduled_test_failover
+|boolean
+|False
+a|When set to true, each scheduled test failover takes an on-demand snapshot before running.
+
+
+|cleanup_test_failover
+|boolean
+|False
+a|When set to true, scheduled test failover commit automatically starts test teardown.
+
+
+|tear_down_job_start_wait_time_minutes
+|string
+|False
+a|Optional number of minutes to wait after scheduled test failover commit before starting test teardown.
+
+
+|resource_groups
+|array[link:#TridentReplicationPlanResourceGroup[TridentReplicationPlanResourceGroup]]
+|False
+a|Resource-group mappings and transformation configuration for the replication plan.
+
+
+|===
+
+
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#_links]
+[.api-collapsible-fifth-title]
+_links
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|self
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#JobLink]
+[.api-collapsible-fifth-title]
+JobLink
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#_links[_links]
+|False
+a|
+
+|uuid
+|string
+|False
+a|The UUID of the asynchronous job that is triggered by a POST, PATCH, or DELETE operation.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

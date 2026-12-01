@@ -1,0 +1,180 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v1-report.html'
+keywords: 'inventory report,account report,storage vms,backup actions,protection type,return snapshots'
+summary: 'Generate an inventory report in NetApp Console local deployment'
+---
+
+= Generate an inventory report in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Generates an inventory report for the specified resources. You can create a report for the entire account, specific systems, or storage VMs under a system.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v1/report`#
+
+== Usage notes
+
+You can create the inventory report for the whole account or a specific list of systems. It is also possible to generate reports for storage VMs under a system. By setting the "inventory-type" as "BACKUP", you can create a report for the backup actions. By setting it as "ALL", you can create a report for all the actions.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|inventory-type
+|string
+|False
+a|Type of inventory to report
+
+
+|protection-type
+|string
+|False
+a|Type of protection to report on
+
+
+|returnSnapshots
+|boolean
+|False
+a|Whether to include snapshot details in the report
+
+
+|filters
+|array[link:#filters[filters]]
+|False
+a|Filters for the report
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "inventory-type": "string",
+  "protection-type": "string",
+  "filters": [
+    {
+      "working-environment-id": "string",
+      "svm": [
+        "string"
+      ]
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#filters]
+[.api-collapsible-fifth-title]
+filters
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|False
+a|ID of the system to include
+
+
+|svm
+|array[string]
+|False
+a|Storage VMs to include
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

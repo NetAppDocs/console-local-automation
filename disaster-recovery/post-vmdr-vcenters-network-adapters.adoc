@@ -1,0 +1,314 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-vcenters-network-adapters.html'
+keywords: 'vcenter network,network adapter,network update,adapter configuration,update configurations'
+summary: 'Update network adapter configurations for a vCenter in NetApp Console local deployment'
+---
+
+= Update network adapter configurations for a vCenter in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Updates network adapter configurations for the specified vCenter. Use this endpoint to adjust network settings as needed for disaster recovery scenarios.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/vcenters/{id}/network-adapters`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|id
+|string
+|path
+|True
+a|ID of a vCenter
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|vcenter_id
+|string
+|True
+a|ID of the vCenter
+
+
+|network_adapter
+|array[link:#network_adapter[network_adapter]]
+|True
+a|
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "vcenter_id": "string",
+  "network_adapter": [
+    {
+      "network_name": "string",
+      "network_id": "string",
+      "datacenter_id": "string",
+      "datacenter_name": "string",
+      "subnet": "string",
+      "gateway": "string",
+      "dns": "string"
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 200, On success, returns the operation result.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Operation ID
+
+
+|message
+|string
+|False
+a|Operation message
+
+
+|code
+|string
+|False
+a|Operation code
+
+
+|error
+|link:#error[error]
+|False
+a|Error details, if applicable
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "message": "string",
+  "code": "string"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#network_adapter]
+[.api-collapsible-fifth-title]
+network_adapter
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|network_name
+|string
+|True
+a|Name of the network
+
+
+|network_id
+|string
+|True
+a|ID of the network
+
+
+|datacenter_id
+|string
+|True
+a|ID of the datacenter
+
+
+|datacenter_name
+|string
+|True
+a|Name of the datacenter
+
+
+|subnet
+|string
+|False
+a|Subnet address in CIDR notation
+
+
+|gateway
+|string
+|False
+a|Gateway IP address
+
+
+|dns
+|string
+|False
+a|DNS server address
+
+
+|===
+
+
+[#NetworkAdaptersRequest]
+[.api-collapsible-fifth-title]
+NetworkAdaptersRequest
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|vcenter_id
+|string
+|True
+a|ID of the vCenter
+
+
+|network_adapter
+|array[link:#network_adapter[network_adapter]]
+|True
+a|
+
+|===
+
+
+[#error]
+[.api-collapsible-fifth-title]
+error
+
+Error details, if applicable
+
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

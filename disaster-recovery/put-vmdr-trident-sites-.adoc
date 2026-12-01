@@ -1,0 +1,407 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/put-vmdr-trident-sites-.html'
+keywords: 'trident site,disaster recovery,disaster admin,update site,trident update'
+summary: 'Update a Trident site in NetApp Console local deployment'
+---
+
+= Update a Trident site in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Updates the specified Trident site. Use this to manage site configurations within your local deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-put]#PUT# [.api-doc-code-block]#`/vmdr/trident/sites/{site_id}`#
+
+== Usage notes
+
+Required roles: Disaster Recovery Admin.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+
+|site_id
+|string
+|path
+|True
+a|Trident site UUID.
+
+* format: uuid
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Trident Kubernetes (K8s) cluster name.
+
+
+|site
+|link:#TridentClusterSiteRef[TridentClusterSiteRef]
+|False
+a|Trident site reference.
+
+
+|agent_id
+|string
+|False
+a|Connector or agent ID used to access the cluster.
+
+
+|kubeconfig_secret_ref
+|string
+|False
+a|Optional secret reference containing kubeconfig details.
+
+
+|discovery_schedules
+|array[link:#TridentDiscoverySchedule[TridentDiscoverySchedule]]
+|False
+a|Discovery schedules for the Trident Kubernetes (K8s) cluster.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "name": "k8s-prod-1",
+  "site": {
+    "id": "string",
+    "name": "string",
+    "type": "string"
+  },
+  "agent_id": "string",
+  "kubeconfig_secret_ref": "string",
+  "discovery_schedules": [
+    {
+      "id": "string",
+      "schedule_type": "string",
+      "start_time": "string",
+      "end_time": "string",
+      "days_of_week": [
+        "string"
+      ],
+      "days_of_month": [
+        "integer"
+      ],
+      "months": [
+        "string"
+      ],
+      "schedule_status": "string"
+    }
+  ]
+}
+====
+
+== Response
+
+```
+Status: 201, Updated
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the created or updated resource.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#TridentClusterSiteRef]
+[.api-collapsible-fifth-title]
+TridentClusterSiteRef
+
+Trident site reference.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|True
+a|
+
+|name
+|string
+|False
+a|
+
+|type
+|string
+|False
+a|
+
+|===
+
+
+[#TridentDiscoverySchedule]
+[.api-collapsible-fifth-title]
+TridentDiscoverySchedule
+
+Schedule definition for Trident Kubernetes (K8s) discovery.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Scheduler-generated schedule ID. Do not provide on create.
+
+
+|schedule_type
+|string
+|False
+a|Scheduler recurrence type, for example HOURLY, DAILY, WEEKLY, MONTHLY, or YEARLY.
+
+
+|start_time
+|string
+|False
+a|UTC schedule start time.
+
+
+|end_time
+|string
+|False
+a|Optional UTC schedule end time.
+
+
+|hours_interval
+|integer
+|False
+a|
+
+|minutes_interval
+|integer
+|False
+a|
+
+|days_interval
+|integer
+|False
+a|The default schedule for this is 1, which produces a 24-hour cadence.
+
+
+|days_of_week
+|array[string]
+|False
+a|
+
+|days_of_month
+|array[integer]
+|False
+a|
+
+|months
+|array[string]
+|False
+a|
+
+|schedule_status
+|string
+|False
+a|
+
+|enabled
+|boolean
+|False
+a|When false on update, the existing scheduler entry is stopped.
+
+
+|===
+
+
+[#TridentClusterUpdateRequest]
+[.api-collapsible-fifth-title]
+TridentClusterUpdateRequest
+
+Request body for updating a Trident Kubernetes (K8s) cluster. When `discovery_schedules` changes, the service creates, updates, disables, or deletes scheduler entries.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|False
+a|Trident Kubernetes (K8s) cluster name.
+
+
+|site
+|link:#TridentClusterSiteRef[TridentClusterSiteRef]
+|False
+a|Trident site reference.
+
+
+|agent_id
+|string
+|False
+a|Connector or agent ID used to access the cluster.
+
+
+|kubeconfig_secret_ref
+|string
+|False
+a|Optional secret reference containing kubeconfig details.
+
+
+|discovery_schedules
+|array[link:#TridentDiscoverySchedule[TridentDiscoverySchedule]]
+|False
+a|Discovery schedules for the Trident Kubernetes (K8s) cluster.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

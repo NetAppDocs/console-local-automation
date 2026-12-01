@@ -1,0 +1,606 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'asset/get-organizations-fleets-gridtenants.html'
+keywords: 'storagegrid,tenant accounts,fleet storagegrid,organization storagegrid,grid tenants'
+summary: 'List StorageGRID tenant accounts in a fleet in NetApp Console local deployment'
+---
+
+= List StorageGRID tenant accounts in a fleet in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves all StorageGRID tenant accounts in the specified fleet. Use this to manage and view tenant accounts within your deployment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/organizations/{organization_id}/fleets/{fleet_id}/gridtenants`#
+
+== Usage notes
+
+Lists all StorageGRID tenant accounts in the specified fleet.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|organization_id
+|string
+|path
+|True
+a|Identifier for an organization.
+
+
+|fleet_id
+|string
+|path
+|True
+a|Identifier for a fleet.
+
+
+|count
+|string
+|query
+|False
+a|Indicates if the total number of resources should be returned in the response object.
+
+URL examples: "count=true"
+
+OpenAPI examples: "true"
+
+
+|filter
+|string
+|query
+|False
+a|Specifies which fields should be matched in order to return a resource when listing a collection.
+
+Supported operators:
+
+* eq - Equality
+* lt/gt - Less than/greater than
+* lte/gte - Less than or equal to/greater than or equal to
+
+URL example: "filter=field%20eq%20%27value%27"
+
+OpenAPI examples: "field eq 'value'"
+
+
+|include
+|string
+|query
+|False
+a|Specifies which fields should be returned when listing a collection.
+
+URL examples: "include=id", "include=id,name"
+
+OpenAPI examples: "id"
+
+
+|limit
+|string
+|query
+|False
+a|Specifies the maximum number of resources to return when listing a collection.
+
+URL examples: "limit=2"
+
+OpenAPI examples: "2"
+
+
+|metadata
+|string
+|query
+|False
+a|Indicates if the metadata should be returned in the response object.
+
+URL examples: "metadata=true"
+
+OpenAPI examples: "true"
+
+
+|orderBy
+|string
+|query
+|False
+a|Indicates the sort order of resources when listing a collection.
+
+URL examples: "orderBy=name", "orderBy=name%20desc"
+
+OpenAPI examples: "name desc"
+
+
+|skip
+|string
+|query
+|False
+a|Specifies the number of resources to skip when listing a collection.
+
+URL examples: "skip=1"
+
+OpenAPI examples: "1"
+
+
+|===
+
+== Response
+
+```
+Status: 200, OK
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|count
+|integer
+|False
+a|Total number of resources in the collection that match the query.
+
+
+|items
+|array[link:#gridtenant_1_0_get_response_body[gridtenant_1.0_get_response_body]]
+|True
+a|StorageGRID tenant account resources in the collection.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "count": 2,
+  "items": [
+    {
+      "grid": {
+        "id": "4cca45b6-1e5a-4c15-b3a6-e29598de9d44",
+        "name": "SG5712FP"
+      },
+      "id": "86668583907971980516",
+      "metadata": {
+        "modificationTimestamp": "2026-06-08T15:30:45.123456Z"
+      },
+      "name": "Widgets Unlimited",
+      "objectCount": 24676,
+      "organizationId": "616cc6fb-feb8-4f01-bb0c-88f7fb022f6b",
+      "space": {
+        "quota": 1000000000,
+        "quotaUsedPercent": 50,
+        "used": 80665073369
+      },
+      "type": "application/vnd.netapp.bxp.gridtenant",
+      "version": "1.0",
+      "workingEnvironmentId": "4cca45b6-1e5a-4c15-b3a6-e29598de9d44"
+    },
+    {
+      "grid": {
+        "id": "4cca45b6-1e5a-4c15-b3a6-e29598de9d44",
+        "name": "SG5712FP"
+      },
+      "id": "93344766954338342034",
+      "metadata": {
+        "modificationTimestamp": "2026-06-08T14:22:10.987654Z"
+      },
+      "name": "DataSyncTarget",
+      "objectCount": 624,
+      "organizationId": "616cc6fb-feb8-4f01-bb0c-88f7fb022f6b",
+      "space": {
+        "used": 177282918666
+      },
+      "type": "application/vnd.netapp.bxp.gridtenant",
+      "version": "1.0",
+      "workingEnvironmentId": "4cca45b6-1e5a-4c15-b3a6-e29598de9d44"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: 400, Bad request
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The supplied query parameters are invalid.",
+  "status": "400",
+  "title": "Invalid query parameters",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 401, Unauthorized
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The request is missing the required bearer token.",
+  "status": "401",
+  "title": "Missing bearer token",
+  "type": "https://bluexp.netapp.io/problems/1"
+}
+====
+
+== Error
+
+```
+Status: 403, Forbidden
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|correlationId
+|string
+|False
+a|Internal UUID representing the request or trace ID related.
+
+
+|detail
+|string
+|False
+a|Details about the problem.
+
+
+|invalidParams
+|array[link:#invalidParams[invalidParams]]
+|False
+a|List of invalid parameters.
+
+
+|status
+|string
+|True
+a|HTTP error code related to the problem.
+
+
+|title
+|string
+|True
+a|Title description of the problem.
+
+
+|type
+|string
+|True
+a|Content-type of the object.
+
+
+|===
+
+
+.Example error response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "detail": "The requested operation isn't permitted.",
+  "status": "403",
+  "title": "Operation not permitted",
+  "type": "https://bluexp.netapp.io/problems/11"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#grid_1_0_reference]
+[.api-collapsible-fifth-title]
+grid_1.0_reference
+
+Reference to a StorageGRID grid.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Identifier of the grid.
+
+
+|name
+|string
+|False
+a|Grid name.
+
+
+|===
+
+
+[#common_1_0_inventory_metadata]
+[.api-collapsible-fifth-title]
+common_1.0_inventory_metadata
+
+Metadata associated with the resource.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|===
+
+
+[#gridtenant_1_0_space]
+[.api-collapsible-fifth-title]
+gridtenant_1.0_space
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|quota
+|integer
+|False
+a|Maximum number of bytes available for this tenant's objects. Represents a logical amount (object size), not a physical amount (size on disk). Omitted when no quota is set, meaning storage is unlimited.
+
+
+|quotaUsedPercent
+|number
+|False
+a|Percentage of the tenant quota currently used, derived as space.used / space.quota * 100. Omitted when no quota is set.
+
+
+|used
+|integer
+|False
+a|Logical size of all objects owned by this tenant account, in bytes.
+
+
+|===
+
+
+[#gridtenant_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+gridtenant_1.0_get_response_body
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|grid
+|link:#grid_1_0_reference[grid_1.0_reference]
+|False
+a|Reference to a StorageGRID grid.
+
+
+|id
+|string
+|False
+a|Unique identifier of the tenant account, assigned by StorageGRID when the account is created. Numeric string, not a UUID.
+
+
+|metadata
+|link:#common_1_0_inventory_metadata[common_1.0_inventory_metadata]
+|False
+a|Metadata associated with the resource.
+
+
+|name
+|string
+|False
+a|Display name of the tenant account. Not guaranteed to be unique.
+
+
+|objectCount
+|number
+|False
+a|Number of objects owned by this tenant account.
+
+
+|organizationId
+|string
+|False
+a|Identifier for the organization.
+
+
+|space
+|link:#gridtenant_1_0_space[gridtenant_1.0_space]
+|False
+a|
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+*** "application/vnd.netapp.bxp.gridtenant"
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|workingEnvironmentId
+|string
+|False
+a|Identifier for the asset's system.
+
+
+|===
+
+
+[#invalidParams]
+[.api-collapsible-fifth-title]
+invalidParams
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|name
+|string
+|True
+a|Name of the invalid parameter.
+
+
+|reason
+|string
+|True
+a|Reason why the parameter is invalid.
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

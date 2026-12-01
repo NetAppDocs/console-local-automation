@@ -1,0 +1,687 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/post-vmdr-vcenters.html'
+keywords: 'vcenter register,register vcenter,vcenter settings,new vcenter location,vmdr site,site parameters'
+summary: 'Register a vCenter in NetApp Console local deployment'
+---
+
+= Register a vCenter in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Registers a vCenter with specified settings. Use this to integrate the vCenter into your local deployment for disaster recovery management.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/vmdr/vcenters`#
+
+== Usage notes
+
+This request returns a location of the newly registered vCenter object.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|Content-Type
+|string
+|header
+|True
+a|Content type of the request
+
+|===
+
+== Request Body
+
+                
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the vCenter is registered. Do not provide this in request body.
+
+
+|host_name
+|string
+|False
+a|vCenter IP address.
+
+
+|port
+|integer
+|False
+a|Port number for vCenter.
+
+
+|username
+|string
+|False
+a|User name for the vcenter.
+
+
+|password
+|string
+|False
+a|Password for the vcenter.
+
+
+|api_key
+|string
+|False
+a|API Key for the vCenter.
+
+
+|skipsslvalidation
+|boolean
+|False
+a|Skips vCenter certificate verification. Allowed when the vCenter presents a private or self-signed certificate on a trusted network.
+
+
+|status
+|string
+|False
+a|Status.
+
+
+|agentid
+|string
+|False
+a|Agent ID for vCenter.
+
+
+|site_id
+|string
+|False
+a|Site ID associated with the vCenter.
+
+
+|trigger_discovery
+|boolean
+|False
+a|Option to trigger discovery after vCenter registration.
+
+
+|azure_credential_id
+|string
+|False
+a|Azure credential ID for AVS vCenter.
+
+
+|subscription_id
+|string
+|False
+a|Azure subscription ID for AVS vCenter.
+
+
+|resource_group_name
+|string
+|False
+a|Azure resource group name for AVS vCenter.
+
+
+|private_cloud_name
+|string
+|False
+a|Azure private cloud name for AVS vCenter.
+
+
+|azure_region
+|string
+|False
+a|Azure region for AVS vCenter.
+
+
+|discovery_schedules
+|array[link:#discovery_schedules[discovery_schedules]]
+|False
+a|Discovery schedules for the vCenter.
+
+
+|gcp_properties
+|link:#gcp_properties[gcp_properties]
+|False
+a|Google Cloud-specific properties for Google Cloud VMware Engine (GCVE) vCenter.
+
+
+|discovery-status
+|string
+|False
+a|Discovery status of the vCenter.
+
+
+|resource_id
+|string
+|False
+a|Resource ID associated with the vCenter.
+
+
+|vm_count
+|integer
+|False
+a|Number of virtual machines in the vCenter.
+
+
+|datastore_count
+|integer
+|False
+a|Number of datastores in the vCenter.
+
+
+|resourcegroup_count
+|integer
+|False
+a|Number of resource groups.
+
+
+|connector
+|link:#vmdrConnectorRef[vmdrConnectorRef]
+|False
+a|Connector Reference Object.
+
+
+|site
+|link:#vmdrSiteRef[vmdrSiteRef]
+|False
+a|Reference object for site.
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "host_name": "vcenter01.example.com",
+  "port": 443,
+  "username": "admin",
+  "password": "netapp1234",
+  "api_key": "1234589034843892222343",
+  "skipsslvalidation": false,
+  "status": "Healthy",
+  "agentid": "Mx5giDdR0wF7vKhN7oUWGzT3OOoffL0Xclients",
+  "site_id": "1c8a4f6a-a528-4899-90cc-1796fdcbd690",
+  "trigger_discovery": true,
+  "azure_credential_id": "azure-cred-123",
+  "subscription_id": "sub-12345678-1234-1234-1234-123456789012",
+  "resource_group_name": "my-resource-group",
+  "private_cloud_name": "my-private-cloud",
+  "azure_region": "eastus",
+  "discovery_schedules": [
+    {
+      "schedule_type": "string",
+      "frequency": "string",
+      "start_time": "string"
+    }
+  ],
+  "gcp_properties": {
+    "project_id": "string",
+    "region": "string",
+    "private_cloud_name": "string"
+  },
+  "discovery-status": "Completed",
+  "resource_id": "1b07ca3c-2299-4d2d-8fe4-48ccd0f0ae8d",
+  "vm_count": 36,
+  "datastore_count": 28,
+  "resourcegroup_count": 0,
+  "connector": {
+    "id": "string",
+    "name": "aws123"
+  },
+  "site": {
+    "id": "string",
+    "name": "string"
+  }
+}
+====
+
+== Response
+
+```
+Status: 201, On success, resource path will be returned.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier for the Disaster Recovery resource
+
+
+|discovery_job_id
+|string
+|False
+a|Unique identifier for the discovery job.
+
+
+|discovery_status
+|string
+|False
+a|Status of the discovery that starts after registration (None, Running, Failed, or Completed).
+
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "id": "string",
+  "discovery_job_id": "string",
+  "discovery_status": "string",
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#discovery_schedules]
+[.api-collapsible-fifth-title]
+discovery_schedules
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|schedule_type
+|string
+|False
+a|Type of schedule
+
+
+|frequency
+|string
+|False
+a|Frequency of the schedule
+
+
+|start_time
+|string
+|False
+a|Start time of the schedule
+
+
+|===
+
+
+[#gcp_properties]
+[.api-collapsible-fifth-title]
+gcp_properties
+
+Google Cloud-specific properties for Google Cloud VMware Engine (GCVE) vCenter.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|project_id
+|string
+|False
+a|Google Cloud project ID
+
+
+|region
+|string
+|False
+a|Google Cloud region
+
+
+|private_cloud_name
+|string
+|False
+a|Google Cloud private cloud name
+
+
+|===
+
+
+[#vmdrConnectorRef]
+[.api-collapsible-fifth-title]
+vmdrConnectorRef
+
+Connector Reference Object.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the connector.
+
+
+|name
+|string
+|False
+a|Name of the connector.
+
+
+|===
+
+
+[#vmdrSiteRef]
+[.api-collapsible-fifth-title]
+vmdrSiteRef
+
+Reference object for site.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|ID of the site.
+
+
+|name
+|string
+|False
+a|Name of the site.
+
+
+|===
+
+
+[#VmdrVcenter]
+[.api-collapsible-fifth-title]
+VmdrVcenter
+
+Creatable/modifiable parameters of a vCenter can be set through this.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|This ID is generated when the vCenter is registered. Do not provide this in request body.
+
+
+|host_name
+|string
+|False
+a|vCenter IP address.
+
+
+|port
+|integer
+|False
+a|Port number for vCenter.
+
+
+|username
+|string
+|False
+a|User name for the vcenter.
+
+
+|password
+|string
+|False
+a|Password for the vcenter.
+
+
+|api_key
+|string
+|False
+a|API Key for the vCenter.
+
+
+|skipsslvalidation
+|boolean
+|False
+a|Skips vCenter certificate verification. Allowed when the vCenter presents a private or self-signed certificate on a trusted network.
+
+
+|status
+|string
+|False
+a|Status.
+
+
+|agentid
+|string
+|False
+a|Agent ID for vCenter.
+
+
+|site_id
+|string
+|False
+a|Site ID associated with the vCenter.
+
+
+|trigger_discovery
+|boolean
+|False
+a|Option to trigger discovery after vCenter registration.
+
+
+|azure_credential_id
+|string
+|False
+a|Azure credential ID for AVS vCenter.
+
+
+|subscription_id
+|string
+|False
+a|Azure subscription ID for AVS vCenter.
+
+
+|resource_group_name
+|string
+|False
+a|Azure resource group name for AVS vCenter.
+
+
+|private_cloud_name
+|string
+|False
+a|Azure private cloud name for AVS vCenter.
+
+
+|azure_region
+|string
+|False
+a|Azure region for AVS vCenter.
+
+
+|discovery_schedules
+|array[link:#discovery_schedules[discovery_schedules]]
+|False
+a|Discovery schedules for the vCenter.
+
+
+|gcp_properties
+|link:#gcp_properties[gcp_properties]
+|False
+a|Google Cloud-specific properties for Google Cloud VMware Engine (GCVE) vCenter.
+
+
+|discovery-status
+|string
+|False
+a|Discovery status of the vCenter.
+
+
+|resource_id
+|string
+|False
+a|Resource ID associated with the vCenter.
+
+
+|vm_count
+|integer
+|False
+a|Number of virtual machines in the vCenter.
+
+
+|datastore_count
+|integer
+|False
+a|Number of datastores in the vCenter.
+
+
+|resourcegroup_count
+|integer
+|False
+a|Number of resource groups.
+
+
+|connector
+|link:#vmdrConnectorRef[vmdrConnectorRef]
+|False
+a|Connector Reference Object.
+
+
+|site
+|link:#vmdrSiteRef[vmdrSiteRef]
+|False
+a|Reference object for site.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,202 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-trident-clusters-.html'
+keywords: 'trident cluster,disaster recovery,cluster retrieval,cluster id,disaster recovery admin'
+summary: 'Retrieve a Trident cluster in NetApp Console local deployment'
+---
+
+= Retrieve a Trident cluster in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the specified Trident cluster in a NetApp Console local deployment. Use this to access detailed information about cluster configurations and status for disaster recovery purposes.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/trident/clusters/{cluster_id}`#
+
+== Usage notes
+
+Required roles: Disaster Recovery Admin, Disaster Recovery Application Admin, Disaster Recovery Failover Admin, or Disaster Recovery Viewer.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|cluster_id
+|string
+|path
+|True
+a|Trident Protect cluster UUID.
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 200, Cluster details from tpo.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|state
+|string
+|False
+a|Overall cluster state reported by Trident Protect.
+
+
+|managed_state
+|string
+|False
+a|Management state reported by Trident Protect.
+
+
+|trident_managed_state
+|string
+|False
+a|Trident management state reported by Trident Protect.
+
+
+|protection_state
+|string
+|False
+a|Protection state reported by Trident Protect.
+
+
+|cluster_version
+|string
+|False
+a|Kubernetes version reported by Trident Protect.
+
+
+|created_at
+|string
+|False
+a|Cluster creation timestamp reported by Trident Protect.
+
+
+|modified_at
+|string
+|False
+a|Last modification timestamp reported by Trident Protect.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "state": "string",
+  "managed_state": "string",
+  "trident_managed_state": "string",
+  "protection_state": "string",
+  "cluster_version": "string",
+  "created_at": "string",
+  "modified_at": "string"
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,134 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/delete-vmdr-trident-clusters-.html'
+keywords: 'trident delete,disaster recovery,trident registration,cluster deletion,remove cluster,cluster management'
+summary: 'Delete a Trident cluster registration in NetApp Console local deployment'
+---
+
+= Delete a Trident cluster registration in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Deletes a Trident cluster registration in a NetApp Console local deployment. Use this endpoint when you need to remove a cluster's registration from the system.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-delete]#DELETE# [.api-doc-code-block]#`/vmdr/trident/clusters/{cluster_id}`#
+
+== Usage notes
+
+Deletes Trident registration for the specified cluster. Required roles: Disaster Recovery Admin.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|cluster_id
+|string
+|path
+|True
+a|Trident Protect cluster UUID.
+
+* format: uuid
+
+|===
+
+== Response
+
+```
+Status: 204, Deleted
+```
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

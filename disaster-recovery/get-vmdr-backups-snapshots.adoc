@@ -1,0 +1,229 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-backups-snapshots.html'
+keywords: 'snapshots,replication plan,backup snapshots,plan id,retrieve snapshots'
+summary: 'Retrieve snapshots for a replication plan in NetApp Console local deployment'
+---
+
+= Retrieve snapshots for a replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves snapshots for a replication plan in a NetApp Console local deployment. Use this to view all snapshots associated with the specified replication plan.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/backups/{plan_id}/snapshots`#
+
+== Usage notes
+
+Retrieves all snapshots for the specified replication plan.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|plan_id
+|string
+|path
+|True
+a|Replication plan ID
+
+* format: uuid
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+* format: int64
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+* format: int64
+
+
+|order_by
+|string
+|query
+|False
+a|Order the results, for example, `order_by=backup_status desc,create_time asc`.
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the list of snapshots.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|snapshots
+|array[link:#snapshots[snapshots]]
+|False
+a|List of snapshots.
+
+
+|num_records
+|integer
+|False
+a|Number of records
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "snapshots": [
+    {
+      "id": "string",
+      "name": "string",
+      "created_time": "string"
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#snapshots]
+[.api-collapsible-fifth-title]
+snapshots
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Snapshot ID
+
+
+|name
+|string
+|False
+a|Snapshot name
+
+
+|created_time
+|string
+|False
+a|Snapshot creation time
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

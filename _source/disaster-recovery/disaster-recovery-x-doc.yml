@@ -1,0 +1,1913 @@
+---
+paths:
+  "/cm-adapter/registrations/tenants":
+    get:
+      x-doc:
+        title: Retrieve tenant registration status in NetApp Console local deployment
+        category: Tenant registration
+        filename: get-cm-adapter-registrations-tenants.html
+        sidebar_title: Retrieve tenant registration status
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: tenant registration,registration status,console adapter,tenant details,effective license
+          lead: Retrieves the tenant registration status and details from the Console adapter. Use this to verify the registration status of a tenant in a local deployment.
+    post:
+      x-doc:
+        title: Register a tenant in NetApp Console local deployment
+        category: Tenant registration
+        filename: post-cm-adapter-registrations-tenants.html
+        sidebar_title: Register a tenant
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: tenant registration,tenant onboarding,credential setup,agent id,workspace id,service account
+          lead: Creates a tenant registration with the Console adapter. Use this for tenant onboarding and setting up credentials.
+  "/cm-adapter/about":
+    get:
+      x-doc:
+        title: Retrieve SaaS server information in NetApp Console local deployment
+        category: About
+        filename: get-cm-adapter-about.html
+        sidebar_title: Retrieve SaaS server information
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: saas server,server information,timezone,log level,cm-adapter
+          lead: Retrieves SaaS server information, including details such as the timezone and log level.
+  "/jobmanager/v2/jobs/summary":
+    get:
+      x-doc:
+        title: Retrieve job summary by status in NetApp Console local deployment
+        category: Jobs
+        filename: get-jobmanager-v2-jobs-summary.html
+        sidebar_title: Retrieve job summary by status
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: tenant job summary,job status,job types,created time filter,include sub-jobs
+          lead: Retrieves a tenant-scoped job summary grouped by status. Use this to view the status of jobs in a local deployment, with options to include sub-jobs and apply time-based filters.
+  "/jobmanager/v2/jobs":
+    get:
+      x-doc:
+        title: List jobs in NetApp Console local deployment
+        category: Jobs
+        filename: get-jobmanager-v2-jobs.html
+        sidebar_title: List jobs
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: tenant jobs,job status,job fields,job types,created time,job limit
+          lead: Retrieves a list of tenant-scoped jobs. Use this to filter jobs by status or to specify which job fields are returned in the records.
+  "/jobmanager/v2/jobs/{jobId}":
+    get:
+      x-doc:
+        title: Retrieve a job in NetApp Console local deployment
+        category: Jobs
+        filename: get-jobmanager-v2-jobs-.html
+        sidebar_title: Retrieve a job
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: job details,retrieve job,job id,job fields,job types,include sub-jobs
+          lead: Retrieves the details of a specific job in a NetApp Console local deployment. Use this to access comprehensive information about job status and parameters based on the job ID.
+    put:
+      x-doc:
+        title: Update a job status in NetApp Console local deployment
+        category: Jobs
+        filename: put-jobmanager-v2-jobs-.html
+        sidebar_title: Update a job status
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: job status update,update job,cancel job,fail job,job manager,job id
+          lead: Updates the job status to canceled or failed. Use this endpoint to manage and track the progress of jobs in your NetApp Console local deployment effectively.
+  "/jobmanager/v2/status":
+    get:
+      x-doc:
+        title: Retrieve the job manager status in NetApp Console local deployment
+        category: Jobs
+        filename: get-jobmanager-v2-status.html
+        sidebar_title: Retrieve the job manager status
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: job manager,operating status,job status,service status,job manager status
+          lead: Retrieves the current operating status of the job manager service. Use this information to monitor the health and functionality of the job management system in your deployment.
+  "/vmdr/summary":
+    get:
+      x-doc:
+        title: Retrieve Disaster Recovery summary information in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-summary.html
+        sidebar_title: Retrieve Disaster Recovery summary information
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: netapp disaster recovery,disaster recovery summary,recovery summary,netapp recovery,summary information
+          lead: Retrieves summary information about NetApp Disaster Recovery. Use this to access key disaster recovery details within your local deployment.
+  "/vmdr/licenses":
+    get:
+      x-doc:
+        title: Retrieve the Disaster Recovery license in NetApp Console local deployment
+        category: Licenses
+        filename: get-vmdr-licenses.html
+        sidebar_title: Retrieve the Disaster Recovery license
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: netapp licenses,disaster recovery,service license,netapp disaster,license retrieval
+          lead: Retrieves the NetApp Disaster Recovery service license. Use this to confirm the licensing status of your Disaster Recovery service in a local deployment.
+    post:
+      x-doc:
+        title: Activate a free trial period in NetApp Console local deployment
+        category: Licenses
+        filename: post-vmdr-licenses.html
+        sidebar_title: Activate a free trial period
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: licenses,free trial,activate trial,trial period,vmdr
+          lead: Activates a free trial period. Use this to explore the features and capabilities of the service before making a purchase decision.
+  "/vmdr/licenses/{type}/terminate":
+    post:
+      x-doc:
+        title: Terminate a license type in NetApp Console local deployment
+        category: Licenses
+        filename: post-vmdr-licenses-terminate.html
+        sidebar_title: Terminate a license type
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: license termination,terminate license,license type,license management,license revoke
+          lead: Terminates the specified license type in a NetApp Console local deployment. Use this to manage and update your licensing configurations effectively.
+  "/vmdr/features":
+    get:
+      x-doc:
+        title: Retrieve Disaster Recovery feature information in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-features.html
+        sidebar_title: Retrieve Disaster Recovery feature information
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: netapp disaster recovery,disaster recovery features,service features list,feature status,release features
+          lead: Retrieves the NetApp Disaster Recovery service features list, detailing which features are enabled, in preview, or not licensed for the release. Use this information to understand the availability and status of disaster recovery features in your deployment.
+  "/vmdr/apps":
+    get:
+      x-doc:
+        title: Retrieve the Disaster Recovery application state in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-apps.html
+        sidebar_title: Retrieve the Disaster Recovery application state
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: tenant workload,workload registration,tenant startup,license records,replication plan
+          lead: Retrieves the Disaster Recovery application state, including tenant workload registration and startup readiness from persisted records. Use this to assess your deployment's configuration without inferring source health or discovery state.
+  "/vmdr/summary/protection":
+    get:
+      x-doc:
+        title: Retrieve virtual machine summary information in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-summary-protection.html
+        sidebar_title: Retrieve virtual machine summary information
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: virtual machines,protection summary,protected machines,unprotected machines,virtual machine type,search fields
+          lead: Retrieves summary information about protected and unprotected virtual machines. Use this to assess the status of your virtual machines in a local deployment.
+  "/vmdr/working-environments":
+    get:
+      x-doc:
+        title: Retrieve all systems in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-working-environments.html
+        sidebar_title: Retrieve all systems
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap systems,storage systems,on-premises storage,cloud storage,system filters,netapp console
+          lead: Retrieves all systems available for the account, including on-premises and cloud-based storage systems. Use this to view the range of ONTAP systems accessible in your NetApp Console local deployment.
+  "/vmdr/working-environments/{id}":
+    get:
+      x-doc:
+        title: Retrieve a system in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-working-environments-.html
+        sidebar_title: Retrieve a system
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: system identifier,unique system,system retrieval,agent id,working environments
+          lead: Retrieves the specified system by its unique identifier. Use this to access detailed information about a particular system in a local deployment environment.
+  "/vmdr/discovery":
+    post:
+      x-doc:
+        title: Discover datastores and virtual machines on a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: post-vmdr-discovery.html
+        sidebar_title: Discover datastores and virtual machines on a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vmdr discovery,discover datastores,discover virtual machines,vcenter discovery,vcenter datastores,virtual machines discovery
+          lead: Discovers datastores and virtual machines on a specified vCenter. Use this endpoint to identify available resources for disaster recovery operations.
+  "/vmdr/vcenters":
+    get:
+      x-doc:
+        title: Retrieve all vCenters in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters.html
+        sidebar_title: Retrieve all vCenters
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenters,vcenter list,vcenter discovery,vcenter site,connector name,connector id
+          lead: Retrieves all vCenters in a local deployment of the NetApp Console. Use this to view the list of discovered vCenters and their details available in the system.
+    post:
+      x-doc:
+        title: Register a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: post-vmdr-vcenters.html
+        sidebar_title: Register a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter register,register vcenter,vcenter settings,new vcenter location,vmdr site,site parameters
+          lead: Registers a vCenter with specified settings. Use this to integrate the vCenter into your local deployment for disaster recovery management.
+  "/vmdr/vcenters/{id}/virtual-machines":
+    get:
+      x-doc:
+        title: Retrieve virtual machines in a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-virtual-machines.html
+        sidebar_title: Retrieve virtual machines in a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenters,virtual machines,vcenter id,datastore uuid,virtual machine attributes
+          lead: Retrieves the virtual machines for a specified vCenter in a NetApp Console local deployment. Use this to view the virtual machine objects and their attributes within the vCenter.
+  "/vmdr/vcenters/{id}/clusters":
+    get:
+      x-doc:
+        title: Retrieve clusters in a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-clusters.html
+        sidebar_title: Retrieve clusters in a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter clusters,vcenter cluster retrieval,cluster attributes,vcenter id,cluster objects
+          lead: Retrieves the clusters in a specified vCenter, providing access to detailed cluster attributes for management and monitoring tasks.
+  "/vmdr/vcenters/{id}/networks":
+    get:
+      x-doc:
+        title: Retrieve networks in a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-networks.html
+        sidebar_title: Retrieve networks in a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter networks,retrieve networks,network attributes,vcenter id,network objects
+          lead: Retrieves the networks in a specified vCenter. Use this to view the network objects and their attributes in your NetApp Console local deployment.
+  "/vmdr/vcenters/{id}/datastores":
+    get:
+      x-doc:
+        title: Retrieve datastores in a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-datastores.html
+        sidebar_title: Retrieve datastores in a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter datastores,datastore attributes,datastore objects,vcenter id,datastore retrieval
+          lead: Retrieves datastores in a specified vCenter, providing the datastore objects with all of their attributes. Use this to view available storage resources in your NetApp Console local deployment.
+  "/vmdr/vcenters/{id}/datacenters":
+    get:
+      x-doc:
+        title: Retrieve datacenters in a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-datacenters.html
+        sidebar_title: Retrieve datacenters in a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter datacenters,retrieve datacenters,datacenter attributes,datacenter objects,vcenter id
+          lead: Retrieves datacenters in a specified vCenter. Use this to access detailed information about each datacenter's attributes.
+  "/vmdr/vcenters/{id}/folders":
+    get:
+      x-doc:
+        title: Retrieve folders in a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-folders.html
+        sidebar_title: Retrieve folders in a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter folders,folder retrieval,vcenter folder list,folder attributes,vcenter id
+          lead: Retrieves folders in a specified vCenter, providing the folder objects with all of their attributes. Use this to view and manage the organizational structure within the vCenter environment.
+  "/vmdr/vcenters/{id}":
+    get:
+      x-doc:
+        title: Retrieve a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-.html
+        sidebar_title: Retrieve a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter retrieve,vcenter details,vcenter attributes,vmware integration,vcenter id
+          lead: Retrieves the specified vCenter, returning the vCenter object with all attributes. Use this to examine the details of a particular vCenter in the NetApp Console local deployment.
+    put:
+      x-doc:
+        title: Modify a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: put-vmdr-vcenters-.html
+        sidebar_title: Modify a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter modification,modify vcenter,vcenter id,vcenter parameters,vcenter attributes
+          lead: Modifies the specified vCenter in a NetApp Console local deployment. Use this to adjust vCenter settings for integration with your NetApp infrastructure.
+    delete:
+      x-doc:
+        title: Delete a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: delete-vmdr-vcenters-.html
+        sidebar_title: Delete a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter,delete vcenter,vcenter removal,remove vcenter,vcenter id
+          lead: Deletes the specified vCenter, removing it from the Disaster Recovery configuration in your NetApp Console local deployment.
+  "/vmdr/sites":
+    get:
+      x-doc:
+        title: Retrieve all sites in NetApp Console local deployment
+        category: Sites
+        filename: get-vmdr-sites.html
+        sidebar_title: Retrieve all sites
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: sites retrieval,site list,system sites,connector id,search fields
+          lead: Retrieves all sites in a NetApp Console local deployment, providing a list of available sites and the total number retrieved.
+    post:
+      x-doc:
+        title: Create a site in NetApp Console local deployment
+        category: Sites
+        filename: post-vmdr-sites.html
+        sidebar_title: Create a site
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: create site,site settings,new site,site location,vmdr site
+          lead: Creates a site with specified settings for disaster recovery configurations. Use this endpoint to establish a new site in your NetApp Console local deployment.
+  "/vmdr/sites/{id}":
+    get:
+      x-doc:
+        title: Retrieve a site in NetApp Console local deployment
+        category: Sites
+        filename: get-vmdr-sites-.html
+        sidebar_title: Retrieve a site
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: site retrieval,site attributes,specific site,vmdr site,site object
+          lead: Retrieves a site in a local deployment of the NetApp Console. Use this endpoint to access detailed information about the specific site's attributes.
+    put:
+      x-doc:
+        title: Modify a site in NetApp Console local deployment
+        category: Sites
+        filename: put-vmdr-sites-.html
+        sidebar_title: Modify a site
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: modify site,site update,site modification,site id,edit site
+          lead: Modifies the specified site within a NetApp Console local deployment. Use this to update site configurations as needed for disaster recovery planning.
+    delete:
+      x-doc:
+        title: Delete a site in NetApp Console local deployment
+        category: Sites
+        filename: delete-vmdr-sites-.html
+        sidebar_title: Delete a site
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: delete site,remove site,site id,site management,delete operation,remove operation
+          lead: Deletes the specified site. Use this endpoint to remove sites that are no longer needed in your NetApp Console local deployment.
+  "/vmdr/resourcegroups":
+    get:
+      x-doc:
+        title: Retrieve all resource groups in NetApp Console local deployment
+        category: Resource groups
+        filename: get-vmdr-resourcegroups.html
+        sidebar_title: Retrieve all resource groups
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: resource groups,resource list,system resources,search fields,resource names
+          lead: Retrieves all resource groups available in a NetApp Console local deployment. Use this to view the resource groups that are currently accessible in your system.
+    post:
+      x-doc:
+        title: Create a resource group in NetApp Console local deployment
+        category: Resource groups
+        filename: post-vmdr-resourcegroups.html
+        sidebar_title: Create a resource group
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: resource group,create resource,resource settings,vmdr resource group,resource group id,new resource
+          lead: Creates a resource group with specified settings. Use this to manage groups of resources efficiently within a local deployment.
+  "/vmdr/resourcegroups/{id}":
+    get:
+      x-doc:
+        title: Retrieve a resource group in NetApp Console local deployment
+        category: Resource groups
+        filename: get-vmdr-resourcegroups-.html
+        sidebar_title: Retrieve a resource group
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: resource group,retrieve resource,resource id,resource management,fetch resource,ontap resource
+          lead: Retrieves a resource group in a NetApp Console local deployment, allowing you to access detailed information about the specified group for management purposes.
+    put:
+      x-doc:
+        title: Modify a resource group in NetApp Console local deployment
+        category: Resource groups
+        filename: put-vmdr-resourcegroups-.html
+        sidebar_title: Modify a resource group
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: resource group,modify resource,resource id,vmdr,modify attributes,resource management
+          lead: Modifies the specified resource group. Use this endpoint to update the configuration or attributes of a resource group in your local deployment.
+    delete:
+      x-doc:
+        title: Delete a resource group in NetApp Console local deployment
+        category: Resource groups
+        filename: delete-vmdr-resourcegroups-.html
+        sidebar_title: Delete a resource group
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: resource group,delete resource,delete resource group,site id,remove resource
+          lead: Deletes the specified resource group. Use this to remove resource groups that are no longer needed in your NetApp Console local deployment.
+  "/vmdr/resourcegroups/vcenters/{id}":
+    get:
+      x-doc:
+        title: Retrieve resource group details for a vCenter in NetApp Console local deployment
+        category: Resource groups
+        filename: get-vmdr-resourcegroups-vcenters-.html
+        sidebar_title: Retrieve resource group details for a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter details,resource group,vcenter id,resource groups,vcenter resource
+          lead: Retrieves the resource group details for a specified vCenter in a NetApp Console local deployment. Use this to review and manage your vCenter resource configurations effectively.
+  "/vmdr/replicationplans":
+    get:
+      x-doc:
+        title: Retrieve all VM replication plans in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-replicationplans.html
+        sidebar_title: Retrieve all VM replication plans
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plans,vm replication,source site,destination site,replication list,search fields
+          lead: Retrieves all VM replication plans in a NetApp Console local deployment, providing details of the available replication plans in the system.
+    post:
+      x-doc:
+        title: Create a VM replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-replicationplans.html
+        sidebar_title: Create a VM replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vm replication,replication plan,create replication,vm settings,replication settings
+          lead: Creates a VM replication plan with specified settings. Use this to establish a replication strategy for virtual machines in a local deployment environment.
+  "/vmdr/replicationplans/{id}":
+    get:
+      x-doc:
+        title: Retrieve a VM replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-replicationplans-.html
+        sidebar_title: Retrieve a VM replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,retrieve replication,replication plan id,vmdr replication,replication details
+          lead: Retrieves a VM replication plan, providing the detailed attributes of the specified plan for disaster recovery purposes.
+    put:
+      x-doc:
+        title: Modify a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: put-vmdr-replicationplans-.html
+        sidebar_title: Modify a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,modify replication,replication plan id,vmdr replication,update replication
+          lead: Modifies the specified replication plan. Use this to update the configuration of your disaster recovery strategies.
+    delete:
+      x-doc:
+        title: Delete a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: delete-vmdr-replicationplans-.html
+        sidebar_title: Delete a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: delete replication,replication plan,delete backup,backup metadata,primary backups,secondary backups
+          lead: Deletes the specified replication plan. Use this when you need to remove an existing replication configuration from your system.
+  "/vmdr/replicationplans/{id}/protect":
+    post:
+      x-doc:
+        title: Protect resources for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-replicationplans-protect.html
+        sidebar_title: Protect resources for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,protect resources,resource protection,replication id,replication protect
+          lead: Protects resources for a specified replication plan. Use this to ensure the resources are safeguarded as part of your disaster recovery strategy.
+  "/vmdr/{id}/backups":
+    get:
+      x-doc:
+        title: Retrieve backups for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-backups.html
+        sidebar_title: Retrieve backups for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,backup retrieval,backup group,replication backup,backup filter
+          lead: Retrieves the backups for a specified replication plan. Use this to review the available backup data associated with your disaster recovery strategy.
+  "/vmdr/{id}/backups/{backup_id}/metadata":
+    get:
+      x-doc:
+        title: Retrieve backup metadata for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-backups-metadata.html
+        sidebar_title: Retrieve backup metadata for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: backup metadata,replication plan,backup retrieval,backup details,metadata retrieval
+          lead: Retrieves the backup metadata for the specified replication plan and backup. Use this to access detailed information about backups in a local deployment environment.
+  "/vmdr/{id}/backup-groups":
+    get:
+      x-doc:
+        title: Retrieve backup groups for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-backup-groups.html
+        sidebar_title: Retrieve backup groups for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: backup groups,replication plan,backup retrieval,replication management,storage groups
+          lead: Retrieves the backup groups for the specified replication plan. Use this to examine the backup configurations associated with your disaster recovery strategy.
+  "/vmdr/backups":
+    post:
+      x-doc:
+        title: Initiate a backup for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-backups.html
+        sidebar_title: Initiate a backup for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: backup initiation,replication plan,ontap backups,initiate backup,vmdr backup
+          lead: Initiates a backup for a replication plan. Use this to back up the specified plan as part of your disaster recovery strategy.
+  "/vmdr/replication-plans/{id}/retention":
+    post:
+      x-doc:
+        title: Initiate on-demand retention for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-replication-plans-retention.html
+        sidebar_title: Initiate on-demand retention for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: retention,replication plan,on-demand retention,vmdr,retention initiation
+          lead: Initiates on-demand retention for a replication plan. Use this to manage and secure data retention as per your disaster recovery strategies.
+  "/vmdr/replication-plans/{id}/reconciliation":
+    post:
+      x-doc:
+        title: Initiate on-demand reconciliation for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-replication-plans-reconciliation.html
+        sidebar_title: Initiate on-demand reconciliation for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,reconciliation,on-demand reconciliation,replication reconciliation,replication plan id
+          lead: Initiates on-demand reconciliation for a replication plan. Use this to ensure that the specified plan is synchronized with the current state.
+  "/vmdr/replication-plans/{rp_id}/test-failovers":
+    post:
+      x-doc:
+        title: Initiate a test failover for a replication plan in NetApp Console local deployment
+        category: Failover operations
+        filename: post-vmdr-replication-plans-test-failovers.html
+        sidebar_title: Initiate a test failover for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: test failover,replication plan,replication test,initiate failover,ontap replication,test replication
+          lead: Initiates a test failover for the specified replication plan. Use this to verify the replication plan's failover capabilities without impacting the production environment.
+  "/vmdr/replication-plans/{rp_id}/test-teardowns":
+    post:
+      x-doc:
+        title: Tear down a test failover for a replication plan in NetApp Console local deployment
+        category: Failover operations
+        filename: post-vmdr-replication-plans-test-teardowns.html
+        sidebar_title: Tear down a test failover for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,failover teardown,test failover,plan teardown,replication test,replication teardown
+          lead: Deletes the test failover for a specified replication plan. Use this operation to revert the environment to its pre-test state after evaluating the failover setup.
+  "/vmdr/failovers":
+    post:
+      x-doc:
+        title: Initiate a failover for a replication plan in NetApp Console local deployment
+        category: Failover operations
+        filename: post-vmdr-failovers.html
+        sidebar_title: Initiate a failover for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: failover,replication plan,vmdr,initiate failover,replication failover
+          lead: Initiates a failover for the specified replication plan. Use this to manage disaster recovery operations effectively within your local deployment.
+  "/vmdr/failbacks":
+    post:
+      x-doc:
+        title: Initiate a failback for a replication plan in NetApp Console local deployment
+        category: Failover operations
+        filename: post-vmdr-failbacks.html
+        sidebar_title: Initiate a failback for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: failback,replication plan,initiate failback,vmdr failback,replication failback
+          lead: Initiates a failback for the specified replication plan. Use this to revert operations to the original state following a failover scenario.
+  "/vmdr/migrate":
+    post:
+      x-doc:
+        title: Initiate a migration for a replication plan in NetApp Console local deployment
+        category: Failover operations
+        filename: post-vmdr-migrate.html
+        sidebar_title: Initiate a migration for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: migration,replication plan,initiate migration,replication,plan migration
+          lead: Initiates migration for a specified replication plan. Use this to start the transfer process for disaster recovery purposes.
+  "/vmdr/compliancecheck":
+    post:
+      x-doc:
+        title: Initiate a compliance check for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-compliancecheck.html
+        sidebar_title: Initiate a compliance check for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: compliance check,replication plan,initiate compliance,vmdr compliance,compliance parameters
+          lead: Initiates a compliance check for a specified replication plan. Use this to verify that the replication plan adheres to the required standards and configurations.
+  "/vmdr/reports":
+    post:
+      x-doc:
+        title: Create a user report in NetApp Console local deployment
+        category: Reports
+        filename: post-vmdr-reports.html
+        sidebar_title: Create a user report
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: disaster recovery,report creation,asynchronous report,vmdr reports,disaster report
+          lead: Creates a Disaster Recovery report asynchronously. Use this to generate a report on disaster recovery operations in your NetApp Console local deployment.
+    get:
+      x-doc:
+        title: Retrieve user report metadata in NetApp Console local deployment
+        category: Reports
+        filename: get-vmdr-reports.html
+        sidebar_title: Retrieve user report metadata
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vmdr reports,report metadata,account report,report retrieval,report details
+          lead: Retrieves metadata for the most recently created user report in a local NetApp Console deployment. Use this to access detailed information about the latest report for your account.
+  "/vmdr/reports/{id}/download":
+    get:
+      x-doc:
+        title: Retrieve a report file buffer in NetApp Console local deployment
+        category: Reports
+        filename: get-vmdr-reports-download.html
+        sidebar_title: Retrieve a report file buffer
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: report download,report file,retrieve report,vmdr report,file buffer
+          lead: Retrieves a report file buffer, providing access to the contents of the report for analysis or record-keeping purposes.
+  "/vmdr/vcenters/{id}/network-adapters":
+    get:
+      x-doc:
+        title: Retrieve network adapters in a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-network-adapters.html
+        sidebar_title: Retrieve network adapters in a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: network adapters,vcenter network,network configurations,vcenter id,vcenter adapters
+          lead: Retrieves the network adapters in the specified vCenter, returning all available configurations with their properties. Use this to view the network settings and details for adapters in your vCenter environment.
+    post:
+      x-doc:
+        title: Update network adapter configurations for a vCenter in NetApp Console local deployment
+        category: Vcenters
+        filename: post-vmdr-vcenters-network-adapters.html
+        sidebar_title: Update network adapter configurations for a vCenter
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter network,network adapter,network update,adapter configuration,update configurations
+          lead: Updates network adapter configurations for the specified vCenter. Use this endpoint to adjust network settings as needed for disaster recovery scenarios.
+  "/vmdr/vcenters/{id}/network-mappings":
+    get:
+      x-doc:
+        title: Retrieve network mappings for a vCenter pair in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-network-mappings.html
+        sidebar_title: Retrieve network mappings for a vCenter pair
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: network mappings,vcenter network,site-level network,source vcenter,destination vcenter
+          lead: Retrieves site-level network mapping resources for a source vCenter, optionally filtered to one destination vCenter. Use this to review existing network mappings between vCenter pairs and ensure accurate disaster recovery configurations.
+    put:
+      x-doc:
+        title: Create or update network mappings for a vCenter pair in NetApp Console local deployment
+        category: Vcenters
+        filename: put-vmdr-vcenters-network-mappings.html
+        sidebar_title: Create or update network mappings for a vCenter pair
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter network mappings,network mappings update,network mapping creation,vcenter id,destination vcenter
+          lead: Creates or updates network mappings for a vCenter pair. Use this to manage network configurations and ensure valid mappings while preserving existing rows not included in the update.
+  "/vmdr/vcenters/{id}/network-mappings/{network_mapping_id}":
+    put:
+      x-doc:
+        title: Replace a network mapping in NetApp Console local deployment
+        category: Vcenters
+        filename: put-vmdr-vcenters-network-mappings-.html
+        sidebar_title: Replace a network mapping
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter network,network mapping,replace network mappings,configure network,update network mapping
+          lead: Replaces the configured network mappings on an existing network-mapping resource. Use this to update network mappings while preserving omitted source rows with specific segments cleared.
+    patch:
+      x-doc:
+        title: Patch a network mapping in NetApp Console local deployment
+        category: Vcenters
+        filename: patch-vmdr-vcenters-network-mappings-.html
+        sidebar_title: Patch a network mapping
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: network mapping,network update,vcenter id,metadata update,destination segment,test destination
+          lead: Updates an existing network mapping resource by partially modifying pair metadata, selected source rows, or destination-side values. Use this to manage specific segments or clear existing destination segments as needed.
+    delete:
+      x-doc:
+        title: Delete a network mapping in NetApp Console local deployment
+        category: Vcenters
+        filename: delete-vmdr-vcenters-network-mappings-.html
+        sidebar_title: Delete a network mapping
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter network,network mapping,delete network,remove mapping,delete vcenter,network resource
+          lead: Deletes a network mapping in a local NetApp Console deployment. Use this to remove the entire persisted mapping document generated for network mapping resources.
+  "/vmdr/storages/{weid}/nfs-lifs-and-exports":
+    get:
+      x-doc:
+        title: Retrieve NFS LIFs and exports in NetApp Console local deployment
+        category: Storage
+        filename: get-vmdr-storages-nfs-lifs-and-exports.html
+        sidebar_title: Retrieve NFS LIFs and exports
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: nfs exports,nfs lifs,storage system lifs,storage system exports,svm uuid
+          lead: Retrieves NFS LIFs and exports for the specified storage system. Use this to manage and review NFS configurations within your local deployment.
+  "/vmdr/storages/{id}":
+    get:
+      x-doc:
+        title: Retrieve system details in NetApp Console local deployment
+        category: Storage
+        filename: get-vmdr-storages-.html
+        sidebar_title: Retrieve system details
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storages,retrieve system,system details,system id,storage id
+          lead: Retrieves system details by ID. Use this to access specific information about systems in a NetApp Console local deployment for disaster recovery purposes.
+  "/vmdr/storages/svms/{id}":
+    get:
+      x-doc:
+        title: Retrieve peer SVMs in NetApp Console local deployment
+        category: Storage
+        filename: get-vmdr-storages-svms-.html
+        sidebar_title: Retrieve peer SVMs
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: peer svms,retrieve svms,svm id,specified svm,peer relationships,storage virtual machines
+          lead: Retrieves peer SVMs for a specified SVM ID. Use this endpoint to view the peer SVMs associated with your local deployment in the NetApp Console.
+  "/vmdr/storages/snapmirror":
+    post:
+      x-doc:
+        title: Create a SnapMirror relationship in NetApp Console local deployment
+        category: Storage
+        filename: post-vmdr-storages-snapmirror.html
+        sidebar_title: Create a SnapMirror relationship
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: snapmirror relationship,create snapmirror,snapmirror volumes,netapp snapmirror,snapmirror source,destination volumes
+          lead: Creates a SnapMirror relationship between source and destination volumes. Use this to replicate data for disaster recovery and business continuity.
+  "/vmdr/sites/{site-type}/storages/{storage-type}/resources/{resource-type}":
+    get:
+      x-doc:
+        title: Retrieve storage resources by type in NetApp Console local deployment
+        category: Storage
+        filename: get-vmdr-sites-storages-resources-.html
+        sidebar_title: Retrieve storage resources by type
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storage resources,retrieve storage,site type,storage type,resource type,ontap resources
+          lead: Retrieves storage resources by site type, storage type, and resource type. Use this API to access various ONTAP storage resources like SVMs, volumes, snapshots, and consistency groups across different systems.
+  "/vmdr/backups/{plan_id}/snapshots":
+    get:
+      x-doc:
+        title: Retrieve snapshots for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-backups-snapshots.html
+        sidebar_title: Retrieve snapshots for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: snapshots,replication plan,backup snapshots,plan id,retrieve snapshots
+          lead: Retrieves snapshots for a replication plan in a NetApp Console local deployment. Use this to view all snapshots associated with the specified replication plan.
+  "/vmdr/backups/{plan_id}/protect":
+    post:
+      x-doc:
+        title: Re-protect a backup in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-backups-protect.html
+        sidebar_title: Re-protect a backup
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: re-protect,backup,replication plan,plan id,protect backup
+          lead: Re-protects the backup for the specified replication plan. Use this to ensure your data is safeguarded according to the replication strategy.
+  "/vmdr/replication-plans/{plan_id}/datastores/{datastore_id}/snapshots":
+    get:
+      x-doc:
+        title: Retrieve datastore snapshots in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-replication-plans-datastores-snapshots.html
+        sidebar_title: Retrieve datastore snapshots
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,datastore snapshots,datastore replication,snapshot retrieval,replication snapshots
+          lead: Retrieves all snapshots for the specified datastore in a replication plan. Use this to monitor and manage your datastore snapshots effectively within a local deployment.
+  "/vmdr/replicationplans/{id}/refresh":
+    post:
+      x-doc:
+        title: Refresh a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-replicationplans-refresh.html
+        sidebar_title: Refresh a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,refresh replication,replication plan id,refresh endpoint,replication management
+          lead: Refreshes the specified replication plan. Use this to ensure the plan details are up to date in your NetApp Console local deployment.
+  "/vmdr/replicationplans/{id}/compute-resources":
+    get:
+      x-doc:
+        title: Retrieve compute resources in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-replicationplans-compute-resources.html
+        sidebar_title: Retrieve compute resources
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,compute resources,replication compute,compute retrieval,replication details
+          lead: Retrieves compute resources for the specified replication plan. Use this to identify the resources available for disaster recovery processes.
+  "/vmdr/replicationplans/{id}/datastores":
+    get:
+      x-doc:
+        title: Retrieve datastores for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-replicationplans-datastores.html
+        sidebar_title: Retrieve datastores for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plans,datastore retrieval,replication datastore,datastore list,replication plan id
+          lead: Retrieves datastores for the specified replication plan. Use this to access the datastore details necessary for managing your disaster recovery operations.
+  "/vmdr/replicationplans/{id}/networks":
+    get:
+      x-doc:
+        title: Retrieve networks for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-replicationplans-networks.html
+        sidebar_title: Retrieve networks for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,network retrieval,network list,replication networks,network details
+          lead: Retrieves networks for the specified replication plan. Use this to identify the networks involved in your disaster recovery setup.
+  "/vmdr/replicationplans/{id}/virtual-machines":
+    get:
+      x-doc:
+        title: Retrieve virtual machines for a replication plan in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-replicationplans-virtual-machines.html
+        sidebar_title: Retrieve virtual machines for a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,virtual machines,replication plan id,virtual machine retrieval,ontap replication,netapp ontap
+          lead: Retrieves virtual machines for a replication plan. Use this to view the virtual machines associated with a specific plan in your local deployment.
+  "/vmdr/replicationplans/{id}/vms/status":
+    get:
+      x-doc:
+        title: Retrieve VM status in NetApp Console local deployment
+        category: Replication plans
+        filename: get-vmdr-replicationplans-vms-status.html
+        sidebar_title: Retrieve VM status
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,vm status,virtual machine status,replication status,vmdr,vm replication
+          lead: Retrieves VM status for the specified replication plan. Use this to monitor the status of virtual machines in a local deployment scenario.
+  "/vmdr/vcenters/{id}/virtual-machines/{resource_names}":
+    get:
+      x-doc:
+        title: Retrieve a VM by resource name in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-virtual-machines-.html
+        sidebar_title: Retrieve a VM by resource name
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter,virtual machine,resource names,virtual machine details,vm details
+          lead: Retrieves virtual machine details by resource names in the specified vCenter. Use this to access specific VM configurations for disaster recovery planning.
+  "/vmdr/vcenters/{id}/storageclusters":
+    get:
+      x-doc:
+        title: Retrieve storage clusters in NetApp Console local deployment
+        category: Vcenters
+        filename: get-vmdr-vcenters-storageclusters.html
+        sidebar_title: Retrieve storage clusters
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter storage,storage clusters,vcenter id,storage retrieval,ontap storage
+          lead: Retrieves storage clusters for the specified vCenter. Use this to access information about the clusters available in your local NetApp Console deployment.
+  "/vmdr/resourcegroups/{id}/resources/bulk":
+    post:
+      x-doc:
+        title: Perform bulk resource operations in NetApp Console local deployment
+        category: Resource groups
+        filename: post-vmdr-resourcegroups-resources-bulk.html
+        sidebar_title: Perform bulk resource operations
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: bulk operations,resource group,resource management,bulk processing,vmdr resources
+          lead: Performs bulk operations on resources within a resource group. Use this to manage multiple resources simultaneously in a NetApp Console local deployment.
+  "/vmdr/discovery/{id}/resources":
+    post:
+      x-doc:
+        title: Create discovery resources in NetApp Console local deployment
+        category: Vcenters
+        filename: post-vmdr-discovery-resources.html
+        sidebar_title: Create discovery resources
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: discovery resources,create resources,resource creation,discovery id,resource request
+          lead: Creates discovery resources for the specified discovery. Use this to establish the necessary components for a disaster recovery process.
+  "/vmdr/action-mapping":
+    get:
+      x-doc:
+        title: Retrieve all action mappings in NetApp Console local deployment
+        category: RBAC
+        filename: get-vmdr-action-mapping.html
+        sidebar_title: Retrieve all action mappings
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: role-based access,access control,action mappings,netapp console,service catalog
+          lead: Retrieves all role-based access control (RBAC) action mappings. Use this to view the action mappings available in the NetApp Console local deployment.
+    post:
+      x-doc:
+        title: Retrieve an action mapping in NetApp Console local deployment
+        category: RBAC
+        filename: post-vmdr-action-mapping.html
+        sidebar_title: Retrieve an action mapping
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: rbac action,mapping retrieval,role-based access,access control,identity provider
+          lead: Retrieves the role-based access control (RBAC) action mapping for the specified method and URL. Use this endpoint in a local NetApp Console deployment to manage access control configurations.
+  "/vmdr/apps/exit":
+    post:
+      x-doc:
+        title: Exit the Disaster Recovery application in NetApp Console local deployment
+        category: Licenses
+        filename: post-vmdr-apps-exit.html
+        sidebar_title: Exit the Disaster Recovery application
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: disaster recovery,exit application,resource cleanup,recovery exit,exit resources
+          lead: Exits the Disaster Recovery application and cleans up resources. Use this endpoint when you need to terminate the application and ensure all associated resources are properly released.
+  "/vmdr/events":
+    get:
+      x-doc:
+        title: Subscribe to real-time events in NetApp Console local deployment
+        category: Events
+        filename: get-vmdr-events.html
+        sidebar_title: Subscribe to real-time events
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: real-time events,job lifecycle,disaster recovery,event streaming,server-sent events,task changes
+          lead: Subscribes to real-time events in a NetApp Console local deployment, facilitating monitoring of job lifecycle events, task changes, and updates to Disaster Recovery entities. Use this to stay informed about operations such as replication plans, failover, and failback within the specified tenant scope.
+  "/vmdr/trident/summary":
+    get:
+      x-doc:
+        title: Retrieve Trident dashboard summary in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-trident-summary.html
+        sidebar_title: Retrieve Trident dashboard summary
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident summary,trident cluster,discovered workload,protected capacity,disaster recovery,replication plan
+          lead: Retrieves the Trident dashboard summary in a local deployment, providing persisted rollups of Trident cluster, replication plan, discovered workloads, and protected capacity for the dashboard. Use this to view comprehensive summary data without recalculating reporting capacity.
+  "/vmdr/trident/sites":
+    post:
+      x-doc:
+        title: Create a Trident site in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-sites.html
+        sidebar_title: Create a Trident site
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident site,disaster recovery,trident cluster,replication plan,recovery admin
+          lead: Creates a Trident site, registering a Disaster Recovery (DR) site row used to scope Trident clusters and replication plans.
+    get:
+      x-doc:
+        title: List Trident sites in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-sites.html
+        sidebar_title: List Trident sites
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident sites,disaster recovery,disaster admin,recovery sites,failover management
+          lead: Retrieves a list of Trident sites in a NetApp Console local deployment. Use this to view the available sites for disaster recovery operations.
+  "/vmdr/trident/sites/{site_id}":
+    get:
+      x-doc:
+        title: Retrieve a Trident site in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-sites-.html
+        sidebar_title: Retrieve a Trident site
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident site,retrieve site,disaster recovery,site id,site uuid
+          lead: Retrieves a Trident site in a local deployment of NetApp Console. Use this to view the specified site configuration and details relevant to disaster recovery operations.
+    put:
+      x-doc:
+        title: Update a Trident site in NetApp Console local deployment
+        category: Trident
+        filename: put-vmdr-trident-sites-.html
+        sidebar_title: Update a Trident site
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident site,disaster recovery,disaster admin,update site,trident update
+          lead: Updates the specified Trident site. Use this to manage site configurations within your local deployment.
+    delete:
+      x-doc:
+        title: Delete a Trident site in NetApp Console local deployment
+        category: Trident
+        filename: delete-vmdr-trident-sites-.html
+        sidebar_title: Delete a Trident site
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident site,disaster recovery,delete site,vmdr sites,site removal
+          lead: Deletes a Trident site in a local deployment. Use this when you need to remove a site as part of disaster recovery operations.
+  "/vmdr/trident/clusters":
+    post:
+      x-doc:
+        title: Register a Trident cluster in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-clusters.html
+        sidebar_title: Register a Trident cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident cluster,register cluster,disaster recovery,cluster discovery,netapp ontap
+          lead: Creates a Trident cluster registration in NetApp Console local deployment, initiating the process to manage disaster recovery operations for the cluster. Use this to ensure the cluster is correctly registered and ready for recovery tasks.
+    get:
+      x-doc:
+        title: List Trident clusters in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters.html
+        sidebar_title: List Trident clusters
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident clusters,disaster recovery,site id,cluster list,failover admin,application admin
+          lead: Retrieves Trident clusters in a NetApp Console local deployment. Use this to view the clusters managed within your deployment for disaster recovery purposes.
+  "/vmdr/trident/clusters/setup-commands":
+    get:
+      x-doc:
+        title: Retrieve cluster setup command steps in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-setup-commands.html
+        sidebar_title: Retrieve cluster setup command steps
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident cluster,cluster setup,setup command,disaster recovery,kubernetes cluster
+          lead: Retrieves Trident cluster setup command steps. Use this to guide the deployment process in a NetApp Console local environment.
+  "/vmdr/trident/clusters/{cluster_id}":
+    get:
+      x-doc:
+        title: Retrieve a Trident cluster in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-.html
+        sidebar_title: Retrieve a Trident cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident cluster,disaster recovery,cluster retrieval,cluster id,disaster recovery admin
+          lead: Retrieves the specified Trident cluster in a NetApp Console local deployment. Use this to access detailed information about cluster configurations and status for disaster recovery purposes.
+    put:
+      x-doc:
+        title: Update a Trident cluster in NetApp Console local deployment
+        category: Trident
+        filename: put-vmdr-trident-clusters-.html
+        sidebar_title: Update a Trident cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident cluster,update cluster,disaster recovery,cluster update,cluster management,trident protect
+          lead: Updates the specified Trident cluster. Use this to manage the cluster configuration within a NetApp Console local deployment.
+    delete:
+      x-doc:
+        title: Delete a Trident cluster registration in NetApp Console local deployment
+        category: Trident
+        filename: delete-vmdr-trident-clusters-.html
+        sidebar_title: Delete a Trident cluster registration
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident delete,disaster recovery,trident registration,cluster deletion,remove cluster,cluster management
+          lead: Deletes a Trident cluster registration in a NetApp Console local deployment. Use this endpoint when you need to remove a cluster's registration from the system.
+  "/vmdr/trident/clusters/{cluster_id}/discover":
+    post:
+      x-doc:
+        title: Trigger Trident cluster discovery in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-clusters-discover.html
+        sidebar_title: Trigger Trident cluster discovery
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident cluster,cluster discovery,disaster recovery,discovery trigger,cluster id
+          lead: Triggers Trident cluster discovery to initiate the identification of clusters in your NetApp Console local deployment.
+  "/vmdr/trident/clusters/{cluster_id}/namespaces":
+    get:
+      x-doc:
+        title: List namespaces on a cluster in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-namespaces.html
+        sidebar_title: List namespaces on a cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident clusters,namespaces list,disaster recovery,cluster namespaces,netapp ontap
+          lead: Retrieves a list of namespaces on the specified cluster. Use this to view the available namespaces within your disaster recovery environment.
+  "/vmdr/trident/clusters/{cluster_id}/applications":
+    get:
+      x-doc:
+        title: List applications on a cluster in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-applications.html
+        sidebar_title: List applications on a cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident clusters,disaster recovery,cluster applications,kubernetes namespace,application filter
+          lead: Retrieves a list of applications on a specified cluster. Use this to view the applications available for disaster recovery operations.
+  "/vmdr/trident/clusters/{cluster_id}/appmirrors":
+    get:
+      x-doc:
+        title: List AppMirrors on a cluster in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-appmirrors.html
+        sidebar_title: List AppMirrors on a cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: appmirrors,disaster recovery,trident clusters,netapp console,kubernetes namespace
+          lead: Retrieves a list of AppMirrors on the specified cluster. Use this to view the AppMirror configurations accessible to your assigned roles.
+  "/vmdr/trident/clusters/{cluster_id}/appvaults/{appvault_id}":
+    get:
+      x-doc:
+        title: Retrieve an AppVault in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-appvaults-.html
+        sidebar_title: Retrieve an AppVault
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: appvault retrieval,trident clusters,disaster recovery,cluster management,appvault details,appvault access
+          lead: Retrieves the specified AppVault. Use this to access the AppVault details necessary for disaster recovery operations.
+  "/vmdr/trident/clusters/{cluster_id}/appvaults":
+    get:
+      x-doc:
+        title: List AppVaults on a cluster in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-appvaults.html
+        sidebar_title: List AppVaults on a cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: appvaults,disaster recovery,trident clusters,netapp console,kubernetes namespace
+          lead: Retrieves a list of AppVaults on the specified cluster. Use this to view the available AppVaults for disaster recovery management within your NetApp Console local deployment.
+    post:
+      x-doc:
+        title: Create an AppVault on a cluster in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-clusters-appvaults.html
+        sidebar_title: Create an AppVault on a cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: appvault creation,disaster recovery,disaster recovery admin,cluster management,trident protect,appvault cluster
+          lead: Creates an AppVault on the specified cluster. Use this to manage application data protection and disaster recovery tasks.
+  "/vmdr/trident/clusters/{cluster_id}/storage-classes":
+    get:
+      x-doc:
+        title: List storage classes on a cluster in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-storage-classes.html
+        sidebar_title: List storage classes on a cluster
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident clusters,storage classes,disaster recovery,storage class list,kubernetes namespace,netapp console
+          lead: Retrieves the storage classes on a specified cluster. Use this to view the configuration of storage classes available for disaster recovery management.
+  "/vmdr/trident/clusters/{cluster_id}/api-resources":
+    get:
+      x-doc:
+        title: List Kubernetes API resource types in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-api-resources.html
+        sidebar_title: List Kubernetes API resource types
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: kubernetes resources,disaster recovery,cluster resources,resource types,namespaced filter
+          lead: Retrieves Kubernetes API resource types for a local deployment in the NetApp Console. Use this to identify the resource types available for disaster recovery operations.
+  "/vmdr/trident/resource-groups":
+    post:
+      x-doc:
+        title: Create a Trident resource group in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-resource-groups.html
+        sidebar_title: Create a Trident resource group
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident resource,resource group,disaster recovery,create resource,disaster admin
+          lead: Creates a Trident resource group. This operation is essential for organizing and managing disaster recovery resources effectively.
+    get:
+      x-doc:
+        title: List Trident resource groups in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-resource-groups.html
+        sidebar_title: List Trident resource groups
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident resource,resource groups,disaster recovery,site specific,cluster specific,group name
+          lead: Retrieves a list of Trident resource groups in a local deployment. Use this to view the available resource groups for disaster recovery management.
+  "/vmdr/trident/resource-groups/{rg_id}":
+    get:
+      x-doc:
+        title: Retrieve a Trident resource group in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-resource-groups-.html
+        sidebar_title: Retrieve a Trident resource group
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident resource,resource group,disaster recovery,disaster recovery admin,trident resource group
+          lead: Retrieves a Trident resource group in a local deployment of the NetApp Console, providing access to the resource configurations for disaster recovery operations.
+    put:
+      x-doc:
+        title: Update a Trident resource group in NetApp Console local deployment
+        category: Trident
+        filename: put-vmdr-trident-resource-groups-.html
+        sidebar_title: Update a Trident resource group
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident resource group,update resource group,disaster recovery,trident update,resource group admin,resource group uuid
+          lead: Updates the specified Trident resource group. You need the Disaster Recovery Admin or Disaster Recovery Application Admin role to perform this action.
+    delete:
+      x-doc:
+        title: Delete a Trident resource group in NetApp Console local deployment
+        category: Trident
+        filename: delete-vmdr-trident-resource-groups-.html
+        sidebar_title: Delete a Trident resource group
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident resource,resource groups,delete resource,disaster recovery,resource group id
+          lead: Deletes the specified Trident resource group. Use this to manage resource groups effectively in a Disaster Recovery context.
+  "/vmdr/trident/appvaults":
+    get:
+      x-doc:
+        title: List account AppVaults in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-appvaults.html
+        sidebar_title: List account AppVaults
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident clusters,appvaults list,disaster recovery,settings page,kubernetes namespace
+          lead: Retrieves a list of AppVaults across registered Trident clusters for the Settings page. Use this information to manage and view AppVault configurations within your local deployment.
+  "/vmdr/trident/appvaults/{appvault_id}":
+    get:
+      x-doc:
+        title: Retrieve an account AppVault in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-appvaults-.html
+        sidebar_title: Retrieve an account AppVault
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: appvault account,retrieve appvault,disaster recovery,cluster scoped,custom resource
+          lead: Retrieves the specified AppVault account. Use this to access account details within a cluster-scoped environment.
+    put:
+      x-doc:
+        title: Update an account AppVault in NetApp Console local deployment
+        category: Trident
+        filename: put-vmdr-trident-appvaults-.html
+        sidebar_title: Update an account AppVault
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: appvault update,disaster recovery,allowlisted fields,provider config,endpoint update,secure update
+          lead: Updates the allowlisted fields for a specified AppVault account in a NetApp Console local deployment. Use this to configure settings like the `endpoint`, `secure`, and `skip_cert_validation` for disaster recovery operations.
+    delete:
+      x-doc:
+        title: Delete an account AppVault in NetApp Console local deployment
+        category: Trident
+        filename: delete-vmdr-trident-appvaults-.html
+        sidebar_title: Delete an account AppVault
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: netapp console,disaster recovery,appvault delete,object-store bucket,replication plan
+          lead: Deletes a NetApp Console AppVault managed by Disaster Recovery that is not referenced by any replication plan. Use this to remove unused vaults while retaining the object-store bucket.
+  "/vmdr/trident/appvaults/{appvault_id}/credentials/rotation-preflight":
+    get:
+      x-doc:
+        title: Run preflight checks for account AppVault credential rotation in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-appvaults-credentials-rotation-preflight.html
+        sidebar_title: Run preflight checks for account AppVault credential rotation
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap s3,storagegrid credential,preflight rotation,disaster recovery,credential rotation,appvault credentials
+          lead: Retrieves an account-scoped preflight for ONTAP S3 and StorageGRID credential V3 rotation. Use this to verify readiness for credential updates in a NetApp Console local deployment.
+  "/vmdr/trident/appvaults/{appvault_id}/credentials/rotate":
+    post:
+      x-doc:
+        title: Rotate an account AppVault credential in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-appvaults-credentials-rotate.html
+        sidebar_title: Rotate an account AppVault credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: credential rotation,account appvault,disaster recovery,appvault credential,asynchronous rotation
+          lead: Rotates an account AppVault credential in a NetApp Console local deployment. Use this to initiate an account-scoped asynchronous Credential V3 fanout rotation.
+  "/vmdr/trident/resource-transformation-templates":
+    post:
+      x-doc:
+        title: Create a Trident resource transformation template in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-resource-transformation-templates.html
+        sidebar_title: Create a Trident resource transformation template
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: resource transformation,resource template,trident replication,replication plans,disaster recovery
+          lead: Creates a reusable account-scoped resource transformation template for Trident replication plans. Use this to streamline the setup and management of replication workflows within your disaster recovery environment.
+    get:
+      x-doc:
+        title: List Trident resource transformation templates in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-resource-transformation-templates.html
+        sidebar_title: List Trident resource transformation templates
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: resource transformation,disaster recovery,replication plans,trident templates,account scoped
+          lead: Retrieves reusable account-scoped resource transformation templates for Trident replication plans in a NetApp Console local deployment. Use this to review available templates for disaster recovery strategies.
+  "/vmdr/trident/resource-transformation-templates/{template_id}":
+    get:
+      x-doc:
+        title: Retrieve a Trident resource transformation template in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-resource-transformation-templates-.html
+        sidebar_title: Retrieve a Trident resource transformation template
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident template,retrieval,resource transformation,disaster recovery,replication plans
+          lead: Retrieves a Trident resource transformation template for replication plans, providing a reusable template scoped to your account.
+    put:
+      x-doc:
+        title: Update a Trident resource transformation template in NetApp Console local deployment
+        category: Trident
+        filename: put-vmdr-trident-resource-transformation-templates-.html
+        sidebar_title: Update a Trident resource transformation template
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,resource transformation,disaster recovery,template update,reusable template
+          lead: Updates a reusable account-scoped resource transformation template for Trident replication plans. Use this endpoint to adjust template configurations critical for disaster recovery operations.
+    delete:
+      x-doc:
+        title: Delete a Trident resource transformation template in NetApp Console local deployment
+        category: Trident
+        filename: delete-vmdr-trident-resource-transformation-templates-.html
+        sidebar_title: Delete a Trident resource transformation template
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,resource transformation,disaster recovery,delete template,transformation template
+          lead: Deletes a reusable account-scoped resource transformation template for Trident replication plans. Use this to manage and maintain resource transformation templates within your disaster recovery workflows.
+  "/vmdr/trident/replication-plans":
+    post:
+      x-doc:
+        title: Create a Trident replication plan in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans.html
+        sidebar_title: Create a Trident replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,replication plan,disaster recovery,create replication,disaster recovery admin
+          lead: Creates a Trident replication plan for disaster recovery purposes. Use this endpoint to define replication strategies within your local deployment environment.
+    get:
+      x-doc:
+        title: List Trident replication plans in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-replication-plans.html
+        sidebar_title: List Trident replication plans
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,replication plans,disaster recovery,disaster recovery admin,disaster recovery viewer
+          lead: Retrieves a list of Trident replication plans. Use this to view the available replication strategies within your local deployment in the NetApp Console.
+  "/vmdr/trident/replication-plans/{rp_id}":
+    get:
+      x-doc:
+        title: Retrieve a Trident replication plan in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-replication-plans-.html
+        sidebar_title: Retrieve a Trident replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,retrieval,replication plan,disaster recovery,plan uuid
+          lead: Retrieves a Trident replication plan in a NetApp Console local deployment, providing essential details for disaster recovery management.
+    put:
+      x-doc:
+        title: Update a Trident replication plan in NetApp Console local deployment
+        category: Trident
+        filename: put-vmdr-trident-replication-plans-.html
+        sidebar_title: Update a Trident replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,replication plan,update replication,disaster recovery,replication update,replication admin
+          lead: Updates a Trident replication plan in a local deployment. Use this to adjust replication configurations as needed for disaster recovery objectives.
+    delete:
+      x-doc:
+        title: Delete a Trident replication plan in NetApp Console local deployment
+        category: Trident
+        filename: delete-vmdr-trident-replication-plans-.html
+        sidebar_title: Delete a Trident replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,replication plan,delete replication,disaster recovery,appmirror cleanup,snapshot cleanup
+          lead: Deletes the specified Trident replication plan, with optional query flags to request on-cluster cleanup of AppMirrors, schedules, snapshots, or AppVaults.
+  "/vmdr/trident/replication-plans/{rp_id}/enable":
+    post:
+      x-doc:
+        title: Enable a replication plan in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-enable.html
+        sidebar_title: Enable a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,enable replication,disaster recovery,replication enable,trident replication,replication plan uuid
+          lead: Enables a replication plan for disaster recovery operations. Use this to activate the plan within a local deployment environment, ensuring your system is prepared for data recovery scenarios.
+  "/vmdr/trident/replication-plans/{rp_id}/disable":
+    post:
+      x-doc:
+        title: Disable a replication plan in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-disable.html
+        sidebar_title: Disable a replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,disable replication,disaster recovery,trident replication,disaster recovery admin
+          lead: Disables a replication plan for disaster recovery. Use this to manage replication activities within your local deployment.
+  "/vmdr/trident/replication-plans/{rp_id}/protect":
+    post:
+      x-doc:
+        title: Protect namespaces and AppMirrors in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-protect.html
+        sidebar_title: Protect namespaces and AppMirrors
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: protect namespace,replication plan,disaster recovery,appmirror orchestration,trident protect
+          lead: Protects a namespace or AppMirror orchestration in a local deployment, ensuring disaster recovery capabilities. Use this to manage and safeguard your critical data resources efficiently.
+  "/vmdr/trident/replication-plans/{rp_id}/compliance":
+    post:
+      x-doc:
+        title: Run a compliance check in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-compliance.html
+        sidebar_title: Run a compliance check
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: compliance check,disaster recovery,trident replication,replication plans,failover admin
+          lead: Runs a compliance check to verify adherence to predefined disaster recovery policies and standards. Use this to ensure your system configurations meet compliance requirements in a local deployment.
+  "/vmdr/trident/replication-plans/{rp_id}/snapshots":
+    post:
+      x-doc:
+        title: Take on-demand snapshots in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-snapshots.html
+        sidebar_title: Take on-demand snapshots
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: snapshot,replication plan,trident snapshot,disaster recovery,snapshots on demand
+          lead: Takes on-demand snapshots for disaster recovery. Use this to capture the current state of your data for recovery purposes.
+  "/vmdr/trident/replication-plans/{rp_id}/applications/{app_id}/snapshots":
+    get:
+      x-doc:
+        title: List application snapshots in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-replication-plans-applications-snapshots.html
+        sidebar_title: List application snapshots
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: snapshots,list snapshots,application snapshots,disaster recovery,replication plans
+          lead: Retrieves a list of application snapshots in a NetApp Console local deployment. Use this to view available snapshots for disaster recovery purposes.
+  "/vmdr/trident/replication-plans/{rp_id}/failover":
+    post:
+      x-doc:
+        title: Fail over a Trident replication plan in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-failover.html
+        sidebar_title: Fail over a Trident replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,failover,disaster recovery,replication plan,failover admin
+          lead: Initiates failover for a specified Trident replication plan. Use this to switch operations to a secondary site in the event of a failure or planned maintenance.
+  "/vmdr/trident/replication-plans/{rp_id}/failback":
+    post:
+      x-doc:
+        title: Fail back a Trident replication plan in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-failback.html
+        sidebar_title: Fail back a Trident replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: failback,trident replication,disaster recovery,replication plan,failover admin
+          lead: Initiates failback for a Trident replication plan. Use this to revert to the primary site after a failover has occurred.
+  "/vmdr/trident/replication-plans/{rp_id}/test-failover":
+    post:
+      x-doc:
+        title: Test failover for a Trident replication plan in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-test-failover.html
+        sidebar_title: Test failover for a Trident replication plan
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident replication,test failover,disaster recovery,replication plan,failover admin,disaster recovery admin
+          lead: Tests failover of a specified Trident replication plan. Use this to verify the readiness of your disaster recovery setup before executing an actual failover.
+  "/vmdr/trident/replication-plans/{rp_id}/test-teardown":
+    post:
+      x-doc:
+        title: Tear down a Trident test failover in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-replication-plans-test-teardown.html
+        sidebar_title: Tear down a Trident test failover
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident teardown,replication plans,disaster recovery,failover admin,test failover
+          lead: Deletes a Trident test failover. Use this to remove test configurations after validation in a local deployment.
+  "/vmdr/cloud/ontap-s3/credentials":
+    get:
+      x-doc:
+        title: List ONTAP S3 credentials in NetApp Console local deployment
+        category: Trident credentials
+        filename: get-vmdr-cloud-ontap-s3-credentials.html
+        sidebar_title: List ONTAP S3 credentials
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap s3,ontap credentials,s3 credentials,disaster recovery,mongodb references,cloud ontap
+          lead: Retrieves ONTAP S3 credentials, returning the credential references stored in the Disaster Recovery MongoDB.
+    post:
+      x-doc:
+        title: Create an ONTAP S3 credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: post-vmdr-cloud-ontap-s3-credentials.html
+        sidebar_title: Create an ONTAP S3 credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap s3,ontap credentials,cloudmanager credentials,mongodb reference,store credentials
+          lead: Creates an ONTAP S3 credential in a local deployment to store it in `cloudmanager_credentials` V3 and reference it in the local MongoDB. Use this to manage credentials for accessing ONTAP S3 resources efficiently.
+  "/vmdr/cloud/ontap-s3/credentials/{credential_id}":
+    get:
+      x-doc:
+        title: Retrieve an ONTAP S3 credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: get-vmdr-cloud-ontap-s3-credentials-.html
+        sidebar_title: Retrieve an ONTAP S3 credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap s3,cloud ontap,ontap credential,ontap storage,ontap id
+          lead: Retrieves the specified ONTAP S3 credential. Use this to access the credential details needed for managing storage operations in a local deployment.
+    put:
+      x-doc:
+        title: Update an ONTAP S3 credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: put-vmdr-cloud-ontap-s3-credentials-.html
+        sidebar_title: Update an ONTAP S3 credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap s3,update credentials,cloud ontap,credential update,s3 credential
+          lead: Updates the specified ONTAP S3 credential for managing access to S3 storage resources in your disaster recovery environment.
+    delete:
+      x-doc:
+        title: Delete an ONTAP S3 credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: delete-vmdr-cloud-ontap-s3-credentials-.html
+        sidebar_title: Delete an ONTAP S3 credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap s3,delete credential,s3 credential,cloud ontap,remove credential,credential id
+          lead: Deletes the specified ONTAP S3 credential in a NetApp Console local deployment. Use this to remove credentials that are no longer needed or to manage access to the system effectively.
+  "/vmdr/cloud/ontap-s3/credentials/{credential_id}/buckets":
+    get:
+      x-doc:
+        title: List S3 buckets for an ONTAP S3 credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: get-vmdr-cloud-ontap-s3-credentials-buckets.html
+        sidebar_title: List S3 buckets for an ONTAP S3 credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap s3,cloud ontap,s3 buckets,ontap credentials,console agent,saas application
+          lead: Retrieves S3 buckets for an ONTAP S3 credential. Use this to access the list of buckets associated with the specified credential in a local deployment.
+  "/vmdr/cloud/storagegrid/credentials":
+    get:
+      x-doc:
+        title: List StorageGRID credentials in NetApp Console local deployment
+        category: Trident credentials
+        filename: get-vmdr-cloud-storagegrid-credentials.html
+        sidebar_title: List StorageGRID credentials
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid,credentials,disaster recovery,mongodb,credential references
+          lead: Retrieves StorageGRID credentials stored in the Disaster Recovery MongoDB. Use this to view the credential references in a NetApp Console local deployment.
+    post:
+      x-doc:
+        title: Create a StorageGRID credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: post-vmdr-cloud-storagegrid-credentials.html
+        sidebar_title: Create a StorageGRID credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid credential,storagegrid v3,cloudmanager credentials,create storagegrid,storagegrid mongodb
+          lead: Creates a StorageGRID credential in a local deployment. Use this to store credentials securely and maintain a reference in the local database for Disaster Recovery operations.
+  "/vmdr/cloud/storagegrid/credentials/{credential_id}":
+    get:
+      x-doc:
+        title: Retrieve a StorageGRID credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: get-vmdr-cloud-storagegrid-credentials-.html
+        sidebar_title: Retrieve a StorageGRID credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid credential,storagegrid credentials,credential retrieval,storagegrid access,storagegrid id
+          lead: Retrieves a StorageGRID credential in NetApp Console local deployment. Use this to access the necessary credentials for managing StorageGRID resources.
+    put:
+      x-doc:
+        title: Update a StorageGRID credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: put-vmdr-cloud-storagegrid-credentials-.html
+        sidebar_title: Update a StorageGRID credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid credential,cloud storagegrid,update credential,storagegrid update,credential update
+          lead: Updates the specified StorageGRID credential. Use this to modify credential details for integration with StorageGRID in a local NetApp Console deployment.
+    delete:
+      x-doc:
+        title: Delete a StorageGRID credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: delete-vmdr-cloud-storagegrid-credentials-.html
+        sidebar_title: Delete a StorageGRID credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid,delete credential,credential id,storagegrid credential,remove credential
+          lead: Deletes the specified StorageGRID credential. Use this to remove credentials that are no longer needed in your NetApp Console local deployment.
+  "/vmdr/cloud/storagegrid/credentials/{credential_id}/buckets":
+    get:
+      x-doc:
+        title: List S3 buckets for a StorageGRID credential in NetApp Console local deployment
+        category: Trident credentials
+        filename: get-vmdr-cloud-storagegrid-credentials-buckets.html
+        sidebar_title: List S3 buckets for a StorageGRID credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: storagegrid buckets,s3 buckets,storagegrid credential,bucket list,cloud storage buckets
+          lead: Retrieves S3 buckets for a StorageGRID credential. Use this to view the available buckets through the Console's connection to the SaaS application.
+  "/vmdr/summary/vcenter/workloads":
+    get:
+      x-doc:
+        title: List VMware workloads for the dashboard in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-summary-vcenter-workloads.html
+        sidebar_title: List VMware workloads for the dashboard
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: vcenter workloads,discovered vms,protection metadata,disaster recovery,tenant scoped
+          lead: Retrieves a tenant-scoped paginated list of discovered VMware workloads, including their protection metadata. Use this to view the VMs available for disaster recovery management.
+  "/vmdr/summary/trident/workloads":
+    get:
+      x-doc:
+        title: List Trident applications for the dashboard in NetApp Console local deployment
+        category: Dashboard
+        filename: get-vmdr-summary-trident-workloads.html
+        sidebar_title: List Trident applications for the dashboard
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident applications,kubernetes applications,disaster recovery,resource group,tenant scoped,paginated list
+          lead: Retrieves a list of Trident applications for the dashboard, providing a tenant-scoped view of Kubernetes applications and resource groups from the persisted inventory.
+  "/vmdr/trident/clusters/{cluster_id}/appvaults/{appvault_id}/credentials/rotation-preflight":
+    get:
+      x-doc:
+        title: Run preflight checks for AppVault credential rotation in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-clusters-appvaults-credentials-rotation-preflight.html
+        sidebar_title: Run preflight checks for AppVault credential rotation
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: ontap s3,storagegrid credential,disaster recovery,fanout impact,credential rotation,confirmation token
+          lead: Runs preflight checks for AppVault credential rotation in a local deployment, providing a sanitized fanout impact and a `confirmation_token` for ONTAP S3 and StorageGRID Credential V3 rotation. Use this to ensure proper configuration before initiating credential rotation.
+  "/vmdr/trident/clusters/{cluster_id}/appvaults/{appvault_id}/credentials/rotate":
+    post:
+      x-doc:
+        title: Rotate an AppVault credential in NetApp Console local deployment
+        category: Trident
+        filename: post-vmdr-trident-clusters-appvaults-credentials-rotate.html
+        sidebar_title: Rotate an AppVault credential
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: rotate credentials,appvault rotation,ontap s3,storagegrid,disaster recovery,cluster credential
+          lead: Rotates an AppVault credential for ONTAP S3 and StorageGRID. Use this to initiate a credential rotation process and ensure secure access management in your disaster recovery setup.
+  "/jobmanager/v2/jobs/{jobId}/rerun":
+    post:
+      x-doc:
+        title: Rerun a job in NetApp Console local deployment
+        category: Jobs
+        filename: post-jobmanager-v2-jobs-rerun.html
+        sidebar_title: Rerun a job
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: rerun job,failed job,job queueing,workflow permissions,job retry,job lineage
+          lead: Reruns a job in NetApp Console local deployment, resuming a previously failed, cancelled, or timed out job. This can be useful to ensure that important tasks are completed without starting from scratch.
+  "/vmdr/replicationplans/{id}/resync":
+    post:
+      x-doc:
+        title: Refresh vCenters and check replication plan health in NetApp Console local deployment
+        category: Replication plans
+        filename: post-vmdr-replicationplans-resync.html
+        sidebar_title: Refresh vCenters and check replication plan health
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: replication plan,resync,vcenter refresh,compliance check,plan resources
+          lead: Refreshes the source and destination vCenters of the specified replication plan and checks its health to ensure compliance. Use this endpoint to efficiently manage the refresh and compliance check processes as a single job.
+  "/vmdr/trident/appmirrors":
+    get:
+      x-doc:
+        title: List account AppMirrors in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-appmirrors.html
+        sidebar_title: List account AppMirrors
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: trident clusters,appmirror relationships,disaster recovery,cluster filter,namespace filter,site filter
+          lead: Retrieves AppMirror relationships across registered Trident clusters for the Settings page. Use this to view and manage mirror relationships within your disaster recovery environment.
+  "/vmdr/trident/appmirrors/{appmirror_id}":
+    get:
+      x-doc:
+        title: Retrieve an account AppMirror in NetApp Console local deployment
+        category: Trident
+        filename: get-vmdr-trident-appmirrors-.html
+        sidebar_title: Retrieve an account AppMirror
+        subcategory: 
+        explorer: false
+        ai-gen:
+          keywords: appmirror relationship,disaster recovery,cluster scoped,custom resource,appmirror id,disaster recovery admin
+          lead: Retrieves the specified AppMirror relationship within a cluster. Use this to manage and monitor AppMirror relationships in your disaster recovery environment.
+    delete:
+      x-doc:
+        title: Delete an account AppMirror in NetApp Console local deployment
+        category: Trident
+        filename: delete-vmdr-trident-appmirrors-.html
+        sidebar_title: Delete an account AppMirror
+        subcategory: 
+        explorer: false
+
+        ai-gen:
+          keywords: netapp console,appmirror relationship,disaster recovery,delete appmirror,replication plan
+          lead: Deletes a NetApp Console AppMirror relationship managed by Disaster Recovery. Use this endpoint when you need to remove an AppMirror relationship that is not referenced by any active replication plan.

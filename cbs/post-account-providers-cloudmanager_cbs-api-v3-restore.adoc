@@ -1,0 +1,440 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'cbs/post-account-providers-cloudmanager_cbs-api-v3-restore.html'
+keywords: 'restore operation,volume restore,file restore,folder restore,cloud backup,application restore'
+summary: 'Perform a volume, file, and folder-level restore operation (v3) in NetApp Console local deployment'
+---
+
+= Perform a volume, file, and folder-level restore operation (v3) in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Performs a volume, file, and folder-level restore operation, including multi-level or nested-level folder restores. Use this to validate and execute restore actions, ensuring compatibility of source and target environments, and optional ransomware scanning.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-post]#POST# [.api-doc-code-block]#`/account/{accountId}/providers/cloudmanager_cbs/api/v3/restore`#
+
+== Token usage
+
+NetApp Console user token.
+
+== Usage notes
+
+Performs a volume, file, and folder-level restore (version 3) operation. It is also possible to do a multi-level or nested-level folder restore operation. This API validates whether a backup of a volume exists. The restore operation is not supported on data protection volumes, a target volume with a different language code than the source volume, volumes with a size of less than 1GB, and volumes enabled with a SnapLock license (WORM license). In addition, restoring both files and folders is not supported. Restoring multiple folders is also not supported. The API checks whether the source and target cloud providers match and also verifies whether the backup and restore operation is supported in the system.
+
+If DataLock and ransomware protection is enabled on a system, a ransomware scan is performed on the specified cloud backup related to the volume that is to be restored. To skip the scan, set the "skip-ransomware-check" parameter to "true".
+
+To indicate that the volume restore is part of an application restore workflow, set the "is-app-volume-restore" parameter to "true". This disables certain steps such as mounting the volume after the storage volume restore.
+
+This version adds support for accepting a list of target aggregates.
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+|Name
+|Type
+|In
+|Required
+|Description
+
+|accountId
+|string
+|path
+|True
+a|Account ID
+
+
+|authorization
+|string
+|header
+|True
+a|User token
+
+
+|X-Agent-Id
+|string
+|header
+|True
+a|Request identifier
+
+
+|===
+
+== Request Body
+
+                   
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|restore
+|link:#restore[restore]
+|True
+a|Details of the restore
+
+
+|===
+
+
+.Example request
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "restore": {
+    "type": "string",
+    "restore-source": "string",
+    "source": {
+      "working-environment-id": "string",
+      "working-environment-name": "string",
+      "bucket": "string",
+      "volume-name": "string",
+      "volume-id": "string",
+      "snapshot": "string",
+      "svm": "string"
+    },
+    "target": {
+      "working-environment-id": "string",
+      "working-environment-name": "string",
+      "svm": "string",
+      "volume-name": "string",
+      "path": "string",
+      "aggregates": [
+        "string"
+      ]
+    },
+    "file": [
+      {
+        "inode": "string",
+        "path": "string",
+        "destinationName": "string",
+        "type": "string",
+        "size": 0,
+        "mtime": 0,
+        "source-file-path": "string"
+      }
+    ],
+    "name-prefix": "string",
+    "name-suffix": "string"
+  }
+}
+====
+
+== Response
+
+```
+Status: 202, Default response
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|job-id
+|string
+|False
+a|ID of the job that runs the request. Use it to track the job
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "job-id": "string"
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#source]
+[.api-collapsible-fifth-title]
+source
+
+Source of the restore
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|True
+a|ID of the system that the backup belongs to
+
+
+|working-environment-name
+|string
+|True
+a|Name of the system that the backup belongs to
+
+
+|bucket
+|string
+|True
+a|Bucket that holds the backup
+
+
+|volume-name
+|string
+|True
+a|Name of the backed-up volume
+
+
+|volume-id
+|string
+|True
+a|ID of the backed-up volume
+
+
+|snapshot
+|string
+|True
+a|Name of the backup to restore from
+
+
+|svm
+|string
+|False
+a|Storage VM of the source volume. Required when restore-to-replication-source is true.
+
+
+|===
+
+
+[#target]
+[.api-collapsible-fifth-title]
+target
+
+Target of the restore
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working-environment-id
+|string
+|True
+a|ID of the system to restore to
+
+
+|working-environment-name
+|string
+|True
+a|Name of the system to restore to
+
+
+|svm
+|string
+|False
+a|Required unless restore-to-replication-source is true. Not allowed together with volume-name when restore-to-replication-source is true.
+
+
+|volume-name
+|string
+|False
+a|Required unless restore-to-replication-source is true. Not allowed together with svm when restore-to-replication-source is true.
+
+
+|path
+|string
+|False
+a|Path in the target volume to restore the files and folders to
+
+
+|retain-source-path
+|boolean
+|False
+a|Whether to keep the source folder structure under the target path
+
+
+|aggregates
+|array[string]
+|False
+a|Aggregates for the restored volume
+
+
+|===
+
+
+[#file]
+[.api-collapsible-fifth-title]
+file
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|inode
+|string
+|True
+a|Inode number of the file or folder
+
+
+|path
+|string
+|True
+a|Path of the file or folder in the source volume
+
+
+|destinationName
+|string
+|False
+a|Exact destination basename when one file or folder is selected and custom naming is on.
+
+
+|type
+|string
+|True
+a|Type of the item, file or folder
+
+
+|size
+|number
+|True
+a|Size of the file
+
+
+|mtime
+|number
+|True
+a|Last modification time of the file or folder
+
+
+|source-file-path
+|string
+|False
+a|Path of the file or folder in the source volume
+
+
+|===
+
+
+[#restore]
+[.api-collapsible-fifth-title]
+restore
+
+Details of the restore
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|True
+a|Type of the restore
+
+
+|restore-source
+|string
+|False
+a|Specifies the source of the restore
+
+
+|restore-to-replication-source
+|boolean
+|False
+a|Whether to restore to the replication source volume
+
+
+|source
+|link:#source[source]
+|True
+a|Source of the restore
+
+
+|target
+|link:#target[target]
+|True
+a|Target of the restore
+
+
+|file
+|array[link:#file[file]]
+|False
+a|Files and folders to restore
+
+
+|skip-ransomware-check
+|boolean
+|False
+a|Skips a ransomware scan
+
+
+|skip-file-rename
+|boolean
+|False
+a|Skips file rename during the restore
+
+
+|name-prefix
+|string
+|False
+a|Prefix for a multi-item file or folder restore. May be empty. Files keep their last extension.
+
+
+|name-suffix
+|string
+|False
+a|Suffix for a multi-item restore, placed before a file last extension. May be empty.
+
+
+|is-on-demand-restore
+|boolean
+|False
+a|Triggers an on-demand restore
+
+
+|is-app-volume-restore
+|boolean
+|False
+a|Indicates that the volume restore is part of an application restore workflow
+
+
+|prioritize-restore
+|boolean
+|False
+a|Indicates whether to prioritize the restore by preempting backup transfers
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

@@ -1,0 +1,1571 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-vcenters-virtual-machines.html'
+keywords: 'vcenters,virtual machines,vcenter id,datastore uuid,virtual machine attributes'
+summary: 'Retrieve virtual machines in a vCenter in NetApp Console local deployment'
+---
+
+= Retrieve virtual machines in a vCenter in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the virtual machines for a specified vCenter in a NetApp Console local deployment. Use this to view the virtual machine objects and their attributes within the vCenter.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/vcenters/{id}/virtual-machines`#
+
+== Usage notes
+
+This request returns the virtual machine objects with all of the attributes.
+
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|offset
+|integer
+|query
+|False
+a|Offset for pagination.
+
+
+|limit
+|integer
+|query
+|False
+a|Limit for pagination.
+
+
+|order_by
+|string
+|query
+|False
+a|Order the results, for example, `order_by=backup_status desc,create_time asc`.
+
+
+|return_records
+|boolean
+|query
+|False
+a|To return only the count or records as well as the count.
+
+
+|search
+|string
+|query
+|False
+a|Regular expression supported search across fields that are specified by `search_fields` parameter.
+
+
+|id
+|string
+|path
+|True
+a|ID of a vCenter
+
+
+|datastores.uuid
+|string
+|query
+|False
+a|UUID of a datastore
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the vcenter object matching the id specified in the uri.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|_links
+|link:#PaginatedLinks[PaginatedLinks]
+|False
+a|PaginatedLinks represents the Links for a paginated response.
+
+
+|total_records
+|integer
+|False
+a|Number of records available in the clusters with specified filter.
+
+
+|num_records
+|integer
+|False
+a|Number of records available in the response.
+
+
+|records
+|array[link:#VmdrVM[VmdrVM]]
+|False
+a|List of virtual machines.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "_links": {
+    "next": {
+      "href": "/api/resourcelink"
+    }
+  },
+  "total_records": 1,
+  "num_records": 1,
+  "records": [
+    {
+      "id": "string",
+      "provider": "vmware",
+      "version": "7.0",
+      "endpoint": "https://vcenter01.example.com",
+      "name": "OTV910-EHC",
+      "ip": "192.168.1.30",
+      "numCPUs": 2,
+      "memoryMB": 12288,
+      "power_state": "POWERED_ON",
+      "nic_count": 2,
+      "ipconfig": [
+        {
+          "network_name": "string",
+          "ipaddress": "string",
+          "gateway": "string",
+          "dns": [
+            {
+              "dns": "string"
+            }
+          ],
+          "origin": "string",
+          "state": "string"
+        }
+      ],
+      "guest_info": {
+        "guest_id": "string",
+        "guest_family": "string",
+        "guest_full_name": "string",
+        "tools_running_status": "string"
+      },
+      "nics": [
+        {
+          "mac_address": "string",
+          "label": "string",
+          "backing": {
+            "type": "string",
+            "network_id": "string",
+            "network_mor": "string",
+            "switch_uuid": "string",
+            "portgroup_key": "string",
+            "opaque_network_type": "string",
+            "opaque_network_id": "string",
+            "name": "string"
+          },
+          "guest": {
+            "ipv4_addresses": [
+              {
+                "ip_address": "string",
+                "origin": "string",
+                "state": "string"
+              }
+            ],
+            "gateways": [
+              "string"
+            ],
+            "dns_servers": [
+              "string"
+            ]
+          }
+        }
+      ],
+      "datastores": [
+        {
+          "uuid": "ZHMtPmFmY2E0NGM1LWZiZTAtNGQ4MS05NjExLTRmNTNlY2NlM2JiZS0+T3JhY2xlX3ZtZnNfZHNuZXc=",
+          "datastore": "",
+          "name": "Oracle_vmfs_dsnew",
+          "type": "VMFS",
+          "storage": {
+            "remote_host": "192.168.10.20",
+            "remote_path": "/NFSmountTest01",
+            "extent": [
+              {
+                "disk_name": "naa.600a098038303734385d5748582f5456",
+                "partition": 1
+              }
+            ],
+            "storage_id": "0afcd979-7971-11ef-9c87-00a0989cae0b",
+            "volume_info": {
+              "storage_id": "0afcd979-7971-11ef-9c87-00a0989cae0b",
+              "volume_id": "0afcd979-7971-11ef-9c87-00a0989cae0b",
+              "volume": "autotesting_vol1",
+              "lun_serial_no": "80748]WHX/TV",
+              "lun_name": "autotesting_vol1",
+              "svm_name": "OnPrem2SVM1",
+              "svmuuid": "dad88851-221c-11ee-8109-00a0989b004a",
+              "consistency_group": {
+                "uuid": "",
+                "name": ""
+              },
+              "working_environment": {
+                "working_environment_id": "OnPremWorkingEnvironment-c0L1xuPX",
+                "name": "DRAASFAS2650-03-04",
+                "provider": "OnPrem",
+                "type": "ON_PREM",
+                "version": ""
+              },
+              "snapmirror_relationships": [
+                {
+                  "path": "OnPrem1SVM1:autotesting_vol1_dest",
+                  "svm": "OnPrem1SVM1",
+                  "svm_uuid": "2222ab2a-2221-11ee-aacf-00a098a5d3a0",
+                  "volume_uuid": "260190d1-77b2-11ef-835d-00a098a5d3a0",
+                  "working_environment_id": "OnPremWorkingEnvironment-EfPOjW7K",
+                  "working_environment_name": "DRAASFAS2650-01-02",
+                  "working_environment_type": "ON_PREM",
+                  "relationship_uuid": "0deb03b3-7971-11ef-9c87-00a0989cae0b",
+                  "reverse_relationship_uuid": "",
+                  "snapshot_name": "",
+                  "job_id": "",
+                  "source_working_environment_id": "",
+                  "transfer_schedule": "hourly",
+                  "transfer_type": "async"
+                }
+              ]
+            }
+          },
+          "capacitybytes": 117843165184,
+          "freespacebytes": 39109787648,
+          "provider_parameters": {
+            "id": "datastore-28",
+            "type": "datastore-28"
+          },
+          "storageidentity": "netapp_storage_compatible"
+        }
+      ],
+      "providerParams": {
+        "providerId": "vm-1001",
+        "vmxFilePath": "[MountTest01] OTV910-EHC/OTV910-EHC.vmx",
+        "folder": {
+          "uuid": "Zm8tPmFmY2E0NGM1LWZiZTAtNGQ4MS05NjExLTRmNTNlY2NlM2JiZS0+Z3JvdXAtdjQ=",
+          "name": "vm",
+          "type": "",
+          "folder": ""
+        },
+        "cluster": {
+          "uuid": "bnctPnZjZW50ZXIxLT5WTV8zNTA5",
+          "name": "VM_3509",
+          "cluster": "",
+          "type": "",
+          "drs_enabled": false,
+          "ha_enabled": false
+        },
+        "networks": [
+          {
+            "uuid": "bnctPmFmY2E0NGM1LWZiZTAtNGQ4MS05NjExLTRmNTNlY2NlM2JiZS0+Vk0gTmV0d29yaw==",
+            "name": "VM Network",
+            "type": "",
+            "network": "",
+            "macAddress": "00:50:56:b5:25:fd",
+            "key": "4000"
+          }
+        ],
+        "host": {
+          "uuid": "aG8tPmFmY2E0NGM1LWZiZTAtNGQ4MS05NjExLTRmNTNlY2NlM2JiZS0+aG9zdC04MDMy",
+          "name": "esxi01.example.com",
+          "host": "",
+          "datacenter": ""
+        },
+        "datacenter": {
+          "uuid": "Zm8tPmFmY2E0NGM1LWZiZTAtNGQ4MS05NjExLTRmNTNlY2NlM2JiZS0+ZGF0YWNlbnRlci1kY2VudGVy",
+          "name": "datacenter-dcenter",
+          "datacenter": ""
+        }
+      }
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#Href]
+[.api-collapsible-fifth-title]
+Href
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|href
+|string
+|False
+a|
+
+|===
+
+
+[#PaginatedLinks]
+[.api-collapsible-fifth-title]
+PaginatedLinks
+
+PaginatedLinks represents the Links for a paginated response.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|next
+|link:#Href[Href]
+|False
+a|
+
+|===
+
+
+[#VmdrVMDNSRef]
+[.api-collapsible-fifth-title]
+VmdrVMDNSRef
+
+DNS entry discovered for the virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|dns
+|string
+|False
+a|DNS server IP address.
+
+
+|===
+
+
+[#VmdrVMIPConfigRef]
+[.api-collapsible-fifth-title]
+VmdrVMIPConfigRef
+
+Legacy guest IP configuration discovered for the virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|network_name
+|string
+|False
+a|Guest network name reported by VMware Tools.
+
+
+|ipaddress
+|string
+|False
+a|Guest IP address.
+
+
+|prefix_length
+|integer
+|False
+a|Guest network prefix length.
+
+
+|gateway
+|string
+|False
+a|Guest gateway address.
+
+
+|dns
+|array[link:#VmdrVMDNSRef[VmdrVMDNSRef]]
+|False
+a|DNS servers reported by VMware Tools for the guest.
+
+
+|origin
+|string
+|False
+a|IP origin reported by VMware Tools.
+
+
+|state
+|string
+|False
+a|IP state reported by VMware Tools.
+
+
+|===
+
+
+[#VmdrVMGuestInfoRef]
+[.api-collapsible-fifth-title]
+VmdrVMGuestInfoRef
+
+Guest operating system information discovered for the virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|guest_id
+|string
+|False
+a|Guest identifier reported by VMware Tools.
+
+
+|guest_family
+|string
+|False
+a|Guest family reported by VMware Tools.
+
+
+|guest_full_name
+|string
+|False
+a|Guest full name reported by VMware Tools.
+
+
+|tools_running_status
+|string
+|False
+a|VMware Tools running status.
+
+
+|===
+
+
+[#VmdrVMNICBackingRef]
+[.api-collapsible-fifth-title]
+VmdrVMNICBackingRef
+
+Backing identity for a discovered NIC.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|type
+|string
+|False
+a|Backing type.
+
+
+|network_id
+|string
+|False
+a|Discovered network identifier.
+
+
+|network_mor
+|string
+|False
+a|vCenter network MOR or equivalent backing identifier.
+
+
+|switch_uuid
+|string
+|False
+a|Distributed switch UUID when available.
+
+
+|portgroup_key
+|string
+|False
+a|Distributed portgroup key when available.
+
+
+|opaque_network_type
+|string
+|False
+a|Opaque network type when available.
+
+
+|opaque_network_id
+|string
+|False
+a|Opaque network identifier when available.
+
+
+|name
+|string
+|False
+a|Backing display name.
+
+
+|===
+
+
+[#VmdrVMNICGuestIPv4AddressRef]
+[.api-collapsible-fifth-title]
+VmdrVMNICGuestIPv4AddressRef
+
+IPv4 observation reported by VMware Tools for a discovered NIC.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|ip_address
+|string
+|False
+a|IPv4 address.
+
+
+|prefix_length
+|integer
+|False
+a|IPv4 prefix length.
+
+
+|origin
+|string
+|False
+a|Address origin reported by VMware Tools.
+
+
+|state
+|string
+|False
+a|Address state reported by VMware Tools.
+
+
+|===
+
+
+[#VmdrVMNICGuestRef]
+[.api-collapsible-fifth-title]
+VmdrVMNICGuestRef
+
+Guest observations correlated to a discovered NIC.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|ipv4_addresses
+|array[link:#VmdrVMNICGuestIPv4AddressRef[VmdrVMNICGuestIPv4AddressRef]]
+|False
+a|IPv4 addresses reported by VMware Tools for this network adapter.
+
+
+|gateways
+|array[string]
+|False
+a|Gateway addresses for this network adapter. Omitted when none are reported.
+
+
+|dns_servers
+|array[string]
+|False
+a|DNS server addresses reported by VMware Tools for this network adapter.
+
+
+|===
+
+
+[#VmdrVMNICRef]
+[.api-collapsible-fifth-title]
+VmdrVMNICRef
+
+Discovered NIC identity for a virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|device_key
+|integer
+|False
+a|Virtual device key for the NIC.
+
+
+|mac_address
+|string
+|False
+a|NIC MAC address.
+
+
+|pci_slot
+|integer
+|False
+a|PCI slot number when present.
+
+
+|label
+|string
+|False
+a|NIC display label.
+
+
+|connected
+|boolean
+|False
+a|Indicates whether the NIC is currently connected.
+
+
+|start_connected
+|boolean
+|False
+a|Indicates whether the NIC is configured to start connected.
+
+
+|backing
+|link:#VmdrVMNICBackingRef[VmdrVMNICBackingRef]
+|False
+a|Backing identity for a discovered NIC.
+
+
+|guest
+|link:#VmdrVMNICGuestRef[VmdrVMNICGuestRef]
+|False
+a|Guest observations correlated to a discovered NIC.
+
+
+|===
+
+
+[#extent]
+[.api-collapsible-fifth-title]
+extent
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|disk_name
+|string
+|False
+a|Disk name.
+
+
+|partition
+|integer
+|False
+a|Partition number.
+
+
+|===
+
+
+[#consistency_group]
+[.api-collapsible-fifth-title]
+consistency_group
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Consistency group UUID.
+
+
+|name
+|string
+|False
+a|Consistency group name.
+
+
+|===
+
+
+[#working_environment]
+[.api-collapsible-fifth-title]
+working_environment
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|working_environment_id
+|string
+|False
+a|System ID.
+
+
+|name
+|string
+|False
+a|System name.
+
+
+|provider
+|string
+|False
+a|Provider name.
+
+
+|type
+|string
+|False
+a|Type of system.
+
+
+|version
+|string
+|False
+a|Version of the system.
+
+
+|===
+
+
+[#snapmirror_relationships]
+[.api-collapsible-fifth-title]
+snapmirror_relationships
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|path
+|string
+|False
+a|Path of the SnapMirror relationship.
+
+
+|svm
+|string
+|False
+a|SVM name.
+
+
+|svm_uuid
+|string
+|False
+a|SVM UUID.
+
+
+|volume_uuid
+|string
+|False
+a|Volume UUID.
+
+
+|working_environment_id
+|string
+|False
+a|System ID.
+
+
+|working_environment_name
+|string
+|False
+a|System name.
+
+
+|working_environment_type
+|string
+|False
+a|Type of system.
+
+
+|relationship_uuid
+|string
+|False
+a|Relationship UUID.
+
+
+|reverse_relationship_uuid
+|string
+|False
+a|Reverse relationship UUID.
+
+
+|snapshot_name
+|string
+|False
+a|Snapshot name.
+
+
+|job_id
+|string
+|False
+a|Job ID.
+
+
+|source_working_environment_id
+|string
+|False
+a|Source system ID.
+
+
+|transfer_schedule
+|string
+|False
+a|Transfer schedule.
+
+
+|transfer_type
+|string
+|False
+a|Transfer type.
+
+
+|===
+
+
+[#volume_info]
+[.api-collapsible-fifth-title]
+volume_info
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|storage_id
+|string
+|False
+a|Storage ID.
+
+
+|volume_id
+|string
+|False
+a|Volume ID.
+
+
+|volume
+|string
+|False
+a|Volume name.
+
+
+|lun_serial_no
+|string
+|False
+a|LUN serial number.
+
+
+|lun_name
+|string
+|False
+a|LUN name.
+
+
+|svm_name
+|string
+|False
+a|SVM name.
+
+
+|svmuuid
+|string
+|False
+a|SVM UUID.
+
+
+|consistency_group
+|link:#consistency_group[consistency_group]
+|False
+a|
+
+|working_environment
+|link:#working_environment[working_environment]
+|False
+a|
+
+|snapmirror_relationships
+|array[link:#snapmirror_relationships[snapmirror_relationships]]
+|False
+a|
+
+|===
+
+
+[#provider_params]
+[.api-collapsible-fifth-title]
+provider_params
+
+Provider parameters.
+
+
+
+[#VmdrVMStorageRef]
+[.api-collapsible-fifth-title]
+VmdrVMStorageRef
+
+Parameters of a storage.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|remote_host
+|string
+|False
+a|Remote host IP address
+
+
+|remote_path
+|string
+|False
+a|Remote path of the storage.
+
+
+|extent
+|array[link:#extent[extent]]
+|False
+a|
+
+|storage_id
+|string
+|False
+a|Storage ID.
+
+
+|volume_info
+|link:#volume_info[volume_info]
+|False
+a|
+
+|provider_params
+|link:#provider_params[provider_params]
+|False
+a|Provider parameters.
+
+
+|===
+
+
+[#VMdrDataStoreProviderParam]
+[.api-collapsible-fifth-title]
+VMdrDataStoreProviderParam
+
+Parameters of a provider.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Provider ID
+
+
+|type
+|string
+|False
+a|Provider Type
+
+
+|===
+
+
+[#VmdrDatastoreRef]
+[.api-collapsible-fifth-title]
+VmdrDatastoreRef
+
+Parameters of a datastore.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique ID to identify a datastore
+
+
+|datastore
+|string
+|False
+a|Datastore name.
+
+
+|name
+|string
+|False
+a|Name of the datastore.
+
+
+|type
+|string
+|False
+a|Type of data store.
+
+
+|storage
+|link:#VmdrVMStorageRef[VmdrVMStorageRef]
+|False
+a|Parameters of a storage.
+
+
+|capacitybytes
+|integer
+|False
+a|Capacity in bytes.
+
+
+|freespacebytes
+|integer
+|False
+a|Free space in bytes.
+
+
+|provider_parameters
+|link:#VMdrDataStoreProviderParam[VMdrDataStoreProviderParam]
+|False
+a|Parameters of a provider.
+
+
+|storageidentity
+|string
+|False
+a|Storage identity.
+
+
+|===
+
+
+[#VMdrVMFolderRef]
+[.api-collapsible-fifth-title]
+VMdrVMFolderRef
+
+Parameters of a folder.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique generated ID for the folder.
+
+
+|name
+|string
+|False
+a|Name of the folder.
+
+
+|type
+|string
+|False
+a|Type of the folder.
+
+
+|folder
+|string
+|False
+a|Folder name.
+
+
+|===
+
+
+[#VMdrVMClusterRef]
+[.api-collapsible-fifth-title]
+VMdrVMClusterRef
+
+Cluster object for the virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique generated ID for cluster.
+
+
+|name
+|string
+|False
+a|Name of cluster.
+
+
+|cluster
+|string
+|False
+a|Cluster name.
+
+
+|type
+|string
+|False
+a|Type of cluster.
+
+
+|drs_enabled
+|boolean
+|False
+a|Indicates if DRS is enabled.
+
+
+|ha_enabled
+|boolean
+|False
+a|Indicates if HA is enabled.
+
+
+|===
+
+
+[#VMdrVMNetworkrRef]
+[.api-collapsible-fifth-title]
+VMdrVMNetworkrRef
+
+Network object for the virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique generated ID for network.
+
+
+|name
+|string
+|False
+a|Name of network.
+
+
+|type
+|string
+|False
+a|Type of network.
+
+
+|network
+|string
+|False
+a|Network name.
+
+
+|macAddress
+|string
+|False
+a|MAC address of the network.
+
+
+|key
+|string
+|False
+a|Key of the network.
+
+
+|===
+
+
+[#VMdrVMHostRef]
+[.api-collapsible-fifth-title]
+VMdrVMHostRef
+
+Host object for the virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique generated ID for the host.
+
+
+|name
+|string
+|False
+a|Name of the host.
+
+
+|host
+|string
+|False
+a|Host name.
+
+
+|datacenter
+|string
+|False
+a|Datacenter name.
+
+
+|===
+
+
+[#VMdrVMDataCenterRef]
+[.api-collapsible-fifth-title]
+VMdrVMDataCenterRef
+
+Datacenter object for the virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|uuid
+|string
+|False
+a|Unique generated ID for the datacenter.
+
+
+|name
+|string
+|False
+a|Name of the datacenter.
+
+
+|datacenter
+|string
+|False
+a|Datacenter name.
+
+
+|===
+
+
+[#VmdrVMProvider]
+[.api-collapsible-fifth-title]
+VmdrVMProvider
+
+Creatable/modifiable parameters of a vCenter can be set through this.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|providerId
+|string
+|False
+a|Discovers datastores and virtual machines on specified vCenter.
+
+
+|vmxFilePath
+|string
+|False
+a|Virtual machine file path.
+
+
+|folder
+|link:#VMdrVMFolderRef[VMdrVMFolderRef]
+|False
+a|Parameters of a folder.
+
+
+|cluster
+|link:#VMdrVMClusterRef[VMdrVMClusterRef]
+|False
+a|Cluster object for the virtual machine.
+
+
+|networks
+|array[link:#VMdrVMNetworkrRef[VMdrVMNetworkrRef]]
+|False
+a|
+
+|host
+|link:#VMdrVMHostRef[VMdrVMHostRef]
+|False
+a|Host object for the virtual machine.
+
+
+|datacenter
+|link:#VMdrVMDataCenterRef[VMdrVMDataCenterRef]
+|False
+a|Datacenter object for the virtual machine.
+
+
+|===
+
+
+[#VmdrVM]
+[.api-collapsible-fifth-title]
+VmdrVM
+
+Parameters of a virtual machine.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique ID to identify a virtual machine.
+
+
+|provider
+|string
+|False
+a|Provider name.
+
+
+|version
+|string
+|False
+a|Version  name.
+
+
+|endpoint
+|string
+|False
+a|Endpoint URL for the VM.
+
+
+|name
+|string
+|False
+a|Name of the VM.
+
+
+|ip
+|string
+|False
+a|IP address of the VM.
+
+
+|numCPUs
+|integer
+|False
+a|Number of CPUs of the virtual machine.
+
+
+|memoryMB
+|integer
+|False
+a|Memory of the virtual machine in MB.
+
+
+|power_state
+|string
+|False
+a|Power status of the VM.
+
+
+|nic_count
+|integer
+|False
+a|Number of Ethernet adapters discovered on the virtual machine.
+
+
+|ipconfig
+|array[link:#VmdrVMIPConfigRef[VmdrVMIPConfigRef]]
+|False
+a|
+
+|guest_info
+|link:#VmdrVMGuestInfoRef[VmdrVMGuestInfoRef]
+|False
+a|Guest operating system information discovered for the virtual machine.
+
+
+|nics
+|array[link:#VmdrVMNICRef[VmdrVMNICRef]]
+|False
+a|
+
+|datastores
+|array[link:#VmdrDatastoreRef[VmdrDatastoreRef]]
+|False
+a|
+
+|providerParams
+|link:#VmdrVMProvider[VmdrVMProvider]
+|False
+a|Creatable/modifiable parameters of a vCenter can be set through this.
+
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====

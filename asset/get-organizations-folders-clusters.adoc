@@ -168,9 +168,12 @@ a|Clusters in the collection.
   "count": 2,
   "items": [
     {
+      "brokenShelfCount": 0,
       "cloudTargetCount": 2,
       "contact": "support@company.com",
+      "degradedHaPairCount": 0,
       "deploymentModel": "HARDWARE",
+      "failedDiskCount": 0,
       "fleetIds": [
         "1a2b3c4d-5678-90ab-cdef-1234567890ab",
         "2b3c4d5e-6789-0abc-def1-234567890abc"
@@ -179,6 +182,25 @@ a|Clusters in the collection.
       "isAllFlashOptimized": true,
       "isDisaggregated": false,
       "isSanOptimized": false,
+      "labels": [
+        {
+          "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+          "isInherited": false,
+          "isOverride": false,
+          "key": "Site",
+          "keyLower": "site",
+          "metadata": {
+            "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+            "creationTimestamp": "2026-01-09T15:30:45.123456Z",
+            "modificationTimestamp": "2026-01-09T15:30:45.123456Z",
+            "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+          },
+          "provenance": "RULE",
+          "ruleId": "3f1a9c20-8e47-4b6d-a2c1-5e90d4b8f123",
+          "value": "RTP",
+          "valueLower": "rtp"
+        }
+      ],
       "location": "Building A, Data Center 1",
       "managementInterfaces": [
         "10.10.1.2",
@@ -201,6 +223,13 @@ a|Clusters in the collection.
         },
         "volumeEncryptionPercent": 30
       },
+      "metroCluster": {
+        "health": "HEALTHY",
+        "partnerCluster": {
+          "id": "4f8c1a2e-6b7d-4e90-a1c3-5d6e7f8091ab",
+          "name": "cluster-partner"
+        }
+      },
       "name": "cluster-01",
       "nodeCount": 4,
       "ntpServerCount": 3,
@@ -212,6 +241,13 @@ a|Clusters in the collection.
       },
       "organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
       "personality": "UNIFIED_ONTAP",
+      "portsDownCount": 0,
+      "protection": {
+        "metroClusterProtected": true,
+        "relationshipCount": 25,
+        "volumeCoveragePercent": 80,
+        "worstRelationshipHealth": "HEALTHY"
+      },
       "security": {
         "asupHttpsConfigured": true,
         "certificateExpiryStatus": "ACTIVE",
@@ -240,6 +276,8 @@ a|Clusters in the collection.
         "cloudStorage": {
           "used": 1099511627776
         },
+        "daysToFull": 45,
+        "daysToFullStatus": "PROJECTED",
         "disk": {
           "usableSize": 6597069766656
         },
@@ -253,14 +291,18 @@ a|Clusters in the collection.
           "dataProtectionSize": 1099511627776
         }
       },
+      "state": "ONLINE",
       "status": "REACHABLE",
       "type": "application/vnd.netapp.bxp.cluster",
       "version": "1.0",
       "workingEnvironmentId": "OnPremWorkingEnvironment-KxESQhek"
     },
     {
+      "brokenShelfCount": 1,
       "contact": "operations@company.com",
+      "degradedHaPairCount": 1,
       "deploymentModel": "CLOUD_VOLUMES_ONTAP",
+      "failedDiskCount": 2,
       "fleetIds": [
         "1a2b3c4d-5678-90ab-cdef-1234567890ab"
       ],
@@ -268,6 +310,25 @@ a|Clusters in the collection.
       "isAllFlashOptimized": false,
       "isDisaggregated": true,
       "isSanOptimized": true,
+      "labels": [
+        {
+          "id": "7c3e2a91-4b0d-4f8a-9c1e-2d6b8f0a4e11",
+          "isInherited": false,
+          "isOverride": false,
+          "key": "Site",
+          "keyLower": "site",
+          "metadata": {
+            "createdBy": "666a3f38-d4fa-5b62-a391-a69029758d32",
+            "creationTimestamp": "2026-01-09T14:22:10.987654Z",
+            "modificationTimestamp": "2026-01-09T14:22:10.987654Z",
+            "modifiedBy": "666a3f38-d4fa-5b62-a391-a69029758d32"
+          },
+          "provenance": "RULE",
+          "ruleId": "3f1a9c20-8e47-4b6d-a2c1-5e90d4b8f123",
+          "value": "RTP",
+          "valueLower": "rtp"
+        }
+      ],
       "location": "Building B, Data Center 2",
       "managementInterfaces": [
         "fd20:8b1e:b258:2020::428"
@@ -300,6 +361,13 @@ a|Clusters in the collection.
       },
       "organizationId": "9b0ee210-70a0-4158-b025-0decde66e4de",
       "personality": "ASA_R2",
+      "portsDownCount": 3,
+      "protection": {
+        "metroClusterProtected": false,
+        "relationshipCount": 10,
+        "volumeCoveragePercent": 60,
+        "worstRelationshipHealth": "LAGGING"
+      },
       "security": {
         "asupHttpsConfigured": false,
         "certificateExpiryStatus": "EXPIRING",
@@ -328,6 +396,8 @@ a|Clusters in the collection.
         "cloudStorage": {
           "used": 549755813888
         },
+        "daysToFull": 212,
+        "daysToFullStatus": "PROJECTED",
         "disk": {
           "usableSize": 3298534883328
         },
@@ -341,6 +411,7 @@ a|Clusters in the collection.
           "dataProtectionSize": 549755813888
         }
       },
+      "state": "DEGRADED",
       "status": "UNREACHABLE",
       "type": "application/vnd.netapp.bxp.cluster",
       "version": "1.0",
@@ -552,6 +623,153 @@ a|Content-type of the object.
 [%collapsible%closed]
 //Start collapsible Definitions block
 ====                
+[#label_1_0_metadata]
+[.api-collapsible-fifth-title]
+label_1.0_metadata
+
+Metadata associated with a label.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|createdBy
+|string
+|False
+a|UUID of the user who created the resource.
+
+
+|creationTimestamp
+|string
+|False
+a|Resource creation date.
+
+
+|modificationTimestamp
+|string
+|False
+a|Resource modification date.
+
+
+|modifiedBy
+|string
+|False
+a|UUID of the user who modified the resource.
+
+
+|===
+
+
+[#label_1_0_get_response_body]
+[.api-collapsible-fifth-title]
+label_1.0_get_response_body
+
+A key-value pair on an inventory object, with assignment provenance and inheritance metadata.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Unique identifier of this label instance.
+
+
+|inheritedFromField
+|string
+|False
+a|Dotted field name of the parent object this label was inherited from, such as
+svm.name, cluster.name, or volume.name. Present when isInherited is true.
+
+
+|isInherited
+|boolean
+|False
+a|True when this label arrived via parent-to-child cascade.
+
+
+|isOverride
+|boolean
+|False
+a|True when this object's value for the key wins over an inherited parent value.
+
+
+|key
+|string
+|False
+a|Catalog key of the label.
+
+
+|keyLower
+|string
+|False
+a|The lowercase value of the `key` field. Useful for case-insensitive filtering.
+
+
+|metadata
+|link:#label_1_0_metadata[label_1.0_metadata]
+|False
+a|Metadata associated with a label.
+
+
+|provenance
+|string
+|False
+a|Specifies how this label is assigned.
+Defined values are:
+
+* "MANUAL" - Assigned by a user on this object.
+* "RULE" - Applied by a labeling rule (including when inherited onto a child).
+
+
+|ruleId
+|string
+|False
+a|Identifier of the labeling rule that applied this label. Present when provenance is RULE.
+
+
+|type
+|string
+|False
+a|Media type of the resource.
+Defined values are:
+
+* "application/vnd.netapp.bxp.label"
+
+
+|value
+|string
+|False
+a|Value of the label.
+
+
+|valueLower
+|string
+|False
+a|The lowercase value of the `value` field. Useful for case-insensitive filtering.
+
+
+|version
+|string
+|False
+a|Version of the resource.
+Defined values are:
+
+* "1.0"
+
+
+|===
+
+
 [#common_1_0_inventory_metadata]
 [.api-collapsible-fifth-title]
 common_1.0_inventory_metadata
@@ -694,6 +912,76 @@ a|The percentage of volumes on the cluster that are encrypted using software or 
 |===
 
 
+[#cluster_1_0_reference]
+[.api-collapsible-fifth-title]
+cluster_1.0_reference
+
+Reference to an ONTAP cluster.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|Identifier of the cluster.
+
+
+|name
+|string
+|False
+a|Cluster name.
+
+
+|===
+
+
+[#metroCluster]
+[.api-collapsible-fifth-title]
+metroCluster
+
+MetroCluster status for the cluster.
+Present when protection.metroClusterProtected is true, and omitted when the cluster is not MetroCluster-configured.
+partnerCluster is returned when ONTAP reports a partner identity, including when that partner is not onboarded.
+partnerCluster is omitted only when ONTAP did not return a partner identity.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|health
+|string
+|False
+a|MetroCluster health derived from the ONTAP MetroCluster configuration.
+Defined values are:
+
+* "HEALTHY" - The local configuration state is configured and both the local and remote modes are normal.
+* "DEGRADED" - MetroCluster is configured, but the configuration is not in the normal state. Examples include switchover, a configuration error, partial configuration, or the partner not being reachable from the local cluster.
+* "UNKNOWN" - MetroCluster is configured, but Console could not read enough MetroCluster status to classify it. The cluster is unreachable, the status request failed, or the configuration state or modes are missing.
+* enum: ["HEALTHY", "DEGRADED", "UNKNOWN"]
+* example: HEALTHY
+
+
+|partnerCluster
+|link:#cluster_1_0_reference[cluster_1.0_reference]
+|False
+a|Reference to an ONTAP cluster.
+
+* x-tag: Cluster
+
+
+|===
+
+
 [#ontapVersion]
 [.api-collapsible-fifth-title]
 ontapVersion
@@ -735,6 +1023,53 @@ a|The minor portion of the version.
 |===
 
 
+[#protection]
+[.api-collapsible-fifth-title]
+protection
+
+Protection-related information for the cluster.
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|metroClusterProtected
+|boolean
+|False
+a|Indicates whether the cluster has MetroCluster FC or MetroCluster IP configured.
+When true, MetroCluster is present.
+
+
+|relationshipCount
+|integer
+|False
+a|Number of active SnapMirror, SnapVault, and SVM-DR replication relationships configured on this cluster.
+
+
+|volumeCoveragePercent
+|number
+|False
+a|Percentage of read-write volumes with a SnapMirror relationship and/or an enabled snapshot schedule.
+
+
+|worstRelationshipHealth
+|string
+|False
+a|Worst health status observed across all replication relationships configured on this cluster.
+Defined values are:
+
+* "HEALTHY" - All relationships are healthy and within lag thresholds.
+* "LAGGING" - At least one relationship has exceeded its lag threshold.
+* "BROKEN" - At least one relationship is in a broken-off state.
+
+
+|===
+
+
 [#security]
 [.api-collapsible-fifth-title]
 security
@@ -752,7 +1087,7 @@ Security related information for the cluster.
 |asupHttpsConfigured
 |boolean
 |False
-a|Indicates whether or not HTTPS is configured for AutoSupport.
+a|Indicates whether HTTPS is configured for AutoSupport.
 
 
 |certificateExpiryStatus
@@ -770,13 +1105,13 @@ Defined values are:
 |certificateExpiryTime
 |string
 |False
-a|The expiration time of the admin SVM SSL certificate in ISO 8601 format.
+a|The expiration time of the admin SVM SSL certificate, in ISO 8601 format.
 
 
 |clusterPeerEncryptionStatus
 |string
 |False
-a|Indicates whether or not all cluster peer connections are encrypted.
+a|Indicates whether all cluster peer connections are encrypted.
 Defined values are:
 
 * "ENCRYPTED" - All cluster peer connections are encrypted.
@@ -795,7 +1130,7 @@ A cluster is considered non-compliant if any of the following conditions are tru
 * SSH is configured with insecure ciphers.
 * No login banner is configured at the cluster scope.
 * Cluster peer connections are not encrypted.
-* Less than three NTP servers are configured.
+* No NTP servers are configured.
 * Remote audit log forwarding is not encrypted.
 * AutoSupport HTTPS transport is not configured.
 * The default admin user account is enabled.
@@ -812,25 +1147,25 @@ a|Indicates whether the default admin user account is enabled.
 |fipsEnabled
 |boolean
 |False
-a|Indicates whether or not the software FIPS mode is enabled on the cluster.
+a|Indicates whether the software FIPS mode is enabled on the cluster.
 
 
 |isMD5PasswordHashUsed
 |boolean
 |False
-a|Indicates whether or not MD5 password hashing is used for any account on the cluster.
+a|Indicates whether MD5 password hashing is used for any account on the cluster.
 
 
 |keyManagerConfigured
 |boolean
 |False
-a|Indicates whether or not a key manager is configured for the cluster.
+a|Indicates whether a key manager is configured for the cluster.
 
 
 |logForwardEncrypted
 |string
 |False
-a|Indicates whether or not audit log forwarding is encrypted.
+a|Indicates whether audit log forwarding is encrypted.
 Defined values are:
 
 * "ENCRYPTED" - Audit log forwarding is encrypted for all destinations.
@@ -847,19 +1182,19 @@ a|Indicates whether the login banner is configured.
 |rshEnabled
 |boolean
 |False
-a|Indicates whether or not security protocol rsh is enabled on the cluster.
+a|Indicates whether security protocol rsh is enabled on the cluster.
 
 
 |sshSecured
 |boolean
 |False
-a|Indicates whether or not the admin SVM uses secure SSH ciphers.
+a|Indicates whether the admin SVM uses secure SSH ciphers.
 
 
 |telnetEnabled
 |boolean
 |False
-a|Indicates whether or not security protocol telnet is enabled on the cluster.
+a|Indicates whether security protocol telnet is enabled on the cluster.
 
 
 |===
@@ -1077,6 +1412,25 @@ a|Capacity information for the cluster derived from aggregate (local tier) capac
 a|Capacity information for cloud storage attached to the cluster.
 
 
+|daysToFull
+|integer
+|False
+a|Estimated number of days until the cluster runs out of free physical space, based on how fast the used space of its aggregates is growing. The value is the lowest number of days across the aggregates that have an estimate.
+Returned only when `daysToFullStatus` is "PROJECTED".
+
+
+|daysToFullStatus
+|string
+|False
+a|Indicates whether a "days to full" estimate is available for the cluster.
+Defined values are:
+
+* "PROJECTED" - An estimate is available in `daysToFull`.
+* "STABLE" - None of the aggregates are expected to fill within a year.
+* "LEARNING" - There is not enough recent data to estimate yet. A newly added aggregate needs about 10 days of data. This status can also appear after a gap in data collection, or when the cluster has no aggregate data yet.
+* "NOT_REPORTING" - Data is not being received for the aggregates of the cluster.
+
+
 |disk
 |link:#disk[disk]
 |False
@@ -1109,6 +1463,12 @@ cluster_1.0_get_response_body
 |Required
 |Description
 
+|brokenShelfCount
+|integer
+|False
+a|Number of shelves in the cluster that are not in an OK state.
+
+
 |cloudTargetCount
 |number
 |False
@@ -1119,6 +1479,12 @@ a|Number of cloud targets in the cluster.
 |string
 |False
 a|Administrative contact for the cluster.
+
+
+|degradedHaPairCount
+|integer
+|False
+a|Number of HA pairs in the cluster where either partner's HA state is not healthy.
 
 
 |deploymentModel
@@ -1132,6 +1498,12 @@ Defined values are:
 * "CLOUD_VOLUMES_ONTAP" - Cloud-based deployment managed via NetApp BlueXP.
 * enum: ["HARDWARE", "ONTAP_SELECT", "CLOUD_VOLUMES_ONTAP"]
 * example: HARDWARE
+
+
+|failedDiskCount
+|integer
+|False
+a|Number of disks in the cluster with container type broken.
 
 
 |fleetIds
@@ -1149,19 +1521,25 @@ a|Identifier of the cluster.
 |isAllFlashOptimized
 |boolean
 |False
-a|Specifies whether the cluster is all flash optimized.
+a|Indicates whether the cluster is all flash optimized.
 
 
 |isDisaggregated
 |boolean
 |False
-a|Indicates whether the cluster uses a disaggregated architecture, where storage and compute are separated.
+a|Indicates whether the cluster uses a disaggregated architecture, in which storage and compute are separated.
 
 
 |isSanOptimized
 |boolean
 |False
 a|Indicates whether the cluster is optimized for SAN workloads.
+
+
+|labels
+|array[link:#label_1_0_get_response_body[label_1.0_get_response_body]]
+|False
+a|List of labels on an inventory object.
 
 
 |location
@@ -1186,6 +1564,15 @@ a|Metadata associated with the resource.
 |link:#cluster_1_0_metrics[cluster_1.0_metrics]
 |False
 a|
+
+|metroCluster
+|link:#metroCluster[metroCluster]
+|False
+a|MetroCluster status for the cluster.
+Present when protection.metroClusterProtected is true, and omitted when the cluster is not MetroCluster-configured.
+partnerCluster is returned when ONTAP reports a partner identity, including when that partner is not onboarded.
+partnerCluster is omitted only when ONTAP did not return a partner identity.
+
 
 |name
 |string
@@ -1230,6 +1617,18 @@ Defined values are:
 * example: UNIFIED_ONTAP
 
 
+|portsDownCount
+|integer
+|False
+a|Number of network Ethernet ports in the cluster with a down link state.
+
+
+|protection
+|link:#protection[protection]
+|False
+a|Protection-related information for the cluster.
+
+
 |security
 |link:#security[security]
 |False
@@ -1242,6 +1641,18 @@ a|Security related information for the cluster.
 a|Capacity information for the cluster.
 
 
+|state
+|string
+|False
+a|The operational state of the cluster.
+Defined values are:
+
+* "ONLINE" - The cluster is online and healthy.
+* "DEGRADED" - The cluster is online but in a degraded health state.
+* "OFFLINE" - The cluster is offline.
+* "UNKNOWN" - The cluster operational state cannot be determined.
+
+
 |status
 |string
 |False
@@ -1250,7 +1661,7 @@ Defined values are:
 
 * "REACHABLE" - The cluster is reachable and operational.
 * "UNREACHABLE" - The cluster is not reachable.
-* "UNKNOWN" - The reachability status cannot be determined (e.g., monitoring data is stale or unavailable).
+* "UNKNOWN" - The reachability status cannot be determined (e.g. monitoring data is stale or unavailable).
 
 
 |type

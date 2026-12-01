@@ -1,0 +1,240 @@
+---
+sidebar: sidebar
+api: true
+explorer: false
+permalink: 'disaster-recovery/get-vmdr-backups-metadata.html'
+keywords: 'backup metadata,replication plan,backup retrieval,backup details,metadata retrieval'
+summary: 'Retrieve backup metadata for a replication plan in NetApp Console local deployment'
+---
+
+= Retrieve backup metadata for a replication plan in NetApp Console local deployment
+:imagesdir: ../media/
+
+[.lead]
+Retrieves the backup metadata for the specified replication plan and backup. Use this to access detailed information about backups in a local deployment environment.
+
+== HTTP method and endpoint
+
+[.api-doc-operation .api-doc-operation-get]#GET# [.api-doc-code-block]#`/vmdr/{id}/backups/{backup_id}/metadata`#
+
+== Parameters
+
+[cols=5*,options=header]
+|===
+
+|Name
+|Type
+|In
+|Required
+|Description
+
+|x-account-id
+|string
+|header
+|True
+a|Account ID
+
+
+|id
+|string
+|path
+|True
+a|Replication plan ID
+
+
+|backup_id
+|string
+|path
+|True
+a|Backup ID
+
+|===
+
+== Response
+
+```
+Status: 200, On success, returns the backup metadata for the specified path parameters.
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|plan_id
+|string
+|False
+a|The UUID of the backup plan.
+
+
+|backup_id
+|string
+|False
+a|The UUID of the backup.
+
+
+|vcenter_id
+|string
+|False
+a|The UUID of the vCenter.
+
+
+|virtual_machines
+|array[link:#BasicVirtualMachine[BasicVirtualMachine]]
+|False
+a|A list of virtual machines included in the backup.
+
+
+|===
+
+
+.Example response
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "plan_id": "a3d84cb5-24f2-4bd4-94bb-b1985c991182",
+  "backup_id": "3d147433-cc3c-4ea6-ac36-f8900ccb88e0",
+  "vcenter_id": "39b3c928-22dd-41a5-88ec-ee437c879d43",
+  "virtual_machines": [
+    {
+      "id": "dm0tPjM5YjNjOTI4LTIyZGQtNDFhNS04OGVjLWVlNDM3Yzg3OWQ0My0+W3BhdmFuX0RTMV0gcGF2YW5fRFMxX1ZNMi9wYXZhbl9EUzFfVk0yLnZteA==",
+      "name": "pavan_DS1_VM2",
+      "alias_name": "",
+      "datacenter_name": "Datacenter200",
+      "backup_consistency_type": "crash-consistent",
+      "power_state": "poweredOn",
+      "error_message": ""
+    }
+  ]
+}
+====
+
+== Error
+
+```
+Status: Default, Error
+```
+
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|error
+|link:#Error[Error]
+|False
+a|
+
+|===
+
+
+.Example error
+[%collapsible%closed]
+====
+[source,json,subs=+macros]
+{
+  "error": {
+    "code": "invalid_input",
+    "message": "entry doesn't exist",
+    "resolution": "provide valid input"
+  }
+}
+====
+
+== Definitions
+
+[.api-def-first-level]
+.See Definitions
+[%collapsible%closed]
+//Start collapsible Definitions block
+====                
+[#BasicVirtualMachine]
+[.api-collapsible-fifth-title]
+BasicVirtualMachine
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|id
+|string
+|False
+a|
+
+|name
+|string
+|False
+a|
+
+|alias_name
+|string
+|False
+a|
+
+|datacenter_name
+|string
+|False
+a|
+
+|backup_consistency_type
+|string
+|False
+a|
+
+|power_state
+|string
+|False
+a|
+
+|error_message
+|string
+|False
+a|
+
+|===
+
+
+[#Error]
+[.api-collapsible-fifth-title]
+Error
+
+[cols=4*,options=header]
+|===
+|Name
+|Type
+|Required
+|Description
+
+|code
+|string
+|False
+a|Error code
+
+
+|message
+|string
+|False
+a|Error message
+
+
+|resolution
+|string
+|False
+a|Resolution message
+
+
+|===
+
+
+//end collapsible .Definitions block
+====
