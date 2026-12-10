@@ -11,7 +11,7 @@ summary: 'List Kubernetes API resource types in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Retrieves Kubernetes API resource types for a local deployment in the NetApp Console. Use this to identify the resource types available for disaster recovery operations.
+Retrieves Kubernetes API resource types for a NetApp Console local deployment. Use this to identify the resource types available for disaster recovery operations.
 
 == HTTP method and endpoint
 

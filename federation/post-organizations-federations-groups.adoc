@@ -3,7 +3,7 @@ sidebar: sidebar
 api: true
 explorer: false
 permalink: 'federation/post-organizations-federations-groups.html'
-keywords: 'update federation,federation id,organization federation,modify federation,organization id'
+keywords: 'create federated active directory group,federation id,organization federation,modify federation,organization id'
 summary: 'Create a federated Active Directory group in NetApp Console local deployment'
 ---
 
@@ -11,7 +11,7 @@ summary: 'Create a federated Active Directory group in NetApp Console local depl
 :imagesdir: ../media/
 
 [.lead]
-Updates the specified federation in a NetApp Console local deployment.
+Creates a federated Active Directory group for the specified Lightweight Directory Access Protocol (LDAP) federation in a NetApp Console local deployment.
 
 == HTTP method and endpoint
 
@@ -19,7 +19,7 @@ Updates the specified federation in a NetApp Console local deployment.
 
 == Usage notes
 
-Creates a federated Active Directory group for the specified Lightweight Directory Access Protocol (LDAP) federation. The group name must exactly match the Active Directory group's common name. The LDAP group search bases are taken from the federation's `ldapOptions.groupsDn` setting and are not specified in this request.
+The group name must exactly match the Active Directory group's common name. The LDAP group search bases are taken from the federation's `ldapOptions.groupsDn` setting and are not specified in this request.
 
 
 == Parameters

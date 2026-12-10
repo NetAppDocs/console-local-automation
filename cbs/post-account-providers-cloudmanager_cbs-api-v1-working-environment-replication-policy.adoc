@@ -11,7 +11,7 @@ summary: 'Create a replication policy in a system in NetApp Console local deploy
 :imagesdir: ../media/
 
 [.lead]
-Creates a replication policy in a system. Use this to define how data is replicated within your local deployment in the NetApp Console.
+Creates a replication policy in a system. Use this to define how data is replicated within your NetApp Console local deployment.
 
 == HTTP method and endpoint
 

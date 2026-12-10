@@ -146,7 +146,7 @@ paths:
         sidebar_title: Modify the backup configuration
         ai-gen:
           keywords: netapp backup,backup configuration,backup recovery,storagegrid ontap,automatic backup,backup policy
-          lead: Modifies the backup configuration in NCL Backup and Recovery for a specific system. Use this endpoint to adjust settings such as backup policy, StorageGRID access, and automatic backup options.
+          lead: Modifies the backup configuration in Backup and Recovery for a specific system. Use this endpoint to adjust settings such as backup policy, StorageGRID access, and automatic backup options.
   "/account/{accountId}/providers/cloudmanager_cbs/api/v3/backup/working-environment/{workingEnvironmentId}":
     post:
       x-doc:
@@ -218,7 +218,7 @@ paths:
         sidebar_title: Enable backup for a volume (v3)
         ai-gen:
           keywords: volume backup,backup modes,adhoc backup,snapmirror cloud,snaplock restriction
-          lead: Enables backup for a specified volume using the NCL Backup and Recovery API. Use this to configure different backup modes, such as on-demand snapshots with the AD_HOC mode or scheduled snapshots according to ONTAP policies.
+          lead: Enables backup for a specified volume using the Backup and Recovery API. Use this to configure different backup modes, such as on-demand snapshots with the AD_HOC mode or scheduled snapshots according to ONTAP policies.
   "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume":
     get:
       x-doc:
@@ -230,7 +230,7 @@ paths:
         sidebar_title: Retrieve volume details
         ai-gen:
           keywords: backup recovery,volume details,netapp backup,working environment,backup policy
-          lead: Retrieves details of all volumes for a specified system backed up using the NCL Backup and Recovery service. Use this to view comprehensive information about each volume, including backup status, snapshot details, and ransomware scan results.
+          lead: Retrieves details of all volumes for a specified system backed up using the Backup and Recovery service. Use this to view comprehensive information about each volume, including backup status, snapshot details, and ransomware scan results.
     post:
       x-doc:
         title: Enable backup of multiple volumes in NetApp Console local deployment
@@ -282,7 +282,7 @@ paths:
         sidebar_title: Delete a snapshot
         ai-gen:
           keywords: netapp snapshot,delete snapshot,backup recovery,snapshot deletion,volume snapshot,cloud manager
-          lead: Deletes the specified snapshot of a volume backed up using the NCL Backup and Recovery API. Use this to manage your storage resources by removing outdated or unnecessary snapshots.
+          lead: Deletes the specified snapshot of a volume backed up using the Backup and Recovery API. Use this to manage your storage resources by removing outdated or unnecessary snapshots.
   ? "/account/{accountId}/providers/cloudmanager_cbs/api/v1/backup/working-environment/{workingEnvironmentId}/volume/{volumeId}/snapshot"
   : get:
       x-doc:
@@ -1110,7 +1110,7 @@ paths:
         sidebar_title: Create a replication policy in a system
         ai-gen:
           keywords: replication policy,cloud manager,working environment,system replication,transfer schedule,copy snapshots
-          lead: Creates a replication policy in a system. Use this to define how data is replicated within your local deployment in the NetApp Console.
+          lead: Creates a replication policy in a system. Use this to define how data is replicated within your NetApp Console local deployment.
   "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/replication-policy/{policyId}":
     delete:
       x-doc:
@@ -1122,7 +1122,7 @@ paths:
         sidebar_title: Delete a replication policy
         ai-gen:
           keywords: snapmirror policy,delete snapmirror,replication policy,cluster level,snapmirror cluster,netapp console
-          lead: Deletes a replication policy in NCL Backup and Recovery. Use this operation to remove SnapMirror policies created at the cluster level for a specific system.
+          lead: Deletes a replication policy in Backup and Recovery. Use this operation to remove SnapMirror policies created at the cluster level for a specific system.
     patch:
       x-doc:
         title: Modify a replication policy in a system in NetApp Console local deployment
@@ -1751,7 +1751,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: nfs data lifs,storage vm,cloudmanager cbs,working environment,storage vm addresses
-          lead: Retrieves the NFS data LIF addresses of a storage VM in a system. Use this to view the network interfaces available for NFS data access within a local NetApp Console deployment.
+          lead: Retrieves the NFS data LIF addresses of a storage VM in a system. Use this to view the network interfaces available for NFS data access within a NetApp Console local deployment.
   "/account/{accountId}/providers/cloudmanager_cbs/api/v1/working-environment/{workingEnvironmentId}/forget-working-environment":
     delete:
       x-doc:

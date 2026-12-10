@@ -4,10 +4,10 @@ api: true
 explorer: false
 permalink: 'disaster-recovery/patch-vmdr-vcenters-network-mappings-.html'
 keywords: 'network mapping,network update,vcenter id,metadata update,destination segment,test destination'
-summary: 'Patch a network mapping in NetApp Console local deployment'
+summary: 'Update a network mapping in NetApp Console local deployment'
 ---
 
-= Patch a network mapping in NetApp Console local deployment
+= Update a network mapping in NetApp Console local deployment
 :imagesdir: ../media/
 
 [.lead]

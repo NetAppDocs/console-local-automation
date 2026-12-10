@@ -703,7 +703,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: vmdr reports,report metadata,account report,report retrieval,report details
-          lead: Retrieves metadata for the most recently created user report in a local NetApp Console deployment. Use this to access detailed information about the latest report for your account.
+          lead: Retrieves metadata for the most recently created user report in a NetApp Console local deployment. Use this to access detailed information about the latest report for your account.
   "/vmdr/reports/{id}/download":
     get:
       x-doc:
@@ -776,10 +776,10 @@ paths:
           lead: Replaces the configured network mappings on an existing network-mapping resource. Use this to update network mappings while preserving omitted source rows with specific segments cleared.
     patch:
       x-doc:
-        title: Patch a network mapping in NetApp Console local deployment
+        title: Update a network mapping in NetApp Console local deployment
         category: Vcenters
         filename: patch-vmdr-vcenters-network-mappings-.html
-        sidebar_title: Patch a network mapping
+        sidebar_title: Update a network mapping
         subcategory: 
         explorer: false
         ai-gen:
@@ -795,7 +795,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: vcenter network,network mapping,delete network,remove mapping,delete vcenter,network resource
-          lead: Deletes a network mapping in a local NetApp Console deployment. Use this to remove the entire persisted mapping document generated for network mapping resources.
+          lead: Deletes a network mapping in a NetApp Console local deployment. Use this to remove the entire persisted mapping document generated for network mapping resources.
   "/vmdr/storages/{weid}/nfs-lifs-and-exports":
     get:
       x-doc:
@@ -831,7 +831,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: peer svms,retrieve svms,svm id,specified svm,peer relationships,storage virtual machines
-          lead: Retrieves peer SVMs for a specified SVM ID. Use this endpoint to view the peer SVMs associated with your local deployment in the NetApp Console.
+          lead: Retrieves peer SVMs for a specified SVM ID. Use this endpoint to view the peer SVMs associated with your NetApp Console local deployment.
   "/vmdr/storages/snapmirror":
     post:
       x-doc:
@@ -987,7 +987,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: vcenter storage,storage clusters,vcenter id,storage retrieval,ontap storage
-          lead: Retrieves storage clusters for the specified vCenter. Use this to access information about the clusters available in your local NetApp Console deployment.
+          lead: Retrieves storage clusters for the specified vCenter. Use this to access information about the clusters available in your NetApp Console local deployment.
   "/vmdr/resourcegroups/{id}/resources/bulk":
     post:
       x-doc:
@@ -1034,7 +1034,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: rbac action,mapping retrieval,role-based access,access control,identity provider
-          lead: Retrieves the role-based access control (RBAC) action mapping for the specified method and URL. Use this endpoint in a local NetApp Console deployment to manage access control configurations.
+          lead: Retrieves the role-based access control (RBAC) action mapping for the specified method and URL. Use this endpoint in a NetApp Console local deployment to manage access control configurations.
   "/vmdr/apps/exit":
     post:
       x-doc:
@@ -1162,7 +1162,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: trident cluster,cluster setup,setup command,disaster recovery,kubernetes cluster
-          lead: Retrieves Trident cluster setup command steps. Use this to guide the deployment process in a NetApp Console local environment.
+          lead: Retrieves Trident cluster setup command steps. Use this to guide the Trident cluster deployment process in a NetApp Console local deployment.
   "/vmdr/trident/clusters/{cluster_id}":
     get:
       x-doc:
@@ -1303,7 +1303,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: kubernetes resources,disaster recovery,cluster resources,resource types,namespaced filter
-          lead: Retrieves Kubernetes API resource types for a local deployment in the NetApp Console. Use this to identify the resource types available for disaster recovery operations.
+          lead: Retrieves Kubernetes API resource types for a NetApp Console local deployment. Use this to identify the resource types available for disaster recovery operations.
   "/vmdr/trident/resource-groups":
     post:
       x-doc:
@@ -1510,7 +1510,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: trident replication,replication plans,disaster recovery,disaster recovery admin,disaster recovery viewer
-          lead: Retrieves a list of Trident replication plans. Use this to view the available replication strategies within your local deployment in the NetApp Console.
+          lead: Retrieves a list of Trident replication plans. Use this to view the available replication strategies within your NetApp Console local deployment.
   "/vmdr/trident/replication-plans/{rp_id}":
     get:
       x-doc:
@@ -1779,7 +1779,7 @@ paths:
         explorer: false
         ai-gen:
           keywords: storagegrid credential,cloud storagegrid,update credential,storagegrid update,credential update
-          lead: Updates the specified StorageGRID credential. Use this to modify credential details for integration with StorageGRID in a local NetApp Console deployment.
+          lead: Updates the specified StorageGRID credential. Use this to modify credential details for integration with StorageGRID in a NetApp Console local deployment.
     delete:
       x-doc:
         title: Delete a StorageGRID credential in NetApp Console local deployment

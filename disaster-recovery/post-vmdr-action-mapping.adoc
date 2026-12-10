@@ -11,7 +11,7 @@ summary: 'Retrieve an action mapping in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Retrieves the role-based access control (RBAC) action mapping for the specified method and URL. Use this endpoint in a local NetApp Console deployment to manage access control configurations.
+Retrieves the role-based access control (RBAC) action mapping for the specified method and URL. Use this endpoint in a NetApp Console local deployment to manage access control configurations.
 
 == HTTP method and endpoint
 

@@ -11,7 +11,7 @@ summary: 'Delete a snapshot in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Deletes the specified snapshot of a volume backed up using the NCL Backup and Recovery API. Use this to manage your storage resources by removing outdated or unnecessary snapshots.
+Deletes the specified snapshot of a volume backed up using the Backup and Recovery API. Use this to manage your storage resources by removing outdated or unnecessary snapshots.
 
 == HTTP method and endpoint
 

@@ -11,7 +11,7 @@ summary: 'Modify the backup configuration in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Modifies the backup configuration in NCL Backup and Recovery for a specific system. Use this endpoint to adjust settings such as backup policy, StorageGRID access, and automatic backup options.
+Modifies the backup configuration in Backup and Recovery for a specific system. Use this endpoint to adjust settings such as backup policy, StorageGRID access, and automatic backup options.
 
 == HTTP method and endpoint
 

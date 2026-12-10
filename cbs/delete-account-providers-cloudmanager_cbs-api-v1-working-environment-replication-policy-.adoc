@@ -11,7 +11,7 @@ summary: 'Delete a replication policy in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Deletes a replication policy in NCL Backup and Recovery. Use this operation to remove SnapMirror policies created at the cluster level for a specific system.
+Deletes a replication policy in Backup and Recovery. Use this operation to remove SnapMirror policies created at the cluster level for a specific system.
 
 == HTTP method and endpoint
 

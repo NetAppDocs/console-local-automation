@@ -11,7 +11,7 @@ summary: 'Enable backup for a volume (v3) in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Enables backup for a specified volume using the NCL Backup and Recovery API. Use this to configure different backup modes, such as on-demand snapshots with the AD_HOC mode or scheduled snapshots according to ONTAP policies.
+Enables backup for a specified volume using the Backup and Recovery API. Use this to configure different backup modes, such as on-demand snapshots with the AD_HOC mode or scheduled snapshots according to ONTAP policies.
 
 == HTTP method and endpoint
 

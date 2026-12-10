@@ -11,7 +11,7 @@ summary: 'Retrieve storage clusters in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Retrieves storage clusters for the specified vCenter. Use this to access information about the clusters available in your local NetApp Console deployment.
+Retrieves storage clusters for the specified vCenter. Use this to access information about the clusters available in your NetApp Console local deployment.
 
 == HTTP method and endpoint
 
