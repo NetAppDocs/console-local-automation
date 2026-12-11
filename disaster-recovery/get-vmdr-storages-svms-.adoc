@@ -11,7 +11,7 @@ summary: 'Retrieve peer SVMs in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Retrieves peer SVMs for a specified SVM ID. Use this endpoint to view the peer SVMs associated with your local deployment in the NetApp Console.
+Retrieves peer SVMs for a specified SVM ID. Use this endpoint to view the peer SVMs associated with your NetApp Console local deployment.
 
 == HTTP method and endpoint
 

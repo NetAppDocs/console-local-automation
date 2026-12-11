@@ -11,7 +11,7 @@ summary: 'Retrieve volume details in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Retrieves details of all volumes for a specified system backed up using the NCL Backup and Recovery service. Use this to view comprehensive information about each volume, including backup status, snapshot details, and ransomware scan results.
+Retrieves details of all volumes for a specified system backed up using the Backup and Recovery service. Use this to view comprehensive information about each volume, including backup status, snapshot details, and ransomware scan results.
 
 == HTTP method and endpoint
 

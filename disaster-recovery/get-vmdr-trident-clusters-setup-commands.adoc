@@ -11,7 +11,7 @@ summary: 'Retrieve cluster setup command steps in NetApp Console local deploymen
 :imagesdir: ../media/
 
 [.lead]
-Retrieves Trident cluster setup command steps. Use this to guide the deployment process in a NetApp Console local environment.
+Retrieves Trident cluster setup command steps. Use this to guide the Trident cluster deployment process in a NetApp Console local deployment.
 
 == HTTP method and endpoint
 

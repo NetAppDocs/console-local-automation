@@ -873,7 +873,7 @@ sidebar:
         url: "/disaster-recovery/put-vmdr-vcenters-network-mappings.html"
       - title: Replace a network mapping
         url: "/disaster-recovery/put-vmdr-vcenters-network-mappings-.html"
-      - title: Patch a network mapping
+      - title: Update a network mapping
         url: "/disaster-recovery/patch-vmdr-vcenters-network-mappings-.html"
       - title: Delete a network mapping
         url: "/disaster-recovery/delete-vmdr-vcenters-network-mappings-.html"
@@ -1202,7 +1202,7 @@ sidebar:
         url: "/tenancyv4/delete-organizations-roles-usergroups-.html"
       - title: Associate users in an organization with a role
         url: "/tenancyv4/post-organizations-roles-users.html"
-      - title: Remove a user from an organization
+      - title: Remove a user with a role from an organization
         url: "/tenancyv4/delete-organizations-roles-users-.html"
       - title: Create a new service account
         url: "/tenancyv4/post-organizations-serviceaccounts.html"

@@ -3,7 +3,7 @@ sidebar: sidebar
 api: true
 explorer: false
 permalink: 'storage-management/get-v1-organizations-hosts-certificates.html'
-keywords: 'create volume,volume creation,new volume,working environment,organization volume,volume system'
+keywords: 'host certificate,host retrieval,host certificate retrieval,host certificate system'
 summary: 'Retrieve the certificate for a host in NetApp Console local deployment'
 ---
 
@@ -11,7 +11,7 @@ summary: 'Retrieve the certificate for a host in NetApp Console local deployment
 :imagesdir: ../media/
 
 [.lead]
-Creates a new volume in the specified system.
+Retrieves the certificate for a host in NetApp Console local deployment.
 
 == HTTP method and endpoint
 

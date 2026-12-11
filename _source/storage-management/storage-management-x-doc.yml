@@ -464,9 +464,8 @@ paths:
         subcategory: 
         explorer: false
         ai-gen:
-          keywords: create volume,volume creation,new volume,working environment,organization
-            volume,volume system
-          lead: Creates a new volume in the specified system.
+          keywords: host certificate,host retrieval,host certificate retrieval,host certificate system
+          lead: Retrieves the certificate for a host in NetApp Console local deployment.
 categories:
 - id: system discovery
   title: System discovery endpoints in the storage management REST API for NetApp

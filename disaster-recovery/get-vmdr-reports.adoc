@@ -11,7 +11,7 @@ summary: 'Retrieve user report metadata in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Retrieves metadata for the most recently created user report in a local NetApp Console deployment. Use this to access detailed information about the latest report for your account.
+Retrieves metadata for the most recently created user report in a NetApp Console local deployment. Use this to access detailed information about the latest report for your account.
 
 == HTTP method and endpoint
 

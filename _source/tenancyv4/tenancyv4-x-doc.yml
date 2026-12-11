@@ -2339,16 +2339,16 @@ paths:
   "/organizations/{organization_id}/roles/{role_id}/users/{user_id}":
     delete:
       x-doc:
-        title: Remove a user from an organization in NetApp Console local deployment
+        title: Remove a user with a role from an organization in NetApp Console local deployment
         category: User and usergroup
         filename: delete-organizations-roles-users-.html
         subcategory: 
         explorer: false
-        sidebar_title: Remove a user from an organization
+        sidebar_title: Remove a user with a role from an organization
         ai-gen:
           keywords: remove user,organization roles,user removal,organization management,role
             management
-          lead: Removes a user from the specified organization.
+          lead: Removes a user with a role from the specified organization.
   "/projects/{project_id}/roles/{role_id}/users":
     post:
       x-doc:

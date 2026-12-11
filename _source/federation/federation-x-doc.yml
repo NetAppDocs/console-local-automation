@@ -73,6 +73,6 @@ paths:
         subcategory: 
         explorer: false
         ai-gen:
-          keywords: update federation,federation id,organization federation,modify
+          keywords: create federated active directory group,federation id,organization federation,modify
             federation,organization id
-          lead: Updates the specified federation in a NetApp Console local deployment.
+          lead: Creates a federated Active Directory group for the specified Lightweight Directory Access Protocol (LDAP) federation in a NetApp Console local deployment.

@@ -11,7 +11,7 @@ summary: 'Delete a network mapping in NetApp Console local deployment'
 :imagesdir: ../media/
 
 [.lead]
-Deletes a network mapping in a local NetApp Console deployment. Use this to remove the entire persisted mapping document generated for network mapping resources.
+Deletes a network mapping in a NetApp Console local deployment. Use this to remove the entire persisted mapping document generated for network mapping resources.
 
 == HTTP method and endpoint
 

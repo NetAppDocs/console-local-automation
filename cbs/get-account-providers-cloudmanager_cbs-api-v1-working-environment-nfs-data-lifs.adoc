@@ -11,7 +11,7 @@ summary: 'Retrieve storage VM NFS data LIF addresses for a system in NetApp Cons
 :imagesdir: ../media/
 
 [.lead]
-Retrieves the NFS data LIF addresses of a storage VM in a system. Use this to view the network interfaces available for NFS data access within a local NetApp Console deployment.
+Retrieves the NFS data LIF addresses of a storage VM in a system. Use this to view the network interfaces available for NFS data access within a NetApp Console local deployment.
 
 == HTTP method and endpoint
 
